@@ -492,6 +492,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileEditorSave => 'Save';
 
   @override
+  String get profileEditorClassTitle => 'Which grade?';
+
+  @override
+  String get schoolLevelPreschool => 'Preschool';
+
+  @override
+  String get schoolLevelGrade1 => '1st grade';
+
+  @override
+  String get schoolLevelGrade2 => '2nd grade';
+
+  @override
+  String get schoolLevelGrade3 => '3rd grade';
+
+  @override
+  String get schoolLevelGrade4 => '4th grade';
+
+  @override
+  String get schoolLevelEverything => 'Show everything';
+
+  @override
+  String get profileEditorClassNote =>
+      'You can change this any time in the parent area, under the profile.';
+
+  @override
   String get duelTitle => 'Duel';
 
   @override

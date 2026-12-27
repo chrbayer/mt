@@ -1,0 +1,5 @@
+New: when you create a profile, the app asks for the grade and shows the matching areas from the start. You can change this any time in the parent area. Existing profiles stay as they are.
+
+A new bar above the lessons jumps straight to the area you want.
+
+The practice streak now sits at the right edge after a round.

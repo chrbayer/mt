@@ -1,0 +1,5 @@
+Neu: Beim Anlegen eines Profils fragt die App nach der Klasse und zeigt gleich die passenden Bereiche. Im Elternbereich lässt sich das jederzeit ändern. Bestehende Profile bleiben, wie sie sind.
+
+Über den Lektionen führt eine neue Leiste direkt zum gewünschten Bereich.
+
+Die Übungsserie steht nach dem Durchgang jetzt am rechten Rand.

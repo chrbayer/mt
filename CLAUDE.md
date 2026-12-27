@@ -348,6 +348,53 @@ Katalog ein. Dadurch gilt heute keine Gruppe als neu, und **kein Kind sieht
 nach dem Update etwas anderes als vorher**; die Regel greift erst für das, was
 danach dazukommt.
 
+## Welche Klasse?
+
+Ein neues Profil sah alle zehn Bereiche, und einem Zweitklässler wurde als
+erstes Bienchenzählen empfohlen. Der Editor fragt deshalb beim **Anlegen** —
+und nur dort — in einem dritten Schritt nach der Klasse
+(`domain/school_level.dart`). Beim Bearbeiten kommt der Schritt nicht:
+bestehende Profile hat jemand eingestellt, und ein neues Bild darf daran
+nichts verschieben.
+
+Die Klasse wird **nicht gespeichert**, nur was daraus folgt
+(`users.hidden_groups`). Eine gespeicherte Klasse wäre nach jedem Sommer
+falsch und widerspräche den Bereichen, sobald ein Elternteil diese anpasst.
+`knownGroups` bleibt der ganze Katalog — entschieden wurde im Angesicht aller.
+
+Vorausgewählt ist **nichts**, und „Speichern" wartet auf die Wahl: eine
+Vorgabe würde ungelesen gespeichert. Die Liste der eingeschalteten Bereiche
+steht in einem `IndexedStack`, damit ihr Platz schon vor der Wahl so hoch ist
+wie die längste Fassung und der Dialog nicht unter dem Finger springt.
+
+Ab der 2. Klasse behält jede Stufe den Zahlenraum des Vorjahres: ein
+Schuljahr beginnt mit Wiederholen.
+
+**Woher die Zuordnung kommt:** geprüft an den Stoffverteilungsplänen des
+Verlags zu „Denken und Rechnen" (Westermann, Ausgabe 2024, Klassen 1–3).
+Klasse 1 reicht bis 20 mit Zehnerübergang, Geld nur bis 20 € und erst am Ende
+nur volle Stunden — deshalb dort kein „Uhrzeit und Geld", dessen Lektionen
+weiter gehen. Klasse 2 wiederholt bis 20, dann bis 100, alle Reihen,
+Dividieren, Geld, Uhrzeiten. Klasse 3 wiederholt Einmaleins und Division (auch
+mit Rest), dann bis 1000, Geld mit Komma, Zeitspannen. Für Klasse 4 wurde
+**kein Plan gefunden, der sicher aus dieser Reihe stammt**: 1000/10000 ist das
+Nächste, was der Katalog hat, das Schuljahr geht bis zur Million. Es ist ein
+grober Anhalt, keine Regel. Das Lehrwerk wird in Oberfläche, README und
+Store-Texten nicht genannt.
+
+## Sprungleiste im Katalog
+
+Zwischen Kopfzeile und Liste steht je angebotenem Bereich (nach dem Filter)
+eine Marke in seiner Farbe; ein Tipp rollt seine Überschrift nach oben. Erst
+ab **drei** Bereichen — bei zweien gibt es nichts zu überspringen.
+
+Der Katalog ist deshalb ein `SingleChildScrollView` mit `Column` und **kein
+`ListView`**: der baut nur, was in Bildschirmnähe liegt, ein ferner Bereich
+hätte keinen Kontext, zu dem man rollen könnte. Ganz gebaut trifft schon der
+erste Tipp, auch beim letzten Bereich. In Tests steht jeder Bereichsname
+zweimal da (Marke und Überschrift); wer die Überschrift meint, sucht unterhalb
+von `Key('catalogue')`.
+
 ## Datenbank
 
 Zeitstempel sind Epoch-Millisekunden in `IntColumn`, damit das rohe SQL in den

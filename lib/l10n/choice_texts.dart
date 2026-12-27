@@ -1,9 +1,11 @@
 /// Names of the small enums of the domain: the finished-lessons filter and
-/// the time range of the run log. The enums themselves carry no words.
+/// the time range of the run log, the school class. The enums themselves carry
+/// no words.
 library;
 
 import '../domain/history_range.dart';
 import '../domain/lesson_filter.dart';
+import '../domain/school_level.dart';
 import 'l10n.dart';
 
 /// Label for the choice, for the catalogue and for the parent area.
@@ -38,4 +40,14 @@ String historyRangePhrase(AppLocalizations l10n, HistoryRange range) =>
       HistoryRange.today => l10n.rangeTodayPhrase,
       HistoryRange.week => l10n.rangeWeekPhrase,
       HistoryRange.month => l10n.rangeMonthPhrase,
+    };
+
+String schoolLevelTitle(AppLocalizations l10n, SchoolLevel level) =>
+    switch (level) {
+      SchoolLevel.preschool => l10n.schoolLevelPreschool,
+      SchoolLevel.grade1 => l10n.schoolLevelGrade1,
+      SchoolLevel.grade2 => l10n.schoolLevelGrade2,
+      SchoolLevel.grade3 => l10n.schoolLevelGrade3,
+      SchoolLevel.grade4 => l10n.schoolLevelGrade4,
+      SchoolLevel.everything => l10n.schoolLevelEverything,
     };

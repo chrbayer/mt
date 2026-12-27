@@ -1,0 +1,5 @@
+Nouveau : à la création d’un profil, l’application demande la classe et affiche les domaines adaptés. Cela se change à tout moment dans l’espace parents. Les profils existants ne changent pas.
+
+Une nouvelle barre au-dessus des leçons mène directement au domaine voulu.
+
+Après une série, les jours d’affilée s’affichent à droite.

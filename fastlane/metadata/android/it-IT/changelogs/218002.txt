@@ -1,0 +1,5 @@
+Novità: quando si crea un profilo, l’app chiede la classe e mostra subito le aree adatte. Si può cambiare in qualsiasi momento nell’area genitori. I profili esistenti restano come sono.
+
+Una nuova barra sopra le lezioni porta direttamente all’area desiderata.
+
+Dopo un giro, la serie di giorni è ora sul bordo destro.

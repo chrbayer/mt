@@ -38,11 +38,33 @@ const double _compactBarWidth = 950;
 /// popup menu, so `onSelected` can tell the two kinds of item apart.
 enum _MenuToggle { hideDoneAssignments }
 
-class LessonHomeScreen extends ConsumerWidget {
+class LessonHomeScreen extends ConsumerStatefulWidget {
   const LessonHomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LessonHomeScreen> createState() => _LessonHomeScreenState();
+}
+
+class _LessonHomeScreenState extends ConsumerState<LessonHomeScreen> {
+  /// Where each group starts, for the jump bar.
+  final _groupKeys = {
+    for (final group in LessonGroup.values) group: GlobalKey(),
+  };
+
+  /// Scrolls until the group's heading is at the top, or as close to it as
+  /// the end of the list allows.
+  void _jumpTo(LessonGroup group) {
+    final target = _groupKeys[group]!.currentContext;
+    if (target == null) return;
+    Scrollable.ensureVisible(
+      target,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final user = ref.watch(activeUserProvider);
     if (user == null) return const Scaffold();
 
@@ -76,6 +98,11 @@ class LessonHomeScreen extends ConsumerWidget {
             ))
               lesson,
         ];
+
+    final offeredGroups = [
+      for (final group in user.visibleGroups)
+        if (offered(group).isNotEmpty) group,
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -250,55 +277,126 @@ class LessonHomeScreen extends ConsumerWidget {
                 ),
               ),
             )
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(32, 8, 32, 32),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Above the recommendation and above the break notice: an
-                // assignment answers "what now?" better than either, and a
-                // finished card is the reward for finishing it.
-                //
-                // No `if (assignments.isNotEmpty)` guard here any more: once
-                // a single assignment's day is over unless carried over, the
-                // group itself can end up with nothing to show even though
-                // the list is not empty, and it already decides that case on
-                // its own (see below) - including its own bottom padding, so
-                // there is nothing left to wrap here.
-                _AssignmentGroup(
-                  assignments: assignments,
-                  hideDone: user.hideDoneAssignments,
-                ),
-                if (!allowance.allowed)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: PauseNotice(allowance: allowance, compact: true),
-                  ),
-                _RecommendationCard(
-                  // A lesson the child has filtered away, or that already
-                  // has a card above, must not be suggested a line later.
-                  recommendation: recommendLesson(
-                    candidates: [
-                      for (final group in user.visibleGroups)
-                        for (final lesson in offered(group))
-                          if (!assignedLessonIds.contains(lesson.id)) lesson,
-                    ],
-                    stats: stats,
-                  ),
-                  userId: user.id,
-                ),
-                for (final group in user.visibleGroups)
-                  if (offered(group).isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 28),
-                      child: _LessonGroup(
-                        title: groupTitle(context.l10n, group),
-                        lessons: offered(group),
-                        stats: stats,
-                      ),
+                // With two groups there is nothing to jump over.
+                if (offeredGroups.length >= 3)
+                  _JumpBar(groups: offeredGroups, onJump: _jumpTo),
+                Expanded(
+                  // Not a ListView: that one builds only what is near the
+                  // screen, so a group further down has no context yet and
+                  // there would be nothing to scroll to. Built whole, the
+                  // first tap lands on the right heading, the last group
+                  // included - and a catalogue of this size is cheap.
+                  child: SingleChildScrollView(
+                    key: const Key('catalogue'),
+                    padding: const EdgeInsets.fromLTRB(32, 8, 32, 32),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Above the recommendation and above the break notice: an
+                        // assignment answers "what now?" better than either, and a
+                        // finished card is the reward for finishing it.
+                        //
+                        // No `if (assignments.isNotEmpty)` guard here any more: once
+                        // a single assignment's day is over unless carried over, the
+                        // group itself can end up with nothing to show even though
+                        // the list is not empty, and it already decides that case on
+                        // its own (see below) - including its own bottom padding, so
+                        // there is nothing left to wrap here.
+                        _AssignmentGroup(
+                          assignments: assignments,
+                          hideDone: user.hideDoneAssignments,
+                        ),
+                        if (!allowance.allowed)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: PauseNotice(allowance: allowance, compact: true),
+                          ),
+                        _RecommendationCard(
+                          // A lesson the child has filtered away, or that already
+                          // has a card above, must not be suggested a line later.
+                          recommendation: recommendLesson(
+                            candidates: [
+                              for (final group in user.visibleGroups)
+                                for (final lesson in offered(group))
+                                  if (!assignedLessonIds.contains(lesson.id)) lesson,
+                            ],
+                            stats: stats,
+                          ),
+                          userId: user.id,
+                        ),
+                        for (final group in offeredGroups)
+                            Padding(
+                              key: _groupKeys[group],
+                              padding: const EdgeInsets.only(bottom: 28),
+                              child: _LessonGroup(
+                                title: groupTitle(context.l10n, group),
+                                lessons: offered(group),
+                                stats: stats,
+                              ),
+                            ),
+                        if (offeredGroups.isEmpty) const _NothingLeft(),
+                      ],
                     ),
-                if (user.visibleGroups.every((g) => offered(g).isEmpty))
-                  const _NothingLeft(),
+                  ),
+                ),
               ],
             ),
+    );
+  }
+}
+
+/// One chip per group on offer, fixed above the catalogue.
+class _JumpBar extends StatelessWidget {
+  final List<LessonGroup> groups;
+  final void Function(LessonGroup) onJump;
+
+  const _JumpBar({required this.groups, required this.onJump});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(32, 4, 32, 4),
+      child: Row(
+        children: [
+          for (final group in groups)
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: Material(
+                key: Key('jump-${group.name}'),
+                color: AppColors.groupTint(group.index),
+                shape: StadiumBorder(
+                  side: BorderSide(
+                    color: AppColors.groupEdge(group.index),
+                    width: 1.5,
+                  ),
+                ),
+                child: InkWell(
+                  customBorder: const StadiumBorder(),
+                  onTap: () => onJump(group),
+                  child: Container(
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(
+                        groupTitle(context.l10n, group),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.text,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -378,7 +476,7 @@ int _possibleStars(List<LessonGroup> groups) {
   return lessons * maxStars;
 }
 
-/// One suggestion above the catalogue: with forty lessons on offer, "what
+/// One suggestion above the catalogue: with that many lessons on offer, "what
 /// now?" is a real question, and the app knows the answer better than a
 /// seven-year-old scrolling.
 class _RecommendationCard extends ConsumerWidget {

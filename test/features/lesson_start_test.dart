@@ -62,7 +62,7 @@ void main() {
   Future<Finder> scrollToText(WidgetTester tester, String text) async {
     final all = find.text(text);
     for (var i = 0; i < 15 && all.evaluate().isEmpty; i++) {
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
       await tester.pumpAndSettle();
     }
     final target = all.first;
@@ -76,6 +76,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Wie viele Aufgaben?'), findsOneWidget);
   }
+
+  /// A group heading in the catalogue - its name is on a jump chip too.
+  Finder headingText(String text) => find.descendant(
+        of: find.byKey(const Key('catalogue')),
+        matching: find.text(text),
+      );
 
   testWidgets('the explanation is hidden until the help icon is tapped',
       (tester) async {
@@ -143,7 +149,7 @@ void main() {
 
     // Off-screen slivers are not built, so each heading only exists once it
     // has been scrolled to.
-    expect(find.text('Erste Schritte'), findsOneWidget);
+    expect(headingText('Erste Schritte'), findsOneWidget);
     for (final heading in [
       'Bis 10',
       'Bis 20',
@@ -154,10 +160,10 @@ void main() {
       'Uhrzeit und Geld',
     ]) {
       for (var i = 0; i < 12 && find.text(heading).evaluate().isEmpty; i++) {
-        await tester.drag(find.byType(ListView), const Offset(0, -400));
+        await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
         await tester.pumpAndSettle();
       }
-      expect(find.text(heading), findsOneWidget, reason: heading);
+      expect(headingText(heading), findsOneWidget, reason: heading);
     }
   });
 
@@ -175,12 +181,12 @@ void main() {
 
     await pumpHome(tester);
 
-    expect(find.text('Erste Schritte'), findsOneWidget);
+    expect(headingText('Erste Schritte'), findsOneWidget);
     await scrollToText(tester, 'Bis 10');
-    expect(find.text('Bis 10'), findsOneWidget);
+    expect(headingText('Bis 10'), findsOneWidget);
     // Scrolling to the bottom must not turn up the hidden ones.
     for (var i = 0; i < 6; i++) {
-      await tester.drag(find.byType(ListView), const Offset(0, -500));
+      await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -500));
       await tester.pumpAndSettle();
     }
     expect(find.text('Bis 100'), findsNothing);
@@ -197,7 +203,7 @@ void main() {
     await pumpHome(tester);
 
     expect(find.textContaining('kein Bereich freigeschaltet'), findsOneWidget);
-    expect(find.byType(ListView), findsNothing);
+    expect(find.byKey(const Key('catalogue')), findsNothing);
   });
 
   testWidgets('every tile wears its stars, empty ones included',
@@ -343,7 +349,7 @@ void main() {
   testWidgets('the very first lesson is the gentlest one', (tester) async {
     await pumpHome(tester);
 
-    final heading = tester.getRect(find.text('Erste Schritte'));
+    final heading = tester.getRect(headingText('Erste Schritte'));
     final first = tester.getRect(find.text('Wie viele? (Reihe)'));
     expect(first.top, greaterThan(heading.top));
     expect(first.left, lessThan(400));

@@ -203,7 +203,14 @@ class ResultScreen extends ConsumerWidget {
                     const Icon(Icons.local_fire_department_outlined,
                         size: 30, color: AppColors.profile1),
                     const SizedBox(width: 8),
-                    Flexible(
+                    // Not flexible: a second flex child would take half the
+                    // row and leave the streak floating in its middle. As it
+                    // is, the name gets all the rest and the streak sits at
+                    // the edge; the cap only makes a long one wrap.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: Text(

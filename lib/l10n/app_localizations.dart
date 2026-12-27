@@ -833,6 +833,54 @@ abstract class AppLocalizations {
   /// **'Speichern'**
   String get profileEditorSave;
 
+  /// No description provided for @profileEditorClassTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Klasse?'**
+  String get profileEditorClassTitle;
+
+  /// No description provided for @schoolLevelPreschool.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschule'**
+  String get schoolLevelPreschool;
+
+  /// No description provided for @schoolLevelGrade1.
+  ///
+  /// In de, this message translates to:
+  /// **'1. Klasse'**
+  String get schoolLevelGrade1;
+
+  /// No description provided for @schoolLevelGrade2.
+  ///
+  /// In de, this message translates to:
+  /// **'2. Klasse'**
+  String get schoolLevelGrade2;
+
+  /// No description provided for @schoolLevelGrade3.
+  ///
+  /// In de, this message translates to:
+  /// **'3. Klasse'**
+  String get schoolLevelGrade3;
+
+  /// No description provided for @schoolLevelGrade4.
+  ///
+  /// In de, this message translates to:
+  /// **'4. Klasse'**
+  String get schoolLevelGrade4;
+
+  /// No description provided for @schoolLevelEverything.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles zeigen'**
+  String get schoolLevelEverything;
+
+  /// No description provided for @profileEditorClassNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Das lässt sich jederzeit im Elternbereich beim Profil ändern.'**
+  String get profileEditorClassNote;
+
   /// No description provided for @duelTitle.
   ///
   /// In de, this message translates to:

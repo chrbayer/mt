@@ -245,6 +245,9 @@ void main() {
           expect(find.byType(PauseNotice), findsOneWidget);
           expect(find.byType(AssignmentGoalHint), findsOneWidget);
           expect(find.text(l10n.resultStreak(12)), findsOneWidget);
+          // At the right edge, not floating in the middle of the header.
+          expect(tester.getRect(find.text(l10n.resultStreak(12))).right,
+              closeTo(size.value.width - 40, 1));
           expect(find.text(l10n.resultTrickyHeading), findsOneWidget);
           expect(find.byIcon(Icons.trending_flat), findsOneWidget);
           // Nothing pushed the buttons off the screen.

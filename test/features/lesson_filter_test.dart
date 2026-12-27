@@ -102,13 +102,17 @@ void main() {
   Future<bool> showsGroup(WidgetTester tester, LessonGroup group) async {
     // Back to the top first: the list keeps its offset across a re-pump, so
     // a second look would otherwise start below what it is searching for.
-    await tester.drag(find.byType(ListView), const Offset(0, 12000));
+    await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, 12000));
     await tester.pump();
 
-    final heading = find.text(groupTitle(deL10n, group));
+    // Inside the list only: the jump chips carry the same names.
+    final heading = find.descendant(
+      of: find.byKey(const Key('catalogue')),
+      matching: find.text(groupTitle(deL10n, group)),
+    );
     for (var i = 0; i < 30; i++) {
       if (heading.evaluate().isNotEmpty) return true;
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
       await tester.pump();
     }
     return heading.evaluate().isNotEmpty;

@@ -488,6 +488,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileEditorSave => 'Speichern';
 
   @override
+  String get profileEditorClassTitle => 'Welche Klasse?';
+
+  @override
+  String get schoolLevelPreschool => 'Vorschule';
+
+  @override
+  String get schoolLevelGrade1 => '1. Klasse';
+
+  @override
+  String get schoolLevelGrade2 => '2. Klasse';
+
+  @override
+  String get schoolLevelGrade3 => '3. Klasse';
+
+  @override
+  String get schoolLevelGrade4 => '4. Klasse';
+
+  @override
+  String get schoolLevelEverything => 'Alles zeigen';
+
+  @override
+  String get profileEditorClassNote =>
+      'Das lässt sich jederzeit im Elternbereich beim Profil ändern.';
+
+  @override
   String get duelTitle => 'Duell';
 
   @override

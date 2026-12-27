@@ -148,6 +148,8 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   Lektionen, die ihren Vorrat vollständig durchgehen — verliebte Zahlen,
   Uhrzeit sagen — rücken die schweren Aufgaben stattdessen an den Anfang:
   ein Durchgang, der kürzer ist als der Vorrat, ließe sie sonst zufällig aus.
+* **Sprungleiste**: ab drei Bereichen steht über dem Katalog je Bereich eine
+  Marke in seiner Farbe; ein Tipp führt direkt dorthin.
 * **Empfehlung**: über dem Katalog steht ein Vorschlag — erst ein Wackelkandidat
   (gemessen an den letzten drei Durchgängen),
   sonst etwas Neues, sonst etwas lange nicht Geübtes.
@@ -367,7 +369,11 @@ Debug-Schlüssel signiert.
 
 ## Profile anlegen
 
-Der Editor fragt in zwei Schritten: erst den Namen, dann Bild und Farbe. Die
+Der Editor fragt in drei Schritten: erst den Namen, dann Bild und Farbe, dann
+die Klasse (Vorschule, 1. bis 4. Klasse oder „Alles zeigen"). Aus der Klasse
+folgen die Bereiche, die das Kind sieht; sie selbst wird nicht gespeichert, und
+im Elternbereich lässt sich jederzeit anderes einstellen. Beim Ändern eines
+Profils wird nicht danach gefragt. Die
 Tastatur wird nur für den Namen gebraucht und verdeckt im Querformat den
 halben Bildschirm — ein Dialog mit Textfeld, sechzehn Bildern und acht Farben
 passt daneben nicht. Auf schmalen Geräten schrumpft der erste Schritt auf eine

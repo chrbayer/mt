@@ -46,10 +46,13 @@ class UserRepository {
       (_db.select(_db.users)..where((u) => u.id.equals(id)))
           .getSingleOrNull();
 
+  /// [hidden] are the groups this child is not offered, from the start - the
+  /// answer to "which class?" in the editor.
   Future<int> createUser({
     required String name,
     required String avatar,
     required int colorIndex,
+    Set<LessonGroup> hidden = const {},
   }) =>
       _db.into(_db.users).insert(
             UsersCompanion.insert(
@@ -57,8 +60,9 @@ class UserRepository {
               avatar: avatar,
               colorIndex: colorIndex,
               createdAtMs: DateTime.now().millisecondsSinceEpoch,
-              // A fresh profile sees the whole catalogue, and it has seen all
-              // of it: nothing here is new to a decision made just now.
+              // Whatever is switched off here was decided with the whole
+              // catalogue in view: nothing is new to a decision made just now.
+              hiddenGroups: Value(groups.groupNames(hidden)),
               knownGroups: Value(groups.allGroupNames),
             ),
           );

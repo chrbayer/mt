@@ -1,0 +1,5 @@
+Nuevo: al crear un perfil, la app pregunta el curso y muestra las zonas adecuadas. Se puede cambiar en cualquier momento en la zona de padres. Los perfiles existentes se quedan como están.
+
+Una barra nueva encima de las lecciones lleva directamente a la zona deseada.
+
+Tras una ronda, la racha de días aparece a la derecha.

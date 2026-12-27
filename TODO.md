@@ -490,3 +490,16 @@ mit Lösung.
 #71 erledigt (2.17.0) — „Diese Aufgaben dauern am längsten" in der Statistik
 zeigte seit 2.16.0 (Texte aus der Fachlogik gelöst)
 `Task(TaskForm.result, 81, 18, …)` statt der Rechnung. Aufgefallen beim Erneuern der Store-Bilder.
+
+---
+Paket 2.18.0.
+
+#72 erledigt (2.18.0) — Ein neues Profil sah alle zehn Bereiche, und ein
+Zweitklässler bekam zuerst Bienchenzählen empfohlen. Beim Anlegen fragt der
+Editor jetzt nach der Klasse; bestehende Profile bleiben, wie sie sind.
+
+#73 erledigt (2.18.0) — Der Katalog war eine lange Liste ohne Sprungmöglichkeit.
+Ab drei Bereichen steht darüber eine Sprungleiste.
+
+#74 erledigt (2.18.0) — Ergebnisbildschirm: die Serie schwebte mitten in der
+Kopfzeile. Sie steht jetzt rechts am Rand.

@@ -72,6 +72,19 @@ void main() {
 
   tearDown(() => db.close());
 
+  test('a profile can start with areas switched off', () async {
+    final id = await users.createUser(
+      name: 'Mia',
+      avatar: '🦊',
+      colorIndex: 0,
+      hidden: {LessonGroup.upTo1000, LessonGroup.firstSteps},
+    );
+    final user = (await users.findUser(id))!;
+    expect(user.hidden, {LessonGroup.upTo1000, LessonGroup.firstSteps});
+    expect(user.known, LessonGroup.values.toSet());
+    expect(user.visibleGroups, isNot(contains(LessonGroup.upTo1000)));
+  });
+
   group('profiles', () {
     test('create, update and list', () async {
       final id =

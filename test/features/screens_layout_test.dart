@@ -279,7 +279,7 @@ void main() {
       // slivers are not built - so it has to be scrolled into existence.
       final all = find.text('Plus mit Zehnerübergang');
       for (var i = 0; i < 15 && all.evaluate().isEmpty; i++) {
-        await tester.drag(find.byType(ListView), const Offset(0, -400));
+        await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
         await tester.pumpAndSettle();
       }
       await tester.ensureVisible(all.first);

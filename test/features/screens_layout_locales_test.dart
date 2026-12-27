@@ -204,7 +204,7 @@ void _suite(Locale locale) {
       await pumpScreen(tester, const LessonHomeScreen(), size.value);
       final lesson = find.text(lessonTitle(l10n, lessonById('add_20_carry')));
       for (var i = 0; i < 15 && lesson.evaluate().isEmpty; i++) {
-        await tester.drag(find.byType(ListView), const Offset(0, -400));
+        await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
         await tester.pumpAndSettle();
       }
       await tester.ensureVisible(lesson.first);

@@ -146,6 +146,8 @@ no network.
 * **Review**: a quarter of each round is made of problems this child was slow or
   wrong on recently. Only the latest three attempts at a problem count, so what
   is solid again drops out. Can be switched off per profile.
+* **Jump bar**: from three groups on, the catalog has one chip per group on top,
+  in the group's color; a tap goes straight there.
 * **Recommendation**: above the catalog there is a suggestion — first a shaky
   lesson, otherwise something new, otherwise something not practiced for a long
   time.
@@ -348,7 +350,10 @@ and `MT_KEYSTORE_PASS` — without these, the build is signed with the debug key
 
 ## Creating profiles
 
-The editor asks in two steps: first the name, then the picture and color. The keyboard
+The editor asks in three steps: first the name, then the picture and color, then the
+class (preschool, 1st to 4th grade, or "Show everything"). The class decides which
+groups the child sees; it is not stored itself, and the parent area can change the
+groups at any time. Editing a profile does not ask for it. The keyboard
 is needed only for the name, and in landscape it covers half the screen — a dialog with
 a text field, sixteen pictures, and eight colors does not fit beside it. On narrow
 devices, the first step shrinks to a single line. The keyboard's Enter key moves on, so
