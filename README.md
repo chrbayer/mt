@@ -135,13 +135,21 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   (gleicher Zufalls-Seed), spielen nacheinander am selben Tablet und sehen
   danach die Rangfolge. Angeboten werden nur Lektionen, die allen Beteiligten
   freigeschaltet sind.
+* **Hilfe nach Fehlern**: nach dem zweiten Fehlversuch an derselben Aufgabe
+  erscheint darunter ein Tipp (z. B. `47 + 20 = 67`, `67 + 5 = ?`), nach dem
+  dritten die Lösung, die das Kind selbst eintippt. Gewertet wird wie immer,
+  die Hilfe kostet nichts zusätzlich.
+* **Das war knifflig**: nach dem Durchgang stehen die Aufgaben, die nicht beim
+  ersten Mal klappten, mit ihrer Lösung auf dem Ergebnisbildschirm.
 * **Schwere Aufgaben kommen wieder**: ein Viertel jedes Durchgangs besteht aus
   den Rechnungen, die diesem Kind zuletzt lange gedauert haben oder falsch
-  waren. Pro Profil im Elternbereich abschaltbar, standardmäßig an. Bei den
+  waren. Gewertet werden je Rechnung nur die letzten drei Versuche: was
+  wieder sitzt, fällt heraus. Pro Profil im Elternbereich abschaltbar, standardmäßig an. Bei den
   Lektionen, die ihren Vorrat vollständig durchgehen — verliebte Zahlen,
   Uhrzeit sagen — rücken die schweren Aufgaben stattdessen an den Anfang:
   ein Durchgang, der kürzer ist als der Vorrat, ließe sie sonst zufällig aus.
-* **Empfehlung**: über dem Katalog steht ein Vorschlag — erst ein Wackelkandidat,
+* **Empfehlung**: über dem Katalog steht ein Vorschlag — erst ein Wackelkandidat
+  (gemessen an den letzten drei Durchgängen),
   sonst etwas Neues, sonst etwas lange nicht Geübtes.
 * **Sterne**: jede Lektionskachel trägt ihre drei Sterne — gefüllt, so viele
   wie im besten Durchgang erreicht, sonst leer. Gewertet wird erst **ab 10
@@ -283,7 +291,7 @@ Ergebnisbildschirm, in der Lernkurve und in den Bestenlisten — überall
 dieselbe. Die Strafe verhindert, dass schnelles Raten gewinnt; weil pro
 Aufgabe normiert wird, bleiben Durchgänge mit 10 und mit 50 Aufgaben fair
 vergleichbar. Gab es Fehlversuche, sagt der Ergebnisbildschirm, wie viel
-Strafe in der Gesamtzeit steckt. In die Bestenlisten kommen nur abgeschlossene
+Zeitstrafe in der Zeit pro Aufgabe steckt. In die Bestenlisten kommen nur abgeschlossene
 Durchgänge mit mindestens 10 Aufgaben.
 
 ## Aufbau

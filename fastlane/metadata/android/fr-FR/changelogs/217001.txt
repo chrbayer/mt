@@ -1,0 +1,5 @@
+Nouveau : de l’aide après les erreurs. Après la deuxième erreur, un indice ; après la troisième, la réponse à taper – la notation ne change pas.
+
+À la fin d’une série, les calculs difficiles s’affichent avec leur réponse. Un calcul quitte la révision dès qu’il est acquis, et la suggestion suit les dernières séries.
+
+Un peu plus de temps pour les éclairs : grandes multiplications et divisions, et horloge 24 h.

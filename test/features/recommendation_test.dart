@@ -9,6 +9,7 @@ import 'package:mathe_trainer/l10n/app_localizations.dart';
 LessonStat stat({
   required String id,
   double errorRate = 0,
+  double? recentErrorRate,
   DateTime? lastPlayed,
 }) =>
     LessonStat(
@@ -17,6 +18,7 @@ LessonStat stat({
       bestScoreMs: 5000,
       averageMs: 5000,
       errorRate: errorRate,
+      recentErrorRate: recentErrorRate ?? errorRate,
       bestStars: 3,
       bestBolts: 3,
       lastPlayed: lastPlayed ?? DateTime(2026, 9, 6),
@@ -45,6 +47,19 @@ void main() {
     expect(result!.lesson.id, 'add_20_carry');
     expect(result.reason, RecommendationReason.shaky);
     expect(result.headline(lookupAppLocalizations(const Locale('de'))), 'Da war es zuletzt wackelig');
+  });
+
+  test('old mistakes do not make a lesson shaky', () {
+    // What counts is how it goes now, not the all-time rate.
+    final result = recommendLesson(
+      candidates: candidates,
+      stats: {
+        'add_20_plain':
+            stat(id: 'add_20_plain', errorRate: 0.4, recentErrorRate: 0),
+      },
+      now: now,
+    );
+    expect(result!.reason, RecommendationReason.fresh);
   });
 
   test('the shakiest of several is chosen', () {

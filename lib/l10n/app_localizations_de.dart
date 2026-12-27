@@ -578,16 +578,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get resultForThisLesson => 'für diese Lektion';
-
-  @override
-  String get resultInTotal => 'insgesamt';
-
-  @override
   String get resultMetricTasks => 'Aufgaben';
-
-  @override
-  String get resultMetricTotalTime => 'Gesamtzeit';
 
   @override
   String get resultMetricPerTask => 'Pro Aufgabe';
@@ -609,7 +600,7 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$seconds Sekunden',
       one: '1 Sekunde',
     );
-    return 'Darin sind $penalty Zeitstrafe für $_temp0 enthalten - $_temp1 für jeden.';
+    return 'Die Zeit pro Aufgabe enthält $penalty Zeitstrafe für $_temp0 - $_temp1 für jeden.';
   }
 
   @override
@@ -1683,7 +1674,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lessonAddSub10000PlainDesc =>
-      '4200 + 350, 6870 − 40: vierstellig rechnen, aber ohne Übergang. Jede Stelle für sich.';
+      '4235 + 2513, 6879 − 1545: vierstellig rechnen, aber ohne Übergang. Jede Stelle für sich.';
 
   @override
   String taskQuestionPartner(int a) {
@@ -1992,4 +1983,53 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get formatLogTimePattern => 'HH:mm';
+
+  @override
+  String get practiceHintTitle => 'Tipp';
+
+  @override
+  String get practiceSolutionTitle => 'So geht es - tippe die Lösung ein';
+
+  @override
+  String get resultTrickyHeading => 'Das war knifflig';
+
+  @override
+  String get hintCountOn =>
+      'Fang bei der größeren Zahl an und zähle Schritt für Schritt weiter.';
+
+  @override
+  String get hintCountBack => 'Zähle Schritt für Schritt rückwärts.';
+
+  @override
+  String get hintTakeAll =>
+      'Hier wird alles weggenommen. Was bleibt dann übrig?';
+
+  @override
+  String get hintTimesOne =>
+      'Mal 1 heißt: Die andere Zahl ist nur ein einziges Mal da.';
+
+  @override
+  String hintRemainder(int divisor, int dividend) {
+    return 'Wie oft passt $divisor ganz in $dividend? Was dann noch übrig bleibt, ist der Rest.';
+  }
+
+  @override
+  String get hintCountPictures =>
+      'Zähle langsam und tippe jedes Bild dabei an.';
+
+  @override
+  String get hintReadClock =>
+      'Der kurze Zeiger zeigt die Stunde, der lange die Minuten. Jede Zahl sind fünf Minuten.';
+
+  @override
+  String get hintReadClock24 =>
+      'Kurzer Zeiger: Stunde. Langer Zeiger: Minuten, jede Zahl sind fünf. Nach 12 Uhr zählst du weiter: 13, 14, 15 …';
+
+  @override
+  String get hintSayClock =>
+      'Beim langen Zeiger ist jede Zahl fünf Minuten. Überlege dann, welche Stunde man dabei nennt.';
+
+  @override
+  String get hintBiggestPiece =>
+      'Fang mit dem größten Schein oder der größten Münze an, die noch passt.';
 }

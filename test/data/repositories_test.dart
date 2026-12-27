@@ -692,6 +692,68 @@ void main() {
       expect(pool.map((t) => '${t.a}+${t.b}'), isNot(contains('11+12')));
     });
 
+    group('judges a calculation by how it went lately', () {
+      const task =
+          Task(a: 47, b: 38, op: Operation.add, form: TaskForm.result);
+
+      Future<void> attempt(int userId, {int wrong = 0}) async {
+        final id = await sessions.startSession(
+          userId: userId,
+          lessonId: 'add_100_carry',
+          taskCount: 1,
+          seed: 1,
+        );
+        await sessions.finishSession(
+          sessionId: id,
+          completed: true,
+          results: [
+            TaskResult(task: task, elapsedMs: 3000, wrongAttempts: wrong),
+          ],
+        );
+      }
+
+      Future<List<HardTask>> pool(int userId) => stats.hardTasksInLesson(
+            userId: userId,
+            lessonId: 'add_100_carry',
+          );
+
+      test('one old mistake and three clean runs: gone', () async {
+        final mia =
+            await users.createUser(name: 'Mia', avatar: '🦊', colorIndex: 0);
+        await attempt(mia, wrong: 1);
+        await attempt(mia);
+        await attempt(mia);
+        expect(await pool(mia), isNotEmpty);
+        await attempt(mia);
+        expect(await pool(mia), isEmpty);
+      });
+
+      test('a recent mistake keeps it there', () async {
+        final mia =
+            await users.createUser(name: 'Mia', avatar: '🦊', colorIndex: 0);
+        await attempt(mia);
+        await attempt(mia);
+        await attempt(mia);
+        await attempt(mia, wrong: 1);
+        expect((await pool(mia)).single.occurrences, reviewRecentAttempts);
+      });
+    });
+
+    test('the recent error rate covers only the latest runs', () async {
+      final mia =
+          await users.createUser(name: 'Mia', avatar: '🦊', colorIndex: 0);
+      await recordRun(sessions,
+          userId: mia, lessonId: 'add_20_plain', wrongAttempts: 8);
+      for (var i = 0; i < recentRunsForErrorRate; i++) {
+        await recordRun(sessions, userId: mia, lessonId: 'add_20_plain');
+      }
+      final stat =
+          (await stats.watchLessonStats(mia).first)['add_20_plain']!;
+      expect(stat.runs, 4);
+      expect(stat.errorRate, greaterThan(0));
+      expect(stat.recentErrorRate, 0);
+    });
+
     test('the review pool stays within one lesson', () async {
       final mia =
           await users.createUser(name: 'Mia', avatar: '🦊', colorIndex: 0);

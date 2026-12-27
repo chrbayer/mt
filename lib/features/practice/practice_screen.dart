@@ -19,6 +19,7 @@ import 'practice_controller.dart';
 import '../lessons/pause_notice.dart';
 import 'widgets/big_keypad.dart';
 import 'widgets/choice_keypad.dart';
+import 'widgets/help_card.dart';
 import 'widgets/progress_dots.dart';
 import 'widgets/task_display.dart';
 import '../../l10n/l10n.dart';
@@ -360,6 +361,10 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
           taskCount: widget.taskCount,
           totalMs: _controller!.elapsedMs,
           wrongAttempts: _controller!.wrongAttempts,
+          wrongTasks: [
+            for (final result in _controller!.results)
+              if (result.wrongAttempts > 0) result.task,
+          ],
         ),
       ),
     );
@@ -527,29 +532,48 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                         children: [
                           Expanded(
                             flex: 3,
-                            child: AnimatedBuilder(
-                              animation: _shake,
-                              builder: (context, child) => Transform.translate(
-                                offset: Offset(_shakeOffset(), 0),
-                                child: child,
-                              ),
-                              child: Center(
-                                child: TaskDisplay(
-                                  task: controller.currentTask,
-                                  input: controller.input,
-                                  secondInput: controller.secondInput,
-                                  activeField: controller.activeField,
-                                  onSelectField: controller.canSelectField
-                                      ? (field) => _key(
-                                          () => controller.selectField(field))
-                                      : null,
-                                  feedback: controller.feedback,
-                                  arrangement: widget.lesson.arrangement,
-                                  showCounts: widget.lesson.showCounts,
-                                  clock24: widget.lesson.clock24,
-                                  pieces: controller.pieces,
+                            // The help sits under the task, in the same half:
+                            // the task shrinks to make room, the keypad
+                            // does not move.
+                            child: Column(
+                              children: [
+                                Expanded(
+                                  child: AnimatedBuilder(
+                                    animation: _shake,
+                                    builder: (context, child) =>
+                                        Transform.translate(
+                                      offset: Offset(_shakeOffset(), 0),
+                                      child: child,
+                                    ),
+                                    child: Center(
+                                      child: TaskDisplay(
+                                        task: controller.currentTask,
+                                        input: controller.input,
+                                        secondInput: controller.secondInput,
+                                        activeField: controller.activeField,
+                                        onSelectField: controller.canSelectField
+                                            ? (field) => _key(() => controller
+                                                .selectField(field))
+                                            : null,
+                                        feedback: controller.feedback,
+                                        arrangement: widget.lesson.arrangement,
+                                        showCounts: widget.lesson.showCounts,
+                                        clock24: widget.lesson.clock24,
+                                        pieces: controller.pieces,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                if (controller.helpLevel != HelpLevel.none)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 12),
+                                    child: HelpCard(
+                                      task: controller.currentTask,
+                                      level: controller.helpLevel,
+                                      clock24: widget.lesson.clock24,
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                           const SizedBox(width: 24),

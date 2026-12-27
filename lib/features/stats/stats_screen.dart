@@ -12,6 +12,7 @@ import 'progress_chart.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/lesson_texts.dart';
 import '../../l10n/formatters.dart';
+import '../../l10n/task_texts.dart';
 
 /// Personal statistics: where the child stands per lesson, how the times
 /// developed, and which calculations still cost the most time.
@@ -317,7 +318,7 @@ class _HardTasks extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _render(hard),
+                    taskExample(context.l10n, _task(hard)),
                     style: const TextStyle(
                       fontSize: 21,
                       fontWeight: FontWeight.w600,
@@ -339,17 +340,17 @@ class _HardTasks extends StatelessWidget {
     );
   }
 
-  /// Rebuilds the printed form from the stored operands.
+  /// Rebuilds the task from the stored operands.
   ///
   /// `byName` rather than the old add/sub guess: that guess printed every
   /// multiplication as a subtraction, since it never considered `mul` or
   /// `div` at all.
-  String _render(HardTask hard) => Task(
+  Task _task(HardTask hard) => Task(
         a: hard.a,
         b: hard.b,
         op: Operation.values.byName(hard.op),
         form: TaskForm.values.byName(hard.form),
         c: hard.c,
         op2: hard.op2 == null ? null : Operation.values.byName(hard.op2!),
-      ).toString();
+      );
 }

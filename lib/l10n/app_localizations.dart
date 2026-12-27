@@ -971,29 +971,11 @@ abstract class AppLocalizations {
   /// **'{n}. Blitz ab {time} pro Aufgabe'**
   String resultNextBolt(int n, String time);
 
-  /// No description provided for @resultForThisLesson.
-  ///
-  /// In de, this message translates to:
-  /// **'für diese Lektion'**
-  String get resultForThisLesson;
-
-  /// No description provided for @resultInTotal.
-  ///
-  /// In de, this message translates to:
-  /// **'insgesamt'**
-  String get resultInTotal;
-
   /// No description provided for @resultMetricTasks.
   ///
   /// In de, this message translates to:
   /// **'Aufgaben'**
   String get resultMetricTasks;
-
-  /// No description provided for @resultMetricTotalTime.
-  ///
-  /// In de, this message translates to:
-  /// **'Gesamtzeit'**
-  String get resultMetricTotalTime;
 
   /// Metric label: time per task.
   ///
@@ -1010,7 +992,7 @@ abstract class AppLocalizations {
   /// penalty is a formatted duration, count the number of wrong attempts, seconds the penalty per wrong attempt.
   ///
   /// In de, this message translates to:
-  /// **'Darin sind {penalty} Zeitstrafe für {count, plural, =1{1 Fehlversuch} other{{count} Fehlversuche}} enthalten - {seconds, plural, =1{1 Sekunde} other{{seconds} Sekunden}} für jeden.'**
+  /// **'Die Zeit pro Aufgabe enthält {penalty} Zeitstrafe für {count, plural, =1{1 Fehlversuch} other{{count} Fehlversuche}} - {seconds, plural, =1{1 Sekunde} other{{seconds} Sekunden}} für jeden.'**
   String resultPenalty(String penalty, int count, int seconds);
 
   /// Number of days in a row with practice.
@@ -2780,7 +2762,7 @@ abstract class AppLocalizations {
   /// No description provided for @lessonAddSub10000PlainDesc.
   ///
   /// In de, this message translates to:
-  /// **'4200 + 350, 6870 − 40: vierstellig rechnen, aber ohne Übergang. Jede Stelle für sich.'**
+  /// **'4235 + 2513, 6879 − 1545: vierstellig rechnen, aber ohne Übergang. Jede Stelle für sich.'**
   String get lessonAddSub10000PlainDesc;
 
   /// Asked in the "number bonds to ten" lesson: which number together with a makes ten ("in love" is the children's name for such a pair).
@@ -3268,6 +3250,84 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'HH:mm'**
   String get formatLogTimePattern;
+
+  /// Heading of the help card after two wrong attempts.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp'**
+  String get practiceHintTitle;
+
+  /// Heading of the help card that shows the solution, which the child then types in.
+  ///
+  /// In de, this message translates to:
+  /// **'So geht es - tippe die Lösung ein'**
+  String get practiceSolutionTitle;
+
+  /// Heading of the row of tasks that needed a second go; keep it short and friendly.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war knifflig'**
+  String get resultTrickyHeading;
+
+  /// No description provided for @hintCountOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Fang bei der größeren Zahl an und zähle Schritt für Schritt weiter.'**
+  String get hintCountOn;
+
+  /// No description provided for @hintCountBack.
+  ///
+  /// In de, this message translates to:
+  /// **'Zähle Schritt für Schritt rückwärts.'**
+  String get hintCountBack;
+
+  /// No description provided for @hintTakeAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier wird alles weggenommen. Was bleibt dann übrig?'**
+  String get hintTakeAll;
+
+  /// No description provided for @hintTimesOne.
+  ///
+  /// In de, this message translates to:
+  /// **'Mal 1 heißt: Die andere Zahl ist nur ein einziges Mal da.'**
+  String get hintTimesOne;
+
+  /// Tip for a division with remainder; divisor and dividend are numbers. Must not give away the answer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie oft passt {divisor} ganz in {dividend}? Was dann noch übrig bleibt, ist der Rest.'**
+  String hintRemainder(int divisor, int dividend);
+
+  /// No description provided for @hintCountPictures.
+  ///
+  /// In de, this message translates to:
+  /// **'Zähle langsam und tippe jedes Bild dabei an.'**
+  String get hintCountPictures;
+
+  /// No description provided for @hintReadClock.
+  ///
+  /// In de, this message translates to:
+  /// **'Der kurze Zeiger zeigt die Stunde, der lange die Minuten. Jede Zahl sind fünf Minuten.'**
+  String get hintReadClock;
+
+  /// No description provided for @hintReadClock24.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurzer Zeiger: Stunde. Langer Zeiger: Minuten, jede Zahl sind fünf. Nach 12 Uhr zählst du weiter: 13, 14, 15 …'**
+  String get hintReadClock24;
+
+  /// No description provided for @hintSayClock.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim langen Zeiger ist jede Zahl fünf Minuten. Überlege dann, welche Stunde man dabei nennt.'**
+  String get hintSayClock;
+
+  /// No description provided for @hintBiggestPiece.
+  ///
+  /// In de, this message translates to:
+  /// **'Fang mit dem größten Schein oder der größten Münze an, die noch passt.'**
+  String get hintBiggestPiece;
 }
 
 class _AppLocalizationsDelegate

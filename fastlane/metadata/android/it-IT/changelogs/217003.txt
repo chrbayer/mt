@@ -1,0 +1,5 @@
+Novità: aiuto dopo gli errori. Al secondo errore compare un suggerimento, al terzo la soluzione da scrivere; il punteggio non cambia.
+
+Alla fine del giro si vedono i calcoli difficili con la soluzione. Un calcolo esce dal ripasso quando riesce di nuovo, e il consiglio segue gli ultimi giri.
+
+Un po’ più di tempo per i fulmini con grandi moltiplicazioni e divisioni e con l’orologio a 24 ore.

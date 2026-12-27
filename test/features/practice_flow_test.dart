@@ -9,6 +9,7 @@ import 'package:mathe_trainer/domain/scoring.dart';
 import 'package:mathe_trainer/domain/task.dart';
 import 'package:mathe_trainer/features/practice/practice_screen.dart';
 import 'package:mathe_trainer/features/result/result_screen.dart';
+import 'package:mathe_trainer/features/practice/widgets/help_card.dart';
 import 'package:mathe_trainer/features/practice/widgets/task_display.dart';
 import 'package:mathe_trainer/providers.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';
@@ -122,6 +123,36 @@ void main() {
     expect(starsFor(session.wrongAttempts, session.taskCount, scored: true), 2);
   });
 
+  testWidgets('a tip after two misses, the solution after three',
+      (tester) async {
+    await pumpPractice(tester, taskCount: 10);
+    final task = currentTask(tester);
+    final wrong = task.expected == 99 ? 98 : 99;
+    final keypad = tester.getRect(find.byKey(const Key('digit-5')));
+
+    Future<void> miss() async {
+      await typeNumber(tester, wrong);
+      await submit(tester);
+    }
+
+    await miss();
+    expect(find.byType(HelpCard), findsNothing);
+    await miss();
+    expect(find.text('Tipp'), findsOneWidget);
+    await miss();
+    expect(find.text('Tipp'), findsNothing);
+    expect(find.text('So geht es - tippe die Lösung ein'), findsOneWidget);
+    expect(find.text('${task.a} + ${task.b} = ${task.expected}'),
+        findsOneWidget);
+    // The keypad stays where it was.
+    expect(tester.getRect(find.byKey(const Key('digit-5'))), keypad);
+
+    await typeNumber(tester, task.expected);
+    await submit(tester);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(HelpCard), findsNothing);
+  });
+
   testWidgets('the active profile stays visible while practising',
       (tester) async {
     await pumpPractice(tester);
@@ -167,7 +198,6 @@ void main() {
     // 48 s of calculating plus 2 x 3 s penalty is 54 s, or 5,4 s per task -
     // and that is the number the leaderboard will rank.
     await pumpResult(2);
-    expect(find.text('54,0 s'), findsOneWidget);
     expect(find.text('5,4 s'), findsOneWidget);
     expect(find.text('4,8 s'), findsNothing);
     expect(
@@ -175,9 +205,8 @@ void main() {
       findsOneWidget,
     );
 
-    // A clean run needs no explanation: the total is simply the elapsed time.
+    // A clean run needs no explanation: there is no penalty in the time.
     await pumpResult(0);
-    expect(find.text('48,0 s'), findsOneWidget);
     expect(find.text('4,8 s'), findsOneWidget);
     expect(find.textContaining('Zeitstrafe'), findsNothing);
   });

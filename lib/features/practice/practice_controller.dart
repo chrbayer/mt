@@ -10,6 +10,16 @@ enum AnswerFeedback { none, correct, wrong }
 /// Which box the keypad writes into. Only a division with remainder has two.
 enum AnswerField { primary, second }
 
+/// How much help the current task offers. Help costs nothing extra: the
+/// wrong attempts that led to it have already counted.
+enum HelpLevel { none, tip, solution }
+
+/// Wrong attempts at the same task after which a tip appears ...
+const int tipAfterWrongAttempts = 2;
+
+/// ... and after which the solution does.
+const int solutionAfterWrongAttempts = 3;
+
 /// Drives one practice run: current task, typed digits, timing and results.
 ///
 /// Deliberately free of any widget code so the rules - especially "the clock
@@ -103,6 +113,17 @@ class PracticeController extends ChangeNotifier {
   bool get hasSecondField => _expectedSecond != null;
 
   AnswerFeedback get feedback => _feedback;
+
+  /// Wrong attempts at the task on screen.
+  int get wrongAttemptsOnTask => _wrongForCurrentTask;
+
+  /// Grows with the wrong attempts, stays while typing and starts over with
+  /// the next task.
+  HelpLevel get helpLevel => _wrongForCurrentTask >= solutionAfterWrongAttempts
+      ? HelpLevel.solution
+      : _wrongForCurrentTask >= tipAfterWrongAttempts
+          ? HelpLevel.tip
+          : HelpLevel.none;
   bool get isPaused => _paused;
   bool get isFinished => _finished;
   List<TaskResult> get results => List.unmodifiable(_results);

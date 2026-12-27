@@ -261,6 +261,15 @@ class LessonSpec {
       _ => 1.0,
     };
 
+    // Targets may be raised but **never lowered**: bolts are worked out from
+    // the stored times every time they are shown, so a lower target would take
+    // bolts away from children who already have them.
+    //
+    // 8 · 21 is real working out where 30 · 4 is a table fact with a nought.
+    final byScale = scale == FactorScale.twoDigit ? 1.5 : 1.0;
+    // Converting to the 24-hour clock is a step of its own.
+    final byClock = clock24 ? 1.25 : 1.0;
+
     final byCarry = carry == CarryMode.required ? 1.15 : 1.0;
     final byOp = op == ArithmeticOp.mixed ? 1.1 : 1.0;
 
@@ -277,9 +286,15 @@ class LessonSpec {
 
     // To a tenth of a second: the targets are shown to children, and
     // "6,9 s" is a number to aim at while "6,873 s" is noise.
-    return ((base * byForm * byRound * byCarry * byOp * byTable) / 100)
-            .round() *
-        100;
+    final target = base *
+        byForm *
+        byRound *
+        byScale *
+        byClock *
+        byCarry *
+        byOp *
+        byTable;
+    return (target / 100).round() * 100;
   }
 
   @override

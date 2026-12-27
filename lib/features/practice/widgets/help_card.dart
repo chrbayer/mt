@@ -1,0 +1,91 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../domain/clock_speech.dart';
+import '../../../domain/task.dart';
+import '../../../domain/task_hint.dart';
+import '../../../l10n/hint_texts.dart';
+import '../../../l10n/l10n.dart';
+import '../../../theme/app_theme.dart';
+import '../practice_controller.dart';
+
+/// The calm card under a task that has been missed twice: first a way towards
+/// the answer, after the third miss the answer itself - which the child still
+/// types in.
+///
+/// No red and no word about mistakes: the answer box has said that already.
+class HelpCard extends StatelessWidget {
+  final Task task;
+  final HelpLevel level;
+  final bool clock24;
+
+  const HelpCard({
+    super.key,
+    required this.task,
+    required this.level,
+    this.clock24 = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final solution = level == HelpLevel.solution;
+    final lines = solution
+        ? [
+            taskSolution(
+              l10n,
+              task,
+              ClockSpeech.forLanguage(
+                Localizations.localeOf(context).languageCode,
+              ),
+            ),
+          ]
+        : hintLines(l10n, task, hintFor(task, clock24: clock24));
+    // Calculations read larger than sentences.
+    final words = !solution && hintFor(task, clock24: clock24) is AdviceHint;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.primary, width: 2),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            solution ? Icons.edit_outlined : Icons.lightbulb_outline,
+            size: 34,
+            color: AppColors.primary,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  solution ? l10n.practiceSolutionTitle : l10n.practiceHintTitle,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+                for (final line in lines)
+                  Text(
+                    line,
+                    style: TextStyle(
+                      fontSize: words ? 22 : 26,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.text,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

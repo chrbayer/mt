@@ -1,0 +1,5 @@
+Nuevo: ayuda tras los fallos. Al segundo fallo aparece una pista y al tercero la solución para escribirla; la puntuación no cambia.
+
+Al terminar, se muestran las cuentas difíciles con su solución. Una cuenta sale del repaso cuando vuelve a salir bien, y la sugerencia mira las últimas rondas.
+
+Algo más de tiempo para los rayos en multiplicaciones y divisiones grandes y en el reloj de 24 horas.

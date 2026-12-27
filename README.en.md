@@ -137,6 +137,15 @@ no network.
   full set of items — number bonds to 10, telling the time — the hard problems
   move to the front instead: a round shorter than the full set would otherwise
   skip them by chance.
+* **Help after mistakes**: after the second wrong attempt at the same problem a
+  hint appears below it (for example `47 + 20 = 67`, `67 + 5 = ?`), after the
+  third the answer, which the child types in. Scoring is unchanged; help costs
+  nothing extra.
+* **These were tricky**: after a round, the result screen lists the problems that
+  did not work the first time, with their answers.
+* **Review**: a quarter of each round is made of problems this child was slow or
+  wrong on recently. Only the latest three attempts at a problem count, so what
+  is solid again drops out. Can be switched off per profile.
 * **Recommendation**: above the catalog there is a suggestion — first a shaky
   lesson, otherwise something new, otherwise something not practiced for a long
   time.
@@ -267,7 +276,7 @@ children slower, not faster.
 result screen, in the learning curve, and in the leaderboards — the same everywhere.
 The penalty prevents fast guessing from winning; because the time is normalized per
 problem, rounds of 10 and of 50 problems stay fairly comparable. If there were wrong
-attempts, the result screen shows how much penalty is in the total time. Only
+attempts, the result screen shows how much penalty is in the time per problem. Only
 completed rounds with at least 10 problems make it onto the leaderboards.
 
 ## Structure

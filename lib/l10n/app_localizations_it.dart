@@ -581,16 +581,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get resultForThisLesson => 'per questa lezione';
-
-  @override
-  String get resultInTotal => 'in tutto';
-
-  @override
   String get resultMetricTasks => 'Calcoli';
-
-  @override
-  String get resultMetricTotalTime => 'Tempo totale';
 
   @override
   String get resultMetricPerTask => 'Per calcolo';
@@ -612,7 +603,7 @@ class AppLocalizationsIt extends AppLocalizations {
       other: '$seconds secondi',
       one: '1 secondo',
     );
-    return 'Include una penalità di $penalty per $_temp0 - $_temp1 ciascuno.';
+    return 'Il tempo per calcolo include una penalità di $penalty per $_temp0 - $_temp1 ciascuno.';
   }
 
   @override
@@ -1687,7 +1678,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get lessonAddSub10000PlainDesc =>
-      '4200 + 350, 6870 − 40: numeri di quattro cifre, ma senza cambio. Un posto alla volta.';
+      '4235 + 2513, 6879 − 1545: numeri di quattro cifre, ma senza cambio. Un posto alla volta.';
 
   @override
   String taskQuestionPartner(int a) {
@@ -2034,4 +2025,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get formatLogTimePattern => 'HH:mm';
+
+  @override
+  String get practiceHintTitle => 'Suggerimento';
+
+  @override
+  String get practiceSolutionTitle => 'Si fa così: scrivi la soluzione';
+
+  @override
+  String get resultTrickyHeading => 'Questi erano tosti';
+
+  @override
+  String get hintCountOn =>
+      'Parti dal numero più grande e continua a contare passo dopo passo.';
+
+  @override
+  String get hintCountBack => 'Conta all’indietro passo dopo passo.';
+
+  @override
+  String get hintTakeAll => 'Qui si toglie tutto. Che cosa resta?';
+
+  @override
+  String get hintTimesOne =>
+      'Per 1 vuol dire: l’altro numero c’è una volta sola.';
+
+  @override
+  String hintRemainder(int divisor, int dividend) {
+    return 'Quante volte intere sta il $divisor nel $dividend? Quello che avanza è il resto.';
+  }
+
+  @override
+  String get hintCountPictures => 'Conta piano e tocca ogni figura.';
+
+  @override
+  String get hintReadClock =>
+      'La lancetta corta segna le ore, quella lunga i minuti. Ogni numero vale cinque minuti.';
+
+  @override
+  String get hintReadClock24 =>
+      'Lancetta corta: le ore. Lunga: i minuti, cinque per numero. Dopo le 12 si continua: 13, 14, 15 …';
+
+  @override
+  String get hintSayClock =>
+      'Per la lancetta lunga ogni numero vale cinque minuti. Poi pensa quale ora si dice.';
+
+  @override
+  String get hintBiggestPiece =>
+      'Comincia dalla banconota o dalla moneta più grande che ci sta ancora.';
 }

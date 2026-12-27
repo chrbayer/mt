@@ -1,0 +1,5 @@
+New: help after mistakes. After the second wrong try a hint appears, after the third the answer to type in - scoring is unchanged.
+
+After a round the tricky problems are listed with their answers. Problems leave the review once they are solid again, and the suggestion follows the latest rounds.
+
+A little more time for bolts with big multiplication and division and the 24-hour clock.

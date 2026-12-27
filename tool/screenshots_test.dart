@@ -18,6 +18,7 @@ import 'package:mathe_trainer/features/practice/practice_screen.dart';
 import 'package:mathe_trainer/features/profiles/profile_select_screen.dart';
 import 'package:mathe_trainer/features/result/result_screen.dart';
 import 'package:mathe_trainer/features/stats/stats_screen.dart';
+import 'package:mathe_trainer/l10n/l10n.dart';
 import 'package:mathe_trainer/providers.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';
 
@@ -325,6 +326,9 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('de'),
           debugShowCheckedModeBanner: false,
           theme: _screenshotTheme(),
           home: screen,

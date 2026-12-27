@@ -581,16 +581,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get resultForThisLesson => 'for this lesson';
-
-  @override
-  String get resultInTotal => 'in total';
-
-  @override
   String get resultMetricTasks => 'Problems';
-
-  @override
-  String get resultMetricTotalTime => 'Total time';
 
   @override
   String get resultMetricPerTask => 'Per problem';
@@ -612,7 +603,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$seconds seconds',
       one: '1 second',
     );
-    return 'This includes a time penalty of $penalty for $_temp0 - $_temp1 for each.';
+    return 'The time per problem includes a penalty of $penalty for $_temp0 - $_temp1 for each.';
   }
 
   @override
@@ -1684,7 +1675,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonAddSub10000PlainDesc =>
-      '4200 + 350, 6870 − 40: four-digit numbers, but without regrouping. One place at a time.';
+      '4235 + 2513, 6879 − 1545: four-digit numbers, but without regrouping. One place at a time.';
 
   @override
   String taskQuestionPartner(int a) {
@@ -2030,4 +2021,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get formatLogTimePattern => 'h:mm a';
+
+  @override
+  String get practiceHintTitle => 'Hint';
+
+  @override
+  String get practiceSolutionTitle => 'Here is how - type in the answer';
+
+  @override
+  String get resultTrickyHeading => 'These were tricky';
+
+  @override
+  String get hintCountOn =>
+      'Start with the bigger number and count on step by step.';
+
+  @override
+  String get hintCountBack => 'Count backwards step by step.';
+
+  @override
+  String get hintTakeAll => 'Everything is taken away here. What is left?';
+
+  @override
+  String get hintTimesOne =>
+      'Times 1 means: the other number is there just once.';
+
+  @override
+  String hintRemainder(int divisor, int dividend) {
+    return 'How many whole times does $divisor fit into $dividend? What is left over is the remainder.';
+  }
+
+  @override
+  String get hintCountPictures =>
+      'Count slowly and touch each picture as you go.';
+
+  @override
+  String get hintReadClock =>
+      'The short hand shows the hour, the long hand the minutes. Each number is five minutes.';
+
+  @override
+  String get hintReadClock24 =>
+      'Short hand: hour. Long hand: minutes, five for each number. After 12 you keep counting: 13, 14, 15 …';
+
+  @override
+  String get hintSayClock =>
+      'For the long hand, each number is five minutes. Then think about which hour you name.';
+
+  @override
+  String get hintBiggestPiece =>
+      'Start with the biggest note or coin that still fits.';
 }

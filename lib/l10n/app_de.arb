@@ -629,16 +629,13 @@
       }
     }
   },
-  "resultForThisLesson": "für diese Lektion",
-  "resultInTotal": "insgesamt",
   "resultMetricTasks": "Aufgaben",
-  "resultMetricTotalTime": "Gesamtzeit",
   "resultMetricPerTask": "Pro Aufgabe",
   "@resultMetricPerTask": {
     "description": "Metric label: time per task."
   },
   "resultMetricErrors": "Fehler",
-  "resultPenalty": "Darin sind {penalty} Zeitstrafe für {count, plural, =1{1 Fehlversuch} other{{count} Fehlversuche}} enthalten - {seconds, plural, =1{1 Sekunde} other{{seconds} Sekunden}} für jeden.",
+  "resultPenalty": "Die Zeit pro Aufgabe enthält {penalty} Zeitstrafe für {count, plural, =1{1 Fehlversuch} other{{count} Fehlversuche}} - {seconds, plural, =1{1 Sekunde} other{{seconds} Sekunden}} für jeden.",
   "@resultPenalty": {
     "description": "penalty is a formatted duration, count the number of wrong attempts, seconds the penalty per wrong attempt.",
     "placeholders": {
@@ -1393,7 +1390,7 @@
   "lessonPlaceValue10000Title": "Einer, Zehner, Hunderter, Tausender",
   "lessonPlaceValue10000Desc": "Wie viele Einer, Zehner, Hunderter und Tausender sind es? Welche Zahl ist das zusammen? Es können auch mehr als neun von einer Sorte sein.",
   "lessonAddSub10000PlainTitle": "Plus und Minus ohne Übergang",
-  "lessonAddSub10000PlainDesc": "4200 + 350, 6870 − 40: vierstellig rechnen, aber ohne Übergang. Jede Stelle für sich.",
+  "lessonAddSub10000PlainDesc": "4235 + 2513, 6879 − 1545: vierstellig rechnen, aber ohne Übergang. Jede Stelle für sich.",
   "taskQuestionPartner": "Welche Zahl ist mit {a} verliebt?",
   "@taskQuestionPartner": {
     "description": "Asked in the \"number bonds to ten\" lesson: which number together with a makes ten (\"in love\" is the children's name for such a pair).",
@@ -1816,5 +1813,38 @@
   "formatLogTimePattern": "HH:mm",
   "@formatLogTimePattern": {
     "description": "ICU/intl date pattern for the time in a list of rounds, next to the date. Stays aligned in a column, so German keeps the leading zero."
-  }
+  },
+  "practiceHintTitle": "Tipp",
+  "@practiceHintTitle": {
+    "description": "Heading of the help card after two wrong attempts."
+  },
+  "practiceSolutionTitle": "So geht es - tippe die Lösung ein",
+  "@practiceSolutionTitle": {
+    "description": "Heading of the help card that shows the solution, which the child then types in."
+  },
+  "resultTrickyHeading": "Das war knifflig",
+  "@resultTrickyHeading": {
+    "description": "Heading of the row of tasks that needed a second go; keep it short and friendly."
+  },
+  "hintCountOn": "Fang bei der größeren Zahl an und zähle Schritt für Schritt weiter.",
+  "hintCountBack": "Zähle Schritt für Schritt rückwärts.",
+  "hintTakeAll": "Hier wird alles weggenommen. Was bleibt dann übrig?",
+  "hintTimesOne": "Mal 1 heißt: Die andere Zahl ist nur ein einziges Mal da.",
+  "hintRemainder": "Wie oft passt {divisor} ganz in {dividend}? Was dann noch übrig bleibt, ist der Rest.",
+  "@hintRemainder": {
+    "description": "Tip for a division with remainder; divisor and dividend are numbers. Must not give away the answer.",
+    "placeholders": {
+      "divisor": {
+        "type": "int"
+      },
+      "dividend": {
+        "type": "int"
+      }
+    }
+  },
+  "hintCountPictures": "Zähle langsam und tippe jedes Bild dabei an.",
+  "hintReadClock": "Der kurze Zeiger zeigt die Stunde, der lange die Minuten. Jede Zahl sind fünf Minuten.",
+  "hintReadClock24": "Kurzer Zeiger: Stunde. Langer Zeiger: Minuten, jede Zahl sind fünf. Nach 12 Uhr zählst du weiter: 13, 14, 15 …",
+  "hintSayClock": "Beim langen Zeiger ist jede Zahl fünf Minuten. Überlege dann, welche Stunde man dabei nennt.",
+  "hintBiggestPiece": "Fang mit dem größten Schein oder der größten Münze an, die noch passt."
 }

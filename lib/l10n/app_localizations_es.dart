@@ -582,16 +582,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get resultForThisLesson => 'en esta lección';
-
-  @override
-  String get resultInTotal => 'en total';
-
-  @override
   String get resultMetricTasks => 'Operaciones';
-
-  @override
-  String get resultMetricTotalTime => 'Tiempo total';
 
   @override
   String get resultMetricPerTask => 'Por operación';
@@ -604,8 +595,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count intentos fallidos',
-      one: '1 intento fallido',
+      other: '$count fallos',
+      one: '1 fallo',
     );
     String _temp1 = intl.Intl.pluralLogic(
       seconds,
@@ -613,7 +604,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$seconds segundos',
       one: '1 segundo',
     );
-    return 'Incluye una penalización de $penalty por $_temp0: $_temp1 por cada uno.';
+    return 'El tiempo por cuenta incluye $penalty de penalización: $_temp0, $_temp1 cada uno.';
   }
 
   @override
@@ -1690,7 +1681,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get lessonAddSub10000PlainDesc =>
-      '4200 + 350, 6870 − 40: números de cuatro cifras, pero sin llevadas. Una posición cada vez.';
+      '4235 + 2513, 6879 − 1545: números de cuatro cifras, pero sin llevadas. Una posición cada vez.';
 
   @override
   String taskQuestionPartner(int a) {
@@ -2035,4 +2026,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get formatLogTimePattern => 'HH:mm';
+
+  @override
+  String get practiceHintTitle => 'Pista';
+
+  @override
+  String get practiceSolutionTitle => 'Así se hace: escribe la solución';
+
+  @override
+  String get resultTrickyHeading => 'Esto ha costado';
+
+  @override
+  String get hintCountOn =>
+      'Empieza en el número más grande y sigue contando paso a paso.';
+
+  @override
+  String get hintCountBack => 'Cuenta hacia atrás paso a paso.';
+
+  @override
+  String get hintTakeAll => 'Aquí se quita todo. ¿Qué queda?';
+
+  @override
+  String get hintTimesOne =>
+      'Por 1 significa: el otro número está una sola vez.';
+
+  @override
+  String hintRemainder(int divisor, int dividend) {
+    return '¿Cuántas veces enteras cabe $divisor en $dividend? Lo que sobra es el resto.';
+  }
+
+  @override
+  String get hintCountPictures => 'Cuenta despacio y toca cada dibujo.';
+
+  @override
+  String get hintReadClock =>
+      'La aguja corta marca la hora, la larga los minutos. Cada número son cinco minutos.';
+
+  @override
+  String get hintReadClock24 =>
+      'Aguja corta: la hora. Larga: los minutos, cinco por número. Después de las 12 se sigue: 13, 14, 15 …';
+
+  @override
+  String get hintSayClock =>
+      'En la aguja larga, cada número son cinco minutos. Luego piensa qué hora se dice.';
+
+  @override
+  String get hintBiggestPiece =>
+      'Empieza por el billete o la moneda más grande que todavía quepa.';
 }

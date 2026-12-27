@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/db/app_database.dart';
 import '../../domain/assignment.dart';
+import '../../domain/clock_speech.dart';
 import '../../domain/lesson.dart';
 import '../../domain/scoring.dart';
+import '../../domain/task.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../common/star_row.dart';
@@ -15,6 +17,11 @@ import '../practice/practice_screen.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/lesson_texts.dart';
 import '../../l10n/formatters.dart';
+import '../../l10n/hint_texts.dart';
+
+/// Below this height the screen tightens its spacing: a 10" tablet at density
+/// 2 has 600 dp, and everything this screen can say has to fit at once.
+const double _compactHeight = 700;
 
 /// Shown after a completed run: what was achieved, and whether it was faster
 /// than last time.
@@ -25,6 +32,9 @@ class ResultScreen extends ConsumerWidget {
   final int totalMs;
   final int wrongAttempts;
 
+  /// The tasks that needed a second go, in the order they came up.
+  final List<Task> wrongTasks;
+
   const ResultScreen({
     super.key,
     required this.lesson,
@@ -32,10 +42,18 @@ class ResultScreen extends ConsumerWidget {
     required this.taskCount,
     required this.totalMs,
     required this.wrongAttempts,
+    this.wrongTasks = const [],
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final compact = MediaQuery.sizeOf(context).height < _compactHeight;
+    // The same calculation only once.
+    final seen = <String>{};
+    final tricky = [
+      for (final task in wrongTasks)
+        if (seen.add(task.key)) task,
+    ];
     // Whether this run was allowed to earn anything. Read from the stored
     // session rather than worked out again: the decision was made when the
     // run finished, against the cap as it stood then.
@@ -118,7 +136,9 @@ class ResultScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 20, 40, 32),
+          padding: compact
+              ? const EdgeInsets.fromLTRB(28, 10, 40, 16)
+              : const EdgeInsets.fromLTRB(28, 20, 40, 32),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -156,8 +176,13 @@ class ResultScreen extends ConsumerWidget {
                                     : context.l10n.resultDoneName(user.name),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style:
-                                    Theme.of(context).textTheme.headlineLarge,
+                                style: compact
+                                    ? Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium
+                                    : Theme.of(context)
+                                        .textTheme
+                                        .headlineLarge,
                               ),
                             ),
                           ],
@@ -170,17 +195,39 @@ class ResultScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  // Up here rather than on a line of its own: the column has
+                  // no room to spare, and the tasks that went wrong need it
+                  // more than the streak does.
+                  if (streak >= 2) ...[
+                    const SizedBox(width: 16),
+                    const Icon(Icons.local_fire_department_outlined,
+                        size: 30, color: AppColors.profile1),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          context.l10n.resultStreak(streak),
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.profile1,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: compact ? 6 : 20),
               Center(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    StarRow(earned: stars, size: 76),
+                    StarRow(earned: stars, size: compact ? 56 : 76),
                     if (lesson.targetMsPerTask > 0) ...[
                       const SizedBox(width: 28),
-                      BoltRow(earned: bolts, size: 76),
+                      BoltRow(earned: bolts, size: compact ? 56 : 76),
                     ],
                   ],
                 ),
@@ -199,52 +246,6 @@ context.l10n.resultNextBolt(bolts + 1, formatPerTask(context.l10n, nextBolt)),
                     ),
                   ),
                 ),
-              const SizedBox(height: 10),
-              if (user != null)
-                Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      StarRow(
-                        earned: ref
-                                .watch(lessonStatsProvider(user.id))
-                                .value?[lesson.id]
-                                ?.bestStars ??
-                            stars,
-                        size: 22,
-                      ),
-                      if (lesson.targetMsPerTask > 0) ...[
-                        const SizedBox(width: 6),
-                        BoltRow(
-                          earned: ref
-                                  .watch(lessonStatsProvider(user.id))
-                                  .value?[lesson.id]
-                                  ?.bestBolts ??
-                              bolts,
-                          size: 22,
-                        ),
-                      ],
-                      const SizedBox(width: 8),
-                      Text(
-                        context.l10n.resultForThisLesson,
-                        style: const TextStyle(
-                            fontSize: 18, color: AppColors.textMuted),
-                      ),
-                      const SizedBox(width: 24),
-                      StarTotal(
-                        earned:
-                            ref.watch(starTotalsProvider).value?[user.id] ?? 0,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        context.l10n.resultInTotal,
-                        style: const TextStyle(
-                            fontSize: 18, color: AppColors.textMuted),
-                      ),
-                    ],
-                  ),
-                ),
               // The extra line takes the space the gap below would have had:
               // this column has no room to grow, and the explanation is
               // worth more than the air. One line at most, so the two share
@@ -255,7 +256,7 @@ context.l10n.resultNextBolt(bolts + 1, formatPerTask(context.l10n, nextBolt)),
               // apply while one is open anyway - the cap is suspended, and
               // an assignment never asks for fewer than ten tasks.
               if (goal != null) ...[
-                const SizedBox(height: 10),
+                SizedBox(height: compact ? 6 : 10),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 40),
                   child: AssignmentGoalHint(
@@ -266,9 +267,9 @@ context.l10n.resultNextBolt(bolts + 1, formatPerTask(context.l10n, nextBolt)),
                     fontSize: 17,
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: compact ? 4 : 6),
               ] else if (usedUpToday != null) ...[
-                const SizedBox(height: 10),
+                SizedBox(height: compact ? 6 : 10),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 40),
                   child: UsedUpTodayHint(
@@ -276,9 +277,9 @@ context.l10n.resultNextBolt(bolts + 1, formatPerTask(context.l10n, nextBolt)),
                     fontSize: 17,
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: compact ? 4 : 6),
               ] else if (taskCount < minTasksForAward && lesson.scored) ...[
-                const SizedBox(height: 10),
+                SizedBox(height: compact ? 6 : 10),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 40),
                   child: ShortRunHint(
@@ -287,64 +288,52 @@ context.l10n.resultNextBolt(bolts + 1, formatPerTask(context.l10n, nextBolt)),
                     fontSize: 17,
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: compact ? 4 : 6),
               ] else
-                const SizedBox(height: 16),
+                SizedBox(height: compact ? 8 : 16),
               Row(
                 children: [
-                  _Metric(label: context.l10n.resultMetricTasks, value: '$taskCount'),
+                  _Metric(
+                    label: context.l10n.resultMetricTasks,
+                    value: '$taskCount',
+                    compact: compact,
+                  ),
                   // A lesson that is not scored shows no times at all - not
                   // even a quiet one. Counting apples is not a race.
-                  if (lesson.scored) ...[
-                    _Metric(
-                      label: context.l10n.resultMetricTotalTime,
-                      value: formatDuration(context.l10n, scoredTotal),
-                    ),
+                  if (lesson.scored)
                     _Metric(
                       label: context.l10n.resultMetricPerTask,
                       value: formatPerTask(context.l10n, perTask),
                       highlight: true,
+                      compact: compact,
                     ),
-                  ],
-                  _Metric(label: context.l10n.resultMetricErrors, value: '$wrongAttempts'),
+                  _Metric(
+                    label: context.l10n.resultMetricErrors,
+                    value: '$wrongAttempts',
+                    compact: compact,
+                  ),
                 ],
               ),
-              // Where the extra seconds came from. Without this the total
-              // would not match a stopwatch, and the rule would stay a
+              // Where the extra seconds came from. Without this the time per
+              // task would not match a stopwatch, and the rule would stay a
               // mystery until it cost a place in the ranking.
               if (wrongAttempts > 0 && lesson.scored)
                 Padding(
-                  padding: const EdgeInsets.only(top: 14),
+                  padding: EdgeInsets.only(top: compact ? 6 : 14),
                   child: Text(
 context.l10n.resultPenalty(formatDuration(context.l10n, penalty), wrongAttempts,
                         wrongAttemptPenaltyMs ~/ 1000),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 19,
+                    style: TextStyle(
+                      fontSize: compact ? 17 : 19,
                       color: AppColors.textMuted,
                     ),
                   ),
                 ),
-              const SizedBox(height: 20),
-              if (streak >= 2)
+              if (tricky.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.local_fire_department_outlined,
-                          size: 30, color: AppColors.profile1),
-                      const SizedBox(width: 10),
-                      Text(
-                        context.l10n.resultStreak(streak),
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.profile1,
-                        ),
-                      ),
-                    ],
-                  ),
+                  padding: EdgeInsets.only(top: compact ? 8 : 18),
+                  child: _TrickyTasks(tasks: tricky),
                 ),
               if (user != null && sessionId != null && lesson.scored)
                 Expanded(
@@ -362,7 +351,7 @@ context.l10n.resultPenalty(formatDuration(context.l10n, penalty), wrongAttempts,
               // same question the start dialog asks.
               if (gate.pause != null)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: EdgeInsets.only(bottom: compact ? 8 : 12),
                   child: PauseNotice(allowance: gate.pause!, compact: true),
                 ),
               Row(
@@ -440,8 +429,8 @@ class _ComparisonToLastRun extends ConsumerWidget {
       builder: (context, snapshot) {
         final previous = snapshot.data;
         if (previous == null) {
-          return Center(
-            child: Text(
+          return _shrink(
+            Text(
               context.l10n.resultFirstRun,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 24, color: AppColors.textMuted),
@@ -462,8 +451,8 @@ class _ComparisonToLastRun extends ConsumerWidget {
                 ? context.l10n.resultFaster(formatPerTask(context.l10n, delta))
                 : context.l10n.resultSlower(formatPerTask(context.l10n, -delta));
 
-        return Center(
-          child: Row(
+        return _shrink(
+          Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
@@ -490,14 +479,83 @@ class _ComparisonToLastRun extends ConsumerWidget {
   }
 }
 
+/// Centres [child] and scales it down where the screen leaves it less height
+/// than it needs.
+Widget _shrink(Widget child) => LayoutBuilder(
+      builder: (context, constraints) => Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+            child: child,
+          ),
+        ),
+      ),
+    );
+
+/// The tasks that needed a second go, each with its solution. One row that
+/// scrolls sideways, so that any number of them fits without the column
+/// growing.
+class _TrickyTasks extends StatelessWidget {
+  final List<Task> tasks;
+
+  const _TrickyTasks({required this.tasks});
+
+  @override
+  Widget build(BuildContext context) {
+    final speech = ClockSpeech.forLanguage(
+      Localizations.localeOf(context).languageCode,
+    );
+    return Row(
+      children: [
+        Text(
+          context.l10n.resultTrickyHeading,
+          style: const TextStyle(fontSize: 19, color: AppColors.textMuted),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final task in tasks)
+                  Container(
+                    margin: const EdgeInsets.only(right: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      border: Border.all(color: AppColors.divider, width: 1.5),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      taskWithSolution(context.l10n, task, speech),
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Metric extends StatelessWidget {
   final String label;
   final String value;
   final bool highlight;
+  final bool compact;
 
   const _Metric({
     required this.label,
     required this.value,
+    required this.compact,
     this.highlight = false,
   });
 
@@ -506,7 +564,7 @@ class _Metric extends StatelessWidget {
     return Expanded(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 6),
-        padding: const EdgeInsets.symmetric(vertical: 18),
+        padding: EdgeInsets.symmetric(vertical: compact ? 6 : 18),
         decoration: BoxDecoration(
           color: highlight ? AppColors.correctSoft : AppColors.surface,
           border: Border.all(
@@ -520,12 +578,12 @@ class _Metric extends StatelessWidget {
             Text(
               value,
               style: TextStyle(
-                fontSize: 38,
+                fontSize: compact ? 30 : 38,
                 fontWeight: FontWeight.w700,
                 color: highlight ? AppColors.correct : AppColors.text,
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: compact ? 0 : 4),
             Text(
               label,
               style: const TextStyle(fontSize: 18, color: AppColors.textMuted),

@@ -4,6 +4,15 @@ import '../../domain/lesson.dart';
 import '../../domain/scoring.dart';
 import '../db/app_database.dart';
 
+/// How many of the latest attempts at one calculation decide whether it goes
+/// back into the review. Judged over everything ever done, one slip would
+/// keep a calculation in the pool for good.
+const int reviewRecentAttempts = 3;
+
+/// How many of the latest runs of a lesson say how it is going **now** - what
+/// [LessonStat.recentErrorRate] covers.
+const int recentRunsForErrorRate = 3;
+
 /// Aggregated results of one child in one lesson.
 class LessonStat {
   final String lessonId;
@@ -18,6 +27,10 @@ class LessonStat {
 
   /// Wrong attempts per task.
   final double errorRate;
+
+  /// The same over the latest [recentRunsForErrorRate] runs only. What the
+  /// recommendation goes by; the statistics show [errorRate].
+  final double recentErrorRate;
 
   /// Most stars earned in any single run of this lesson - what the tile
   /// wears, and what counts once towards the total.
@@ -36,6 +49,7 @@ class LessonStat {
     required this.bestScoreMs,
     required this.averageMs,
     required this.errorRate,
+    required this.recentErrorRate,
     required this.bestStars,
     required this.bestBolts,
     required this.lastPlayed,
@@ -258,6 +272,13 @@ class StatsRepository {
     return _db
         .customSelect(
           '''
+          WITH runs AS (
+            SELECT s.*, ROW_NUMBER() OVER (
+                     PARTITION BY s.lesson_id
+                     ORDER BY s.finished_at_ms DESC, s.id DESC) AS recency
+            FROM sessions s
+            WHERE s.user_id = ?1 AND s.completed = 1 AND s.deleted = 0
+          )
           SELECT s.lesson_id                       AS lesson_id,
                  COUNT(*)                          AS runs,
                  COALESCE(
@@ -265,6 +286,11 @@ class StatsRepository {
                    MIN($_score))                   AS best_score,
                  AVG($_score)                      AS average_ms,
                  SUM(s.wrong_attempts) * 1.0 / SUM(s.task_count) AS error_rate,
+                 SUM(CASE WHEN s.recency <= $recentRunsForErrorRate
+                          THEN s.wrong_attempts ELSE 0 END) * 1.0
+                   / SUM(CASE WHEN s.recency <= $recentRunsForErrorRate
+                              THEN s.task_count ELSE 0 END)
+                                                   AS recent_error_rate,
                  COALESCE(
                    (SELECT ls.stars FROM lesson_stars ls
                      WHERE ls.user_id = s.user_id
@@ -273,8 +299,7 @@ class StatsRepository {
                    MAX(CASE WHEN s.scored = 1 THEN $_bolts END), 0)
                                                    AS best_bolts,
                  MAX(s.finished_at_ms)             AS last_played
-          FROM sessions s
-          WHERE s.user_id = ?1 AND s.completed = 1 AND s.deleted = 0
+          FROM runs s
           GROUP BY s.lesson_id
           ''',
           variables: [Variable.withInt(userId)],
@@ -289,6 +314,7 @@ class StatsRepository {
                   bestScoreMs: row.read<double>('best_score'),
                   averageMs: row.read<double>('average_ms'),
                   errorRate: row.read<double>('error_rate'),
+                  recentErrorRate: row.read<double>('recent_error_rate'),
                   bestStars: row.read<int>('best_stars'),
                   bestBolts: row.read<int>('best_bolts'),
                   lastPlayed: DateTime.fromMillisecondsSinceEpoch(
@@ -877,8 +903,9 @@ class StatsRepository {
   /// The calculations from one lesson that cost this child the most, worst
   /// first - the pool a run draws its review tasks from.
   ///
-  /// Averaged over every encounter, so a single unlucky moment does not brand
-  /// a task as hard forever, and weighted with the same penalty the scoring
+  /// Each calculation is judged by its latest [reviewRecentAttempts] attempts
+  /// only, so what has been got right and quickly since drops out again, and
+  /// weighted with the same penalty the scoring
   /// uses: getting it wrong counts more than being slow.
   Future<List<HardTask>> hardTasksInLesson({
     required int userId,
@@ -896,10 +923,17 @@ class StatsRepository {
              AVG(a.elapsed_ms)     AS average_ms,
              COUNT(*)              AS occurrences,
              AVG(a.wrong_attempts) AS average_wrong
-      FROM attempts a
-      JOIN sessions s ON s.id = a.session_id
-      WHERE s.user_id = ?1 AND s.lesson_id = ?2 AND s.completed = 1
-        AND s.deleted = 0
+      FROM (
+        SELECT a.*, ROW_NUMBER() OVER (
+                 PARTITION BY a.operand_a, a.operand_b, a.op, a.form,
+                              a.operand_c, a.op2
+                 ORDER BY s.finished_at_ms DESC, a.id DESC) AS recency
+        FROM attempts a
+        JOIN sessions s ON s.id = a.session_id
+        WHERE s.user_id = ?1 AND s.lesson_id = ?2 AND s.completed = 1
+          AND s.deleted = 0
+      ) a
+      WHERE a.recency <= $reviewRecentAttempts
       GROUP BY a.operand_a, a.operand_b, a.op, a.form, a.operand_c, a.op2
       HAVING average_wrong > 0 OR average_ms > (
         SELECT AVG(a2.elapsed_ms) * 1.4

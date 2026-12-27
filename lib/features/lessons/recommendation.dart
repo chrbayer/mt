@@ -28,7 +28,8 @@ class Recommendation {
 }
 
 /// An error rate above this counts as shaky - roughly every seventh task
-/// needing a second go.
+/// needing a second go. Measured over the latest runs
+/// ([LessonStat.recentErrorRate]): what went wrong long ago is not shaky now.
 const double _shakyErrorRate = 0.15;
 
 /// Days after which a lesson is treated as gone cold.
@@ -51,8 +52,8 @@ Recommendation? recommendLesson({
   var worstRate = _shakyErrorRate;
   for (final lesson in candidates) {
     final stat = stats[lesson.id];
-    if (stat != null && stat.errorRate > worstRate) {
-      worstRate = stat.errorRate;
+    if (stat != null && stat.recentErrorRate > worstRate) {
+      worstRate = stat.recentErrorRate;
       shakiest = lesson;
     }
   }

@@ -456,3 +456,37 @@ Version „Was ist neu": die Änderungshinweise hießen nach dem versionCode aus
 plus 1/2/3). Gefunden hat es ein Tester im Merge Request. Ab jetzt drei
 Dateien je Version und Sprache, geprüft von `flutter test` vor dem Taggen und
 von `build_android.sh --github` noch einmal. Wirkt ab der nächsten Version.
+
+---
+Paket 2.17.0.
+
+#63 erledigt (2.17.0) — Ergebnisbildschirm lief bei 960×600 mit Fehlversuchen
+und Serie um 35 px über. Gesamtzeit und die Zeile mit Lektions- und
+Gesamtsternen sind entfallen, die Serie steht in der Kopfzeile.
+
+#64 erledigt (2.17.0) — Die Wiedervorlage vergaß nie: ein einziger Fehler hielt
+eine Rechnung für immer im Vorrat. Jetzt zählen je Rechnung die letzten drei
+Versuche.
+
+#65 erledigt (2.17.0) — Die Empfehlung „wackelig" richtete sich nach der
+Fehlerquote seit Anbeginn. Jetzt nach den letzten drei Durchgängen.
+
+#66 erledigt (2.17.0) — Die Beschreibung von „Plus und Minus ohne Übergang bis
+10000" nannte Beispiele, die so nie gestellt werden. Neue Beispiele in allen
+Sprachen.
+
+#67 erledigt (2.17.0) — Blitz-Zielzeiten: zweistelliges Mal und Geteilt
+10,5 s, 24-Stunden-Uhr 10 s. Nur angehoben, nie gesenkt.
+
+#68 erledigt (2.17.0) — Die Store-Bilder waren leere oder Fehlerseiten: dem
+Screenshot-Werkzeug fehlten die Lokalisierungen.
+
+#69 erledigt (2.17.0) — Hilfe nach Fehlern: Tipp nach dem zweiten, Lösung zum
+Eintippen nach dem dritten Fehlversuch.
+
+#70 erledigt (2.17.0) — Der Ergebnisbildschirm zeigt die kniffligen Aufgaben
+mit Lösung.
+
+#71 erledigt (2.17.0) — „Diese Aufgaben dauern am längsten" in der Statistik
+zeigte seit 2.16.0 (Texte aus der Fachlogik gelöst)
+`Task(TaskForm.result, 81, 18, …)` statt der Rechnung. Aufgefallen beim Erneuern der Store-Bilder.

@@ -583,16 +583,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get resultForThisLesson => 'pour cette leçon';
-
-  @override
-  String get resultInTotal => 'au total';
-
-  @override
   String get resultMetricTasks => 'Calculs';
-
-  @override
-  String get resultMetricTotalTime => 'Temps total';
 
   @override
   String get resultMetricPerTask => 'Par calcul';
@@ -605,8 +596,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count mauvaises réponses',
-      one: '1 mauvaise réponse',
+      other: '$count erreurs',
+      one: '1 erreur',
     );
     String _temp1 = intl.Intl.pluralLogic(
       seconds,
@@ -614,7 +605,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$seconds secondes',
       one: '1 seconde',
     );
-    return 'Cela comprend une pénalité de $penalty pour $_temp0 – $_temp1 chacune.';
+    return 'Le temps par calcul inclut $penalty de pénalité : $_temp0, $_temp1 chacune.';
   }
 
   @override
@@ -1696,7 +1687,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lessonAddSub10000PlainDesc =>
-      '4200 + 350, 6870 − 40 : des nombres à quatre chiffres, mais sans retenue. Une colonne après l’autre.';
+      '4235 + 2513, 6879 − 1545 : des nombres à quatre chiffres, mais sans retenue. Une colonne après l’autre.';
 
   @override
   String taskQuestionPartner(int a) {
@@ -2042,4 +2033,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get formatLogTimePattern => 'HH:mm';
+
+  @override
+  String get practiceHintTitle => 'Indice';
+
+  @override
+  String get practiceSolutionTitle => 'Voilà comment faire – tape la réponse';
+
+  @override
+  String get resultTrickyHeading => 'C’était difficile';
+
+  @override
+  String get hintCountOn =>
+      'Pars du plus grand nombre et continue à compter pas à pas.';
+
+  @override
+  String get hintCountBack => 'Compte à rebours, pas à pas.';
+
+  @override
+  String get hintTakeAll => 'Ici, on enlève tout. Que reste-t-il ?';
+
+  @override
+  String get hintTimesOne =>
+      'Fois 1 veut dire : l’autre nombre n’est là qu’une seule fois.';
+
+  @override
+  String hintRemainder(int divisor, int dividend) {
+    return 'Combien de fois $divisor entre-t-il dans $dividend ? Ce qui reste est le reste.';
+  }
+
+  @override
+  String get hintCountPictures => 'Compte lentement en touchant chaque image.';
+
+  @override
+  String get hintReadClock =>
+      'La petite aiguille montre l’heure, la grande les minutes. Chaque nombre vaut cinq minutes.';
+
+  @override
+  String get hintReadClock24 =>
+      'Petite aiguille : l’heure. Grande : les minutes, cinq par nombre. Après 12 h, on continue : 13, 14, 15 …';
+
+  @override
+  String get hintSayClock =>
+      'Pour la grande aiguille, chaque nombre vaut cinq minutes. Puis cherche quelle heure on dit.';
+
+  @override
+  String get hintBiggestPiece =>
+      'Commence par le plus gros billet ou la plus grosse pièce qui convient encore.';
 }

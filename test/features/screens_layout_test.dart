@@ -85,6 +85,15 @@ void main() {
 
   final screens = layoutScreens();
 
+  testWidgets('die Statistik schreibt Rechnungen, keine Objekte',
+      (tester) async {
+    await pumpScreen(
+        tester, screens['06-statistik']!(), const Size(1280, 800));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(' + 38 = ?'), findsWidgets);
+    expect(find.textContaining('Task('), findsNothing);
+  });
+
   for (final size in tabletSizes.entries) {
     for (final screen in screens.entries) {
       testWidgets('${screen.key} passt auf ${size.key}', (tester) async {

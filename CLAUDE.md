@@ -213,6 +213,19 @@ das nichts — es entscheidet nur, was ein Durchgang zu sehen bekommt, der
 kürzer ist als der Vorrat. Ohne das konnte in zehn von elf Sprechweisen
 ausgerechnet die schwerste die fehlende sein.
 
+**Die Wiedervorlage vergisst.** `hardTasksInLesson` beurteilt jede Rechnung
+nur nach ihren letzten `reviewRecentAttempts` (3) Versuchen (`ROW_NUMBER` je
+Rechnung, neueste zuerst). Über alles gemittelt hielt **ein** Fehler eine
+Rechnung für immer im Vorrat, und das Kind bekam Monate später noch, was es
+längst konnte. Drei saubere, nicht langsame Durchgänge holen sie heraus; der
+Vergleich mit dem 1,4-fachen Lektionsschnitt bleibt. Das Statistikfeld der
+schwersten Aufgaben (`hardestTasks`) zählt bewusst weiter alles.
+
+Aus demselben Grund richtet sich die **Empfehlung** „wackelig" nach
+`LessonStat.recentErrorRate` — den letzten `recentRunsForErrorRate` (3)
+abgeschlossenen Läufen der Lektion — und nicht nach der Fehlerquote seit
+Anbeginn. Die Statistiktabelle zeigt weiterhin die gesamte.
+
 Lektionen mit `fixedSum` (verliebte Zahlen) laufen an dieser Stichprobenlogik
 vorbei: ihr Vorrat sind elf feste Paare, deshalb erzeugt
 `_generateFixedSumTasks` gemischte Durchläufe des kompletten Vorrats. Jedes
@@ -920,6 +933,62 @@ auf null zurückgespult: jede Wiederholung war genau so ein Sprung. Das
 genau einmal je Durchgang hörbar**. `stop()` spult ohne Ereignis zurück, und
 mit `ReleaseMode.stop` bleibt die Quelle geladen.
 
+## Hilfe nach Fehlern
+
+Ein Kind, das eine Aufgabe nicht kann, saß vorher vor einem roten Kasten, so
+oft es wollte. Jetzt erscheint nach dem **zweiten** Fehlversuch an derselben
+Aufgabe ein Tipp und nach dem **dritten** die Lösung, die es selbst eintippt
+(`tipAfterWrongAttempts`, `solutionAfterWrongAttempts`, `HelpLevel` im
+`PracticeController`). Wertung, Sterne, Zeitstrafe und Gespeichertes ändern
+sich **nicht**: die Fehlversuche zählen wie immer, und die Hilfe kostet nichts
+zusätzlich — sonst wäre es eine Strafe, sich helfen zu lassen.
+
+`domain/task_hint.dart` liefert den Tipp als **Daten**: entweder eine Kette
+kleiner Rechnungen (`StepHint`) oder, wo nur Worte helfen, eine Art
+(`AdviceHint`). `l10n/hint_texts.dart` macht Text daraus, mit dem Malzeichen
+der Sprache. Die eine Regel: **kein Tipp enthält das Ergebnis** als fertigen
+Wert; den letzten Schritt rechnet das Kind. Deshalb bleibt bei `40 − 4 · 5`
+auch die Punktrechnung offen (sie ergibt zufällig 20, wie die ganze Aufgabe),
+und `8 + 2` bekommt keinen Zerlegungsschritt, dessen 10 schon die Antwort
+wäre. `test/domain/task_hint_test.dart` rechnet jeden Tipp über den ganzen
+Katalog und alle kleinen Zahlen nach: wahr, führt zum Ergebnis, nennt es
+nicht. Eine neue `TaskForm` braucht dort einen Fall (`hintFor`) und einen in
+`taskSolution`.
+
+In `HintStep` steht `null` für „nicht gesagt": beim Ergebnis rechnet das Kind,
+bei einem Operanden ist es der Wert des vorigen Schritts, im ersten Schritt die
+Unbekannte („? · 8 = 56").
+
+`taskSolution` ist **nicht** `renderTask`: für Uhr, Bilder, Geld-Legen und
+Rückgeld gibt `renderTask` die *Frage* aus, nicht die Antwort.
+
+Die Karte (`widgets/help_card.dart`) sitzt **unter der Aufgabe in derselben
+Hälfte**. Die Aufgabe wird kleiner, die Tastatur bewegt sich nicht — ein Test
+misst beides über jede Lektion, jede Größe und jede Sprache. Ohne Rot und ohne
+Vorwurf; das Rote sagt schon der Kasten. Im Duell gilt sie genauso, weil es
+derselbe Bildschirm ist.
+
+## Ergebnisbildschirm: was dort steht
+
+Die **Gesamtzeit** und die kleine Zeile mit Bestwerten der Lektion und dem
+Sternenstand sind seit 2.17.0 weg: bei 960×600, Fehlversuchen und Serie lief
+die Spalte um 35 px über, und beides sagte nichts, was die Zeit pro Aufgabe
+und der Katalog nicht sagen. Die Strafzeile nennt deshalb die Zeit pro
+Aufgabe.
+
+Dazu steht dort **„Das war knifflig"**: jede Aufgabe mit mindestens einem
+Fehlversuch, einmal je `Task.key`, mit Lösung (`taskWithSolution`, das auch
+Bilderformen verständlich macht). **Eine** waagerecht rollende Zeile, damit
+beliebig viele passen, ohne dass die Spalte wächst.
+
+Die **Serie** steht in der Kopfzeile neben dem Namen. Sie hatte eine eigene
+Zeile, und von allem, was hier konkurriert, ist sie das, was am wenigsten
+verlangt: die kniffligen Aufgaben gehen vor. Unter `_compactHeight` (700)
+werden Abstände und Schrift knapper, und der Vergleich mit dem letzten Mal
+schrumpft statt überzulaufen. `help_layout_test.dart` fährt alles gleichzeitig
+— Fehler, Strafe, nächster Blitz, Aufgabenhinweis, Pause, Vergleich, Serie,
+knifflige Aufgaben — in jeder Größe und Sprache.
+
 ## Nicht gewertete Lektionen
 
 `LessonSpec.scored == false` heißt: keine sichtbare Uhr, kein Eintrag in
@@ -1048,8 +1117,15 @@ Die Zielzeit steht **nicht** 54-mal von Hand im Katalog, sondern kommt aus
 `LessonSpec.targetMsPerTask`: Grundwert je Gruppe, Faktoren für Aufgabenform,
 Zehnerübergang, gemischte Rechenart und Einmaleins-Reihe. 54 erfundene
 Zahlentripel könnte niemand untereinander konsistent halten; eine Regel mit
-sechs Faktoren schon. `scored == false` heißt Ziel 0 und damit keine Blitze —
+acht Faktoren schon. `scored == false` heißt Ziel 0 und damit keine Blitze —
 in den Ersten Schritten wird nicht gemessen.
+
+**Ein Ziel darf angehoben, nie gesenkt werden.** Blitze werden bei jedem Lesen
+aus den gespeicherten Zeiten gerechnet; eine strengere Zielzeit nähme Kindern
+Blitze weg, die sie schon haben. Deshalb bekamen 2.17.0 nur die beiden
+Lektionen mit zweistelligem Faktor (× 1,5, also 10,5 s — `8 · 21` ist echtes
+Rechnen, `30 · 4` ein Einmaleins mit Null) und die 24-Stunden-Uhr (× 1,25,
+10 s) mehr Zeit. `target_time_test.dart` hält die Werte fest.
 
 Die Schwellen (`twoBoltFactor`, `oneBoltFactor`, `maxBolts`) liegen wie die
 Sternschwellen in `domain/scoring.dart`, und `_bolts` in

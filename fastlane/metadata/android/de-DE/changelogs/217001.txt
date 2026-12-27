@@ -1,0 +1,5 @@
+Neu: Hilfe nach Fehlern. Nach dem zweiten Fehlversuch erscheint ein Tipp, nach dem dritten die Lösung zum Eintippen - gewertet wird wie bisher.
+
+Nach dem Durchgang stehen die kniffligen Aufgaben mit Lösung da. Geübte Aufgaben fallen aus der Wiederholung, sobald sie wieder sitzen, und die Empfehlung richtet sich nach den letzten Durchgängen.
+
+Etwas mehr Zeit für Blitze bei großen Mal- und Geteiltaufgaben und der 24-Stunden-Uhr.

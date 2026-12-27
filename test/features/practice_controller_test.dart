@@ -501,4 +501,34 @@ void main() {
       expect(division.activeField, AnswerField.primary);
     });
   });
+
+  test('a tip after two misses, the solution after three, per task', () {
+    void miss() {
+      controller.pressDigit(1);
+      expect(controller.submit(), AnswerFeedback.wrong);
+    }
+
+    expect(controller.helpLevel, HelpLevel.none);
+    miss();
+    expect(controller.helpLevel, HelpLevel.none);
+    miss();
+    expect(controller.helpLevel, HelpLevel.tip);
+    // It stays while typing.
+    controller.pressDigit(8);
+    expect(controller.helpLevel, HelpLevel.tip);
+    controller.backspace();
+    miss();
+    expect(controller.helpLevel, HelpLevel.solution);
+    miss();
+    expect(controller.helpLevel, HelpLevel.solution);
+    expect(controller.wrongAttemptsOnTask, 4);
+
+    controller.pressDigit(8);
+    controller.pressDigit(5);
+    expect(controller.submit(), AnswerFeedback.correct);
+    controller.advance();
+    expect(controller.helpLevel, HelpLevel.none);
+    // Help costs nothing on top: the misses are counted as before.
+    expect(controller.wrongAttempts, 4);
+  });
 }
