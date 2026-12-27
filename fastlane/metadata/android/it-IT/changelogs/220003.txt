@@ -1,0 +1,3 @@
+Novità: calcoli in colonna. Undici lezioni di addizioni e sottrazioni, fino a 9999 e anche con tre numeri. Il risultato si scrive da destra a sinistra e i riporti si segnano con un tocco.
+
+La nuova area compare se un’area vicina era già attiva. Se manca, si può attivare per il bambino nell’area genitori.

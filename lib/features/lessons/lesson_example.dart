@@ -32,6 +32,10 @@ Task exampleTaskFor(LessonSpec lesson) => _examples.putIfAbsent(lesson.id, () {
         // "1 h" or "1 m" reads like the trivial one.
         if (task.form == TaskForm.spanEnd) return task.b ~/ 60 != 1;
         if (task.form == TaskForm.convert) return task.a != 1 && task.b != 0;
+        // Full length numbers show the columns best.
+        if (task.form == TaskForm.column) {
+          return task.summands.every((n) => n >= 100);
+        }
         if (task.form != TaskForm.result &&
             task.form != TaskForm.gap &&
             task.form != TaskForm.partner) {
@@ -70,10 +74,15 @@ class LessonExample extends StatelessWidget {
   final LessonSpec lesson;
   final double fontSize;
 
+  /// Whether a written calculation is shown with its numbers under each
+  /// other. Off where there is only room for a line.
+  final bool stacked;
+
   const LessonExample({
     super.key,
     required this.lesson,
     this.fontSize = 27,
+    this.stacked = true,
   });
 
   @override
@@ -121,6 +130,39 @@ class LessonExample extends StatelessWidget {
         rightCount: lesson.showCounts ? task.b : null,
         countSize: fontSize * 0.85,
         countColor: ink,
+      );
+    }
+    if (task.form == TaskForm.column && stacked) {
+      final numbers = task.summands;
+      Widget text(String value) => Text(
+            value,
+            style: TextStyle(
+              fontSize: fontSize * 0.85,
+              height: 1.15,
+              color: ink,
+              fontWeight: FontWeight.w600,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          );
+      // The operator keeps a column of its own on the left, however long the
+      // number beside it is.
+      return IntrinsicWidth(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (index, n) in numbers.indexed)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  text(index == numbers.length - 1 ? task.opSymbol : ''),
+                  SizedBox(width: fontSize * 0.5),
+                  text('$n'),
+                ],
+              ),
+            Container(height: 2.5, color: ink),
+          ],
+        ),
       );
     }
     // Place value names up to four parts. On one line the tile cuts them off

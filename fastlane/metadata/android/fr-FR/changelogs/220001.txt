@@ -1,0 +1,3 @@
+Nouveau : le calcul posé. Onze leçons d’additions et de soustractions en colonne, jusqu’à 9999 et aussi à trois nombres. Le résultat se tape de droite à gauche, les retenues se notent d’un geste.
+
+Le nouveau domaine apparaît si un domaine voisin était déjà activé. S’il manque, activez-le pour l’enfant dans l’espace parents.

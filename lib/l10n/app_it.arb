@@ -598,5 +598,38 @@
   "taskSpanDuration": "Durata {duration}",
   "hintRoundBetween": "{number} è tra {low} e {high}. Quale è più vicino?",
   "hintRoundHalfway": "{number} è esattamente a metà tra {low} e {high}. Allora si arrotonda per eccesso.",
-  "hintConvertSplit": "Quante volte {unit} sta in {total}? Tanti sono i {big}. Il resto rimane in {small}."
+  "hintConvertSplit": "Quante volte {unit} sta in {total}? Tanti sono i {big}. Il resto rimane in {small}.",
+  "groupWritten": "Calcoli in colonna",
+  "hintColumnByColumn": "Colonna per colonna, da destra:",
+  "columnNoteSlot": "Riporto, colonna {column} da destra",
+  "@columnNoteSlot": {
+    "description": "Screen reader label of the small tappable box for a carry in a written calculation; column 2 is the tens.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenAddPlainTitle": "Addizioni senza riporto",
+  "lessonWrittenAddPlainDesc": "Calcola colonna per colonna da destra: prima le unità. Scrivi anche il risultato da destra a sinistra.",
+  "lessonWrittenAddOneTitle": "Addizioni con un riporto",
+  "lessonWrittenAddOneDesc": "Calcola e scrivi da destra a sinistra. Per ricordare il riporto, tocca la casellina sopra la riga.",
+  "lessonWrittenAddTwoTitle": "Addizioni con due riporti",
+  "lessonWrittenAddTwoDesc": "Ci sono due riporti. Scrivi il risultato da destra a sinistra e segnali nelle caselline sopra la riga.",
+  "lessonWrittenAddThreeTitle": "Sommare tre numeri",
+  "lessonWrittenAddThreeDesc": "Tre numeri in colonna, calcolati e scritti da destra. Il riporto può essere 2: tocca la casellina due volte.",
+  "lessonWrittenSubPlainTitle": "Sottrazioni senza prestito",
+  "lessonWrittenSubPlainDesc": "Calcola colonna per colonna da destra: prima le unità. Scrivi anche il risultato da destra a sinistra.",
+  "lessonWrittenSubOneTitle": "Sottrazioni con un prestito",
+  "lessonWrittenSubOneDesc": "In una colonna la cifra sopra non basta. Scrivi da destra a sinistra; puoi segnare numeretti sopra la riga.",
+  "lessonWrittenSubTwoTitle": "Sottrazioni, due prestiti",
+  "lessonWrittenSubTwoDesc": "Due volte la cifra sopra non basta. Scrivi da destra a sinistra e segna i numeretti sopra la riga.",
+  "lessonWrittenSubZeroTitle": "Sottrazioni con lo zero",
+  "lessonWrittenSubZeroDesc": "Sopra c’è uno 0 nelle decine. Procedi colonna per colonna da destra e tocca le caselline per i tuoi appunti.",
+  "lessonWrittenMixedTitle": "Più e meno in colonna",
+  "lessonWrittenMixedDesc": "Guarda il segno! Calcola e scrivi da destra a sinistra. Puoi segnare numeretti sopra la riga.",
+  "lessonWrittenAddBigTitle": "Grandi addizioni",
+  "lessonWrittenAddBigDesc": "Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra e segna i riporti sopra la riga.",
+  "lessonWrittenSubBigTitle": "Grandi sottrazioni",
+  "lessonWrittenSubBigDesc": "Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra; puoi segnare numeretti sopra la riga."
 }

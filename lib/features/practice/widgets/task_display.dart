@@ -6,6 +6,7 @@ import '../../../domain/task.dart';
 import '../../../theme/app_theme.dart';
 import '../practice_controller.dart';
 import 'clock_face.dart';
+import 'column_task.dart';
 import 'counted_pair.dart';
 import 'dice_face.dart';
 import 'picture_group.dart';
@@ -43,6 +44,10 @@ class TaskDisplay extends StatelessWidget {
   /// The coins and notes laid down so far, for [TaskForm.moneyCompose].
   final List<int> pieces;
 
+  /// The carry notes of a written calculation, and what a tap on a slot does.
+  final List<int> notes;
+  final ValueChanged<int>? onTapNote;
+
   const TaskDisplay({
     super.key,
     required this.task,
@@ -55,6 +60,8 @@ class TaskDisplay extends StatelessWidget {
     this.showCounts = false,
     this.clock24 = false,
     this.pieces = const [],
+    this.notes = const [],
+    this.onTapNote,
   });
 
   VoidCallback? _select(AnswerField field) =>
@@ -62,6 +69,17 @@ class TaskDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sizes itself: scaled as a whole, the carry slots would shrink below
+    // what a finger can hit.
+    if (task.form == TaskForm.column) {
+      return ColumnTask(
+        task: task,
+        input: input,
+        feedback: feedback,
+        notes: notes,
+        onTapNote: onTapNote,
+      );
+    }
     final style = Theme.of(context).textTheme.displayLarge!;
     final twoBoxes = task.expectedSecond != null;
     final statement = taskStatement(context.l10n, task);

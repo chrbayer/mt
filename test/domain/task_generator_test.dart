@@ -72,6 +72,8 @@ void main() {
                     LessonGroup.everyday => 2000,
                     // A number of up to 999 may round up to a thousand.
                     LessonGroup.rounding => 1000,
+                    // Written arithmetic goes up to four digits.
+                    LessonGroup.written => 9999,
                     // Converted amounts have four digits at most.
                     LessonGroup.measures => 9999,
                   };
@@ -104,6 +106,9 @@ void main() {
 
       test('${lesson.id} respects its carry rule', () {
         if (lesson.carry == CarryMode.any) return;
+        // Written arithmetic counts its crossings column by column, with a
+        // third summand: see written_test.dart.
+        if (lesson.form == TaskForm.column) return;
         final upTo1000 = lesson.group == LessonGroup.upTo1000 ||
             lesson.group == LessonGroup.withThousands;
         // Below ten thousand the hundreds can cross as well.
@@ -192,6 +197,9 @@ void main() {
         // round says nothing about a shortcut.
         if (lesson.group == LessonGroup.rounding) return;
         if (lesson.group == LessonGroup.measures) return;
+        // In a column a round ten is one more digit to handle, not a
+        // shortcut; multiples of a hundred are never drawn.
+        if (lesson.group == LessonGroup.written) return;
         // Round tens and the operand 1 are allowed, but a fifth of the run at
         // most - otherwise a small number range turns into a plus-one drill.
         for (final seed in seeds) {
@@ -1212,9 +1220,10 @@ void main() {
   });
 
   group('lesson catalog', () {
-    test('has 102 lessons in twelve groups with unique ids', () {
-      expect(lessonCatalog, hasLength(102));
-      expect(LessonGroup.values, hasLength(12));
+    test('has 113 lessons in thirteen groups with unique ids', () {
+      expect(lessonCatalog, hasLength(113));
+      expect(LessonGroup.values, hasLength(13));
+      expect(lessonsInGroup(LessonGroup.written), hasLength(11));
       expect(lessonsInGroup(LessonGroup.rounding), hasLength(7));
       expect(lessonsInGroup(LessonGroup.measures), hasLength(6));
       expect(lessonsInGroup(LessonGroup.firstSteps), hasLength(12));
@@ -1235,7 +1244,7 @@ void main() {
       // adding without crossing, and plus and minus with it.
       expect(lessonsInGroup(LessonGroup.withThousands), hasLength(7));
       expect(lessonCatalog.first.id, 'count_pictures');
-      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(102));
+      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(113));
     });
 
     // The rule the numerals follow: a number belongs where an amount is meant

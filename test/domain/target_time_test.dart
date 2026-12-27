@@ -24,7 +24,14 @@ void main() {
   test('the targets of the lessons added in 2.19.0', () {
     expect({for (final id in _added.keys) id: lessonById(id).targetMsPerTask},
         _added);
-    expect(_pinned.length + _added.length, lessonCatalog.length);
+  });
+
+  test('the targets of the written lessons added in 2.20.0', () {
+    expect(
+        {for (final id in _written.keys) id: lessonById(id).targetMsPerTask},
+        _written);
+    expect(_pinned.length + _added.length + _written.length,
+        lessonCatalog.length);
   });
 }
 
@@ -48,6 +55,20 @@ const _added = {
   'length_mixed': 10000,
   'weight_kg_g': 8000,
   'weight_t_kg': 8000,
+};
+
+const _written = {
+  'written_add_plain': 10000,
+  'written_add_one': 12000,
+  'written_add_two': 14000,
+  'written_add_three': 20000,
+  'written_sub_plain': 10000,
+  'written_sub_one': 13000,
+  'written_sub_two': 16000,
+  'written_sub_zero': 16000,
+  'written_mixed': 15000,
+  'written_add_10000': 18000,
+  'written_sub_10000': 20000,
 };
 
 const _pinned = {

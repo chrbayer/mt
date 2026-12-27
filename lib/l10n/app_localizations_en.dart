@@ -2286,4 +2286,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String hintConvertSplit(String unit, String total, String big, String small) {
     return 'How many times does $unit fit into $total? That many $big. What is left stays in $small.';
   }
+
+  @override
+  String get groupWritten => 'Column arithmetic';
+
+  @override
+  String get hintColumnByColumn => 'Column by column, from the right:';
+
+  @override
+  String columnNoteSlot(int column) {
+    return 'Carry note, column $column from the right';
+  }
+
+  @override
+  String get lessonWrittenAddPlainTitle => 'Adding, no carrying';
+
+  @override
+  String get lessonWrittenAddPlainDesc =>
+      'Work column by column from the right: the ones first. Type the answer from right to left too.';
+
+  @override
+  String get lessonWrittenAddOneTitle => 'Adding, one carry';
+
+  @override
+  String get lessonWrittenAddOneDesc =>
+      'Work and type from right to left. To remember a carry, tap the small box above the line.';
+
+  @override
+  String get lessonWrittenAddTwoTitle => 'Adding, two carries';
+
+  @override
+  String get lessonWrittenAddTwoDesc =>
+      'There are two carries. Type the answer from right to left and tap the small boxes above the line to note them.';
+
+  @override
+  String get lessonWrittenAddThreeTitle => 'Adding three numbers';
+
+  @override
+  String get lessonWrittenAddThreeDesc =>
+      'Three numbers in columns, worked and typed from the right. A carry can be 2: tap the small box twice.';
+
+  @override
+  String get lessonWrittenSubPlainTitle => 'Subtracting, no regrouping';
+
+  @override
+  String get lessonWrittenSubPlainDesc =>
+      'Work column by column from the right: the ones first. Type the answer from right to left too.';
+
+  @override
+  String get lessonWrittenSubOneTitle => 'Subtracting, one regrouping';
+
+  @override
+  String get lessonWrittenSubOneDesc =>
+      'In one column the top digit is too small. Type from right to left; you can tap small notes above the line.';
+
+  @override
+  String get lessonWrittenSubTwoTitle => 'Subtracting, two regroupings';
+
+  @override
+  String get lessonWrittenSubTwoDesc =>
+      'Twice the top digit is too small. Type from right to left and tap your notes above the line.';
+
+  @override
+  String get lessonWrittenSubZeroTitle => 'Subtracting across zero';
+
+  @override
+  String get lessonWrittenSubZeroDesc =>
+      'There is a 0 in the tens on top. Go column by column from the right and tap the small boxes for your notes.';
+
+  @override
+  String get lessonWrittenMixedTitle => 'Adding and subtracting';
+
+  @override
+  String get lessonWrittenMixedDesc =>
+      'Watch the sign! Work and type from right to left. You can tap small notes above the line.';
+
+  @override
+  String get lessonWrittenAddBigTitle => 'Big numbers, adding';
+
+  @override
+  String get lessonWrittenAddBigDesc =>
+      'Numbers up to 9999 in columns. Work and type from right to left and note the carries above the line.';
+
+  @override
+  String get lessonWrittenSubBigTitle => 'Big numbers, subtracting';
+
+  @override
+  String get lessonWrittenSubBigDesc =>
+      'Numbers up to 9999 in columns. Work and type from right to left; you can tap notes above the line.';
 }

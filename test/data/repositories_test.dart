@@ -138,6 +138,7 @@ void main() {
         LessonGroup.upTo20,
         LessonGroup.upTo100,
         LessonGroup.rounding,
+        LessonGroup.written,
         LessonGroup.withThousands,
         LessonGroup.reverseTimesTables,
         LessonGroup.measures,

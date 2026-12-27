@@ -1948,6 +1948,51 @@ auszudrücken), Quadratzahlen 7, Minuten 12, Stunden und Ende 16, Umrechnen 8,
 gemischt 10. `target_time_test.dart` nagelt **jede** Lektion fest, die alten auf
 ihren Wert von vorher.
 
+## Schriftlich rechnen
+
+`TaskForm.column` (Gruppe `written`, elf Lektionen, `LessonSpec.columnKind`):
+`a op b`, bei drei Summanden `c`. Die Regeln je Lektion stehen in
+`_sampleColumn`; Überträge zählen **mit dem hereinkommenden** (`Task.carries`,
+dieselbe Rechnung für Generator und Tipp).
+
+**Die Spaltenzahl verrät nichts.** Sie ist die Stellenzahl des größten
+Operanden, und der Generator sichert zu, dass das Ergebnis nie mehr hat.
+`maxAnswerDigits` ist genau diese Zahl, und über **jeder** Spalte außer den
+Einern liegt ein Merkzahlfeld, ob es einen Übertrag gibt oder nicht.
+
+**Getippt wird von rechts nach links** (`Task.entersFromRight`, im
+`PracticeController`), so wie man es schreibt. Eine 0 ist dort eine gewöhnliche
+Ziffer — „bloße 0 wird ersetzt" gilt nicht —, führende Nullen sind richtig
+(`503 − 498`: „5" wie „005"), die Rücktaste nimmt die zuletzt getippte.
+Bewertet wird die ganze Zahl mit dem grünen Haken, nie eine Spalte.
+
+**Merkzahlen sind Notizen**: leer → 1 → leer, bei drei Summanden auch 2.
+Nie vorausgefüllt, nie geprüft, nie gespeichert; sie überstehen einen
+Fehlversuch und verschwinden mit der nächsten Aufgabe. Wer sie prüfte, würde
+ein Rechenverfahren vorschreiben.
+
+**Keines der beiden Subtraktionsverfahren** (Entbündeln, Ergänzen): das
+entscheidet die Schule. Kein Text verlangt eines; der Tipp rechnet je Spalte
+`13 − 8 = ?`, `12 − 7 − 1 = ?` — oben zehn dazu, wenn es nicht reicht, eins
+ab, wenn rechts ein Übergang war — und das liest sich in beiden. Er nennt nie
+eine Ergebnisziffer. Die Karte setzt die Rechnungen paarweise nebeneinander,
+damit die Aufgabe darüber groß bleibt.
+
+`ColumnTask` wird **nicht** als Ganzes mit `FittedBox` verkleinert, sondern
+rechnet seine Maße aus dem Platz: die Merkzahlfelder behalten so auch unter der
+Hilfekarte auf 960×600 ihre 48 dp. Auf Kachel und „Deine Aufgaben" stehen die
+Zahlen untereinander, überall sonst (Startdialog, Empfehlung, Statistik,
+knifflige Aufgaben) in einer Zeile.
+
+Der Deckel für leichte Operanden gilt nicht: Vielfache von 100 werden nie
+gezogen (außer oben in „Minus über die Null", wie 700), und ein glatter Zehner
+ist in einer Spalte nur eine weitere Ziffer. Alle Zielzeiten stehen als
+`targetOverrideMs`.
+
+Ein Profil aus 2.18.0, seither nicht gespeichert, bekommt die Gruppe über die
+Nachbarregel nur, wenn „Mit Tausendern" an ist — „Runden" ist dort selbst
+unbekannt. Die Regel bleibt trotzdem, wie sie ist.
+
 ## Stellenwerte
 
 `TaskForm.placeValue` fragt andersherum als der Rest des Katalogs: nicht „was

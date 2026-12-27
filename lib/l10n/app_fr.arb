@@ -598,5 +598,38 @@
   "taskSpanDuration": "Durée {duration}",
   "hintRoundBetween": "{number} est entre {low} et {high}. Lequel est le plus proche ?",
   "hintRoundHalfway": "{number} est exactement au milieu entre {low} et {high}. Alors on arrondit vers le haut.",
-  "hintConvertSplit": "Combien de fois {unit} entre-t-il dans {total} ? Cela fait autant de {big}. Le reste reste en {small}."
+  "hintConvertSplit": "Combien de fois {unit} entre-t-il dans {total} ? Cela fait autant de {big}. Le reste reste en {small}.",
+  "groupWritten": "Calcul posé",
+  "hintColumnByColumn": "Colonne par colonne, depuis la droite :",
+  "columnNoteSlot": "Retenue, colonne {column} à partir de la droite",
+  "@columnNoteSlot": {
+    "description": "Screen reader label of the small tappable box for a carry in a written calculation; column 2 is the tens.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenAddPlainTitle": "Addition sans retenue",
+  "lessonWrittenAddPlainDesc": "Calcule colonne par colonne en partant de la droite : d’abord les unités. Tape aussi le résultat de droite à gauche.",
+  "lessonWrittenAddOneTitle": "Addition à une retenue",
+  "lessonWrittenAddOneDesc": "Calcule et tape de droite à gauche. Pour noter la retenue, touche la petite case au-dessus du trait.",
+  "lessonWrittenAddTwoTitle": "Addition à deux retenues",
+  "lessonWrittenAddTwoDesc": "Il y a deux retenues. Tape le résultat de droite à gauche et note-les dans les petites cases au-dessus du trait.",
+  "lessonWrittenAddThreeTitle": "Additionner trois nombres",
+  "lessonWrittenAddThreeDesc": "Trois nombres posés, calculés et tapés depuis la droite. La retenue peut valoir 2 : touche la petite case deux fois.",
+  "lessonWrittenSubPlainTitle": "Soustraction simple",
+  "lessonWrittenSubPlainDesc": "Calcule colonne par colonne en partant de la droite : d’abord les unités. Tape aussi le résultat de droite à gauche.",
+  "lessonWrittenSubOneTitle": "Soustraction à une retenue",
+  "lessonWrittenSubOneDesc": "Dans une colonne, le chiffre du haut est trop petit. Tape de droite à gauche ; tu peux noter des retenues au-dessus du trait.",
+  "lessonWrittenSubTwoTitle": "Soustraction à deux retenues",
+  "lessonWrittenSubTwoDesc": "Deux fois, le chiffre du haut est trop petit. Tape de droite à gauche et note les retenues au-dessus du trait.",
+  "lessonWrittenSubZeroTitle": "Soustraction avec un zéro",
+  "lessonWrittenSubZeroDesc": "En haut, il y a un 0 aux dizaines. Avance colonne par colonne depuis la droite et touche les petites cases pour tes retenues.",
+  "lessonWrittenMixedTitle": "Additions et soustractions",
+  "lessonWrittenMixedDesc": "Regarde le signe ! Calcule et tape de droite à gauche. Tu peux noter des retenues au-dessus du trait.",
+  "lessonWrittenAddBigTitle": "Grandes additions",
+  "lessonWrittenAddBigDesc": "Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche et note les retenues au-dessus du trait.",
+  "lessonWrittenSubBigTitle": "Grandes soustractions",
+  "lessonWrittenSubBigDesc": "Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche ; tu peux noter des retenues au-dessus du trait."
 }

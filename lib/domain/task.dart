@@ -1,6 +1,8 @@
 /// A single arithmetic task. No Flutter dependency.
 library;
 
+import 'dart:math';
+
 import 'clock_speech.dart';
 import 'lesson.dart';
 import 'units.dart';
@@ -70,6 +72,8 @@ int roundHalfUp(int n, int place) => (n + place ~/ 2) ~/ place * place;
 /// * [TaskForm.estimate]: [a] [op] [b], [c] the place.
 /// * the time spans: [a] the start in minutes since midnight, [b] the
 ///   duration in minutes.
+/// * [TaskForm.column]: [a] [op] [b], with a third summand in [c] where an
+///   addition has three.
 /// * [TaskForm.convert]: [a] big units and [b] small ones, [c] the
 ///   [UnitPair.code]; [Operation.mul] asks for the small unit,
 ///   [Operation.div] for the big one.
@@ -105,7 +109,8 @@ class Task {
         TaskForm.remainder ||
         TaskForm.money ||
         TaskForm.change ||
-        TaskForm.chain =>
+        TaskForm.chain ||
+        TaskForm.column =>
           true,
         TaskForm.partner ||
         TaskForm.clock ||
@@ -125,6 +130,47 @@ class Task {
         TaskForm.convert =>
           false,
       };
+
+  /// The numbers standing under each other in a [TaskForm.column] task.
+  List<int> get summands => [a, b, ?c];
+
+  /// How many columns a written calculation has: the digits of its largest
+  /// operand. The result never has more, so the count tells nothing about it.
+  int get columns => '${summands.reduce(max)}'.length;
+
+  /// The digit of [n] in [column], counted from the ones at 0.
+  static int digitAt(int n, int column) {
+    var rest = n;
+    for (var i = 0; i < column; i++) {
+      rest ~/= 10;
+    }
+    return rest % 10;
+  }
+
+  /// What each column of a written calculation hands on to the next one,
+  /// ones first: the carry of an addition, or the one that a subtraction
+  /// takes from the column to the left. Both are judged with what came in
+  /// from the right.
+  List<int> get carries {
+    final result = <int>[];
+    var incoming = 0;
+    for (var column = 0; column < columns; column++) {
+      if (op == Operation.sub) {
+        incoming =
+            digitAt(a, column) - digitAt(b, column) - incoming < 0 ? 1 : 0;
+      } else {
+        incoming = summands.fold<int>(
+                incoming, (sum, n) => sum + digitAt(n, column)) ~/
+            10;
+      }
+      result.add(incoming);
+    }
+    return result;
+  }
+
+  /// Whether the answer is typed from the ones leftwards, the way it is
+  /// written down in a column calculation.
+  bool get entersFromRight => form == TaskForm.column;
 
   /// The units of a [TaskForm.convert] task.
   UnitPair get unitPair => UnitPair.byCode(c!);
@@ -176,7 +222,8 @@ class Task {
   int get result {
     if (!_isCalculation) return expected;
     if (form == TaskForm.chain) return _chainResult;
-    return _apply(op, a, b);
+    // Only an addition ever has a third number.
+    return _apply(op, a, b) + (form == TaskForm.column ? c ?? 0 : 0);
   }
 
   /// What a division leaves over. Zero for every other operation.
@@ -192,7 +239,11 @@ class Task {
   /// The number the child has to type in - the first of two where a task
   /// asks for two.
   int get expected => switch (form) {
-        TaskForm.result || TaskForm.remainder || TaskForm.chain => result,
+        TaskForm.result ||
+        TaskForm.remainder ||
+        TaskForm.chain ||
+        TaskForm.column =>
+          result,
         TaskForm.gap || TaskForm.partner => b,
         // Amounts are held in cents, so this is the euro part.
         TaskForm.money || TaskForm.change => result ~/ 100,
@@ -262,7 +313,8 @@ class Task {
         TaskForm.sequence ||
         TaskForm.quantityAdd ||
         TaskForm.placeValue ||
-        TaskForm.chain =>
+        TaskForm.chain ||
+        TaskForm.column =>
           null,
       };
 
@@ -282,6 +334,8 @@ class Task {
         // Fixed, so the box does not tell whether the answer reaches 1000.
         TaskForm.rounding || TaskForm.estimate => 4,
         TaskForm.convert => op == Operation.mul ? 4 : 3,
+        // One box per column.
+        TaskForm.column => columns,
         _ => expected > 999 ? 4 : 3,
       };
 
@@ -311,6 +365,9 @@ class Task {
         TaskForm.chain => '$a $opSymbol $b ${symbolOf(op2!)} $c =',
         TaskForm.rounding => '$a ≈',
         TaskForm.estimate => '$a $opSymbol $b ≈',
+        // The one-line notation; on the practice screen the numbers stand
+        // under each other.
+        TaskForm.column => '${summands.join(' $opSymbol ')} =',
         // Amounts and place-value parts are written with words and a money
         // format, which belong to the language: see `taskPrefix` in l10n.
         // These all draw their own picture; there is nothing to write.
@@ -378,6 +435,11 @@ class Task {
     // 6 + 40` and `40 − 3 · 6` are different facts, not the same one shown
     // two ways.
     if (form == TaskForm.chain) return '$a:$b:$c:${op.name}:${op2!.name}';
+    // The order of summands does not matter, however many there are.
+    if (form == TaskForm.column) {
+      final numbers = op == Operation.add ? (summands..sort()) : summands;
+      return '${numbers.join(':')}:${op.name}:column';
+    }
     if ((op == Operation.add || op == Operation.mul) &&
         form == TaskForm.result) {
       final (low, high) = a <= b ? (a, b) : (b, a);

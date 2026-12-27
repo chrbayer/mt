@@ -47,6 +47,15 @@ class HelpCard extends StatelessWidget {
             hint is RoundHint ||
             (hint is ConvertHint && hint.steps.isEmpty));
 
+    const calculation = TextStyle(
+      fontSize: 26,
+      fontWeight: FontWeight.w600,
+      color: AppColors.text,
+    );
+    // Column by column: up to four calculations, side by side in pairs so
+    // that the task above stays large.
+    final columns = !solution && hint is ColumnHint;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
@@ -70,21 +79,40 @@ class HelpCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  solution ? l10n.practiceSolutionTitle : l10n.practiceHintTitle,
+                  solution
+                      ? l10n.practiceSolutionTitle
+                      : columns
+                          ? '${l10n.practiceHintTitle} · ${lines.first}'
+                          : l10n.practiceHintTitle,
                   style: const TextStyle(
                     fontSize: 20,
                     color: AppColors.textMuted,
                   ),
                 ),
-                for (final line in lines)
-                  Text(
-                    line,
-                    style: TextStyle(
-                      fontSize: words ? 22 : 26,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.text,
+                if (columns)
+                  for (var i = 1; i < lines.length; i += 2)
+                    Row(
+                      children: [
+                        for (var j = i; j < i + 2; j++)
+                          Expanded(
+                            child: j < lines.length
+                                ? FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(lines[j], style: calculation),
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                      ],
+                    )
+                else
+                  for (final line in lines)
+                    Text(
+                      line,
+                      style: words
+                          ? calculation.copyWith(fontSize: 22)
+                          : calculation,
                     ),
-                  ),
               ],
             ),
           ),

@@ -598,5 +598,38 @@
   "taskSpanDuration": "Takes {duration}",
   "hintRoundBetween": "{number} is between {low} and {high}. Which one is closer?",
   "hintRoundHalfway": "{number} is exactly halfway between {low} and {high}. Then you round up.",
-  "hintConvertSplit": "How many times does {unit} fit into {total}? That many {big}. What is left stays in {small}."
+  "hintConvertSplit": "How many times does {unit} fit into {total}? That many {big}. What is left stays in {small}.",
+  "groupWritten": "Column arithmetic",
+  "hintColumnByColumn": "Column by column, from the right:",
+  "columnNoteSlot": "Carry note, column {column} from the right",
+  "@columnNoteSlot": {
+    "description": "Screen reader label of the small tappable box for a carry in a written calculation; column 2 is the tens.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenAddPlainTitle": "Adding, no carrying",
+  "lessonWrittenAddPlainDesc": "Work column by column from the right: the ones first. Type the answer from right to left too.",
+  "lessonWrittenAddOneTitle": "Adding, one carry",
+  "lessonWrittenAddOneDesc": "Work and type from right to left. To remember a carry, tap the small box above the line.",
+  "lessonWrittenAddTwoTitle": "Adding, two carries",
+  "lessonWrittenAddTwoDesc": "There are two carries. Type the answer from right to left and tap the small boxes above the line to note them.",
+  "lessonWrittenAddThreeTitle": "Adding three numbers",
+  "lessonWrittenAddThreeDesc": "Three numbers in columns, worked and typed from the right. A carry can be 2: tap the small box twice.",
+  "lessonWrittenSubPlainTitle": "Subtracting, no regrouping",
+  "lessonWrittenSubPlainDesc": "Work column by column from the right: the ones first. Type the answer from right to left too.",
+  "lessonWrittenSubOneTitle": "Subtracting, one regrouping",
+  "lessonWrittenSubOneDesc": "In one column the top digit is too small. Type from right to left; you can tap small notes above the line.",
+  "lessonWrittenSubTwoTitle": "Subtracting, two regroupings",
+  "lessonWrittenSubTwoDesc": "Twice the top digit is too small. Type from right to left and tap your notes above the line.",
+  "lessonWrittenSubZeroTitle": "Subtracting across zero",
+  "lessonWrittenSubZeroDesc": "There is a 0 in the tens on top. Go column by column from the right and tap the small boxes for your notes.",
+  "lessonWrittenMixedTitle": "Adding and subtracting",
+  "lessonWrittenMixedDesc": "Watch the sign! Work and type from right to left. You can tap small notes above the line.",
+  "lessonWrittenAddBigTitle": "Big numbers, adding",
+  "lessonWrittenAddBigDesc": "Numbers up to 9999 in columns. Work and type from right to left and note the carries above the line.",
+  "lessonWrittenSubBigTitle": "Big numbers, subtracting",
+  "lessonWrittenSubBigDesc": "Numbers up to 9999 in columns. Work and type from right to left; you can tap notes above the line."
 }

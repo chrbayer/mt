@@ -2290,4 +2290,92 @@ class AppLocalizationsEs extends AppLocalizations {
   String hintConvertSplit(String unit, String total, String big, String small) {
     return '¿Cuántas veces cabe $unit en $total? Esos son los $big. Lo que sobra queda en $small.';
   }
+
+  @override
+  String get groupWritten => 'Cuentas en columna';
+
+  @override
+  String get hintColumnByColumn => 'Columna por columna, desde la derecha:';
+
+  @override
+  String columnNoteSlot(int column) {
+    return 'Llevada, columna $column desde la derecha';
+  }
+
+  @override
+  String get lessonWrittenAddPlainTitle => 'Sumas sin llevada';
+
+  @override
+  String get lessonWrittenAddPlainDesc =>
+      'Calcula columna por columna desde la derecha: primero las unidades. Escribe el resultado también de derecha a izquierda.';
+
+  @override
+  String get lessonWrittenAddOneTitle => 'Sumas con una llevada';
+
+  @override
+  String get lessonWrittenAddOneDesc =>
+      'Calcula y escribe de derecha a izquierda. Para recordar la llevada, toca la casilla pequeña encima de la raya.';
+
+  @override
+  String get lessonWrittenAddTwoTitle => 'Sumas con dos llevadas';
+
+  @override
+  String get lessonWrittenAddTwoDesc =>
+      'Hay dos llevadas. Escribe el resultado de derecha a izquierda y anótalas en las casillas encima de la raya.';
+
+  @override
+  String get lessonWrittenAddThreeTitle => 'Sumar tres números';
+
+  @override
+  String get lessonWrittenAddThreeDesc =>
+      'Tres números en columna, calculados y escritos desde la derecha. La llevada puede ser 2: toca la casilla dos veces.';
+
+  @override
+  String get lessonWrittenSubPlainTitle => 'Restas sin llevada';
+
+  @override
+  String get lessonWrittenSubPlainDesc =>
+      'Calcula columna por columna desde la derecha: primero las unidades. Escribe el resultado también de derecha a izquierda.';
+
+  @override
+  String get lessonWrittenSubOneTitle => 'Restas con una llevada';
+
+  @override
+  String get lessonWrittenSubOneDesc =>
+      'En una columna la cifra de arriba no alcanza. Escribe de derecha a izquierda; puedes anotar llevadas encima de la raya.';
+
+  @override
+  String get lessonWrittenSubTwoTitle => 'Restas con dos llevadas';
+
+  @override
+  String get lessonWrittenSubTwoDesc =>
+      'Dos veces la cifra de arriba no alcanza. Escribe de derecha a izquierda y anota las llevadas encima de la raya.';
+
+  @override
+  String get lessonWrittenSubZeroTitle => 'Restas con ceros';
+
+  @override
+  String get lessonWrittenSubZeroDesc =>
+      'Arriba hay un 0 en las decenas. Ve columna por columna desde la derecha y toca las casillas pequeñas para tus notas.';
+
+  @override
+  String get lessonWrittenMixedTitle => 'Sumas y restas mezcladas';
+
+  @override
+  String get lessonWrittenMixedDesc =>
+      '¡Mira el signo! Calcula y escribe de derecha a izquierda. Puedes anotar llevadas encima de la raya.';
+
+  @override
+  String get lessonWrittenAddBigTitle => 'Sumas grandes';
+
+  @override
+  String get lessonWrittenAddBigDesc =>
+      'Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda y anota las llevadas encima de la raya.';
+
+  @override
+  String get lessonWrittenSubBigTitle => 'Restas grandes';
+
+  @override
+  String get lessonWrittenSubBigDesc =>
+      'Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda; puedes anotar llevadas encima de la raya.';
 }

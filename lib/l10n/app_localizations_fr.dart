@@ -2297,4 +2297,92 @@ class AppLocalizationsFr extends AppLocalizations {
   String hintConvertSplit(String unit, String total, String big, String small) {
     return 'Combien de fois $unit entre-t-il dans $total ? Cela fait autant de $big. Le reste reste en $small.';
   }
+
+  @override
+  String get groupWritten => 'Calcul posé';
+
+  @override
+  String get hintColumnByColumn => 'Colonne par colonne, depuis la droite :';
+
+  @override
+  String columnNoteSlot(int column) {
+    return 'Retenue, colonne $column à partir de la droite';
+  }
+
+  @override
+  String get lessonWrittenAddPlainTitle => 'Addition sans retenue';
+
+  @override
+  String get lessonWrittenAddPlainDesc =>
+      'Calcule colonne par colonne en partant de la droite : d’abord les unités. Tape aussi le résultat de droite à gauche.';
+
+  @override
+  String get lessonWrittenAddOneTitle => 'Addition à une retenue';
+
+  @override
+  String get lessonWrittenAddOneDesc =>
+      'Calcule et tape de droite à gauche. Pour noter la retenue, touche la petite case au-dessus du trait.';
+
+  @override
+  String get lessonWrittenAddTwoTitle => 'Addition à deux retenues';
+
+  @override
+  String get lessonWrittenAddTwoDesc =>
+      'Il y a deux retenues. Tape le résultat de droite à gauche et note-les dans les petites cases au-dessus du trait.';
+
+  @override
+  String get lessonWrittenAddThreeTitle => 'Additionner trois nombres';
+
+  @override
+  String get lessonWrittenAddThreeDesc =>
+      'Trois nombres posés, calculés et tapés depuis la droite. La retenue peut valoir 2 : touche la petite case deux fois.';
+
+  @override
+  String get lessonWrittenSubPlainTitle => 'Soustraction simple';
+
+  @override
+  String get lessonWrittenSubPlainDesc =>
+      'Calcule colonne par colonne en partant de la droite : d’abord les unités. Tape aussi le résultat de droite à gauche.';
+
+  @override
+  String get lessonWrittenSubOneTitle => 'Soustraction à une retenue';
+
+  @override
+  String get lessonWrittenSubOneDesc =>
+      'Dans une colonne, le chiffre du haut est trop petit. Tape de droite à gauche ; tu peux noter des retenues au-dessus du trait.';
+
+  @override
+  String get lessonWrittenSubTwoTitle => 'Soustraction à deux retenues';
+
+  @override
+  String get lessonWrittenSubTwoDesc =>
+      'Deux fois, le chiffre du haut est trop petit. Tape de droite à gauche et note les retenues au-dessus du trait.';
+
+  @override
+  String get lessonWrittenSubZeroTitle => 'Soustraction avec un zéro';
+
+  @override
+  String get lessonWrittenSubZeroDesc =>
+      'En haut, il y a un 0 aux dizaines. Avance colonne par colonne depuis la droite et touche les petites cases pour tes retenues.';
+
+  @override
+  String get lessonWrittenMixedTitle => 'Additions et soustractions';
+
+  @override
+  String get lessonWrittenMixedDesc =>
+      'Regarde le signe ! Calcule et tape de droite à gauche. Tu peux noter des retenues au-dessus du trait.';
+
+  @override
+  String get lessonWrittenAddBigTitle => 'Grandes additions';
+
+  @override
+  String get lessonWrittenAddBigDesc =>
+      'Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche et note les retenues au-dessus du trait.';
+
+  @override
+  String get lessonWrittenSubBigTitle => 'Grandes soustractions';
+
+  @override
+  String get lessonWrittenSubBigDesc =>
+      'Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche ; tu peux noter des retenues au-dessus du trait.';
 }

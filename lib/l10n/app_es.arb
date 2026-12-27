@@ -598,5 +598,38 @@
   "taskSpanDuration": "Dura {duration}",
   "hintRoundBetween": "{number} está entre {low} y {high}. ¿Cuál está más cerca?",
   "hintRoundHalfway": "{number} está justo en la mitad entre {low} y {high}. Entonces se redondea hacia arriba.",
-  "hintConvertSplit": "¿Cuántas veces cabe {unit} en {total}? Esos son los {big}. Lo que sobra queda en {small}."
+  "hintConvertSplit": "¿Cuántas veces cabe {unit} en {total}? Esos son los {big}. Lo que sobra queda en {small}.",
+  "groupWritten": "Cuentas en columna",
+  "hintColumnByColumn": "Columna por columna, desde la derecha:",
+  "columnNoteSlot": "Llevada, columna {column} desde la derecha",
+  "@columnNoteSlot": {
+    "description": "Screen reader label of the small tappable box for a carry in a written calculation; column 2 is the tens.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenAddPlainTitle": "Sumas sin llevada",
+  "lessonWrittenAddPlainDesc": "Calcula columna por columna desde la derecha: primero las unidades. Escribe el resultado también de derecha a izquierda.",
+  "lessonWrittenAddOneTitle": "Sumas con una llevada",
+  "lessonWrittenAddOneDesc": "Calcula y escribe de derecha a izquierda. Para recordar la llevada, toca la casilla pequeña encima de la raya.",
+  "lessonWrittenAddTwoTitle": "Sumas con dos llevadas",
+  "lessonWrittenAddTwoDesc": "Hay dos llevadas. Escribe el resultado de derecha a izquierda y anótalas en las casillas encima de la raya.",
+  "lessonWrittenAddThreeTitle": "Sumar tres números",
+  "lessonWrittenAddThreeDesc": "Tres números en columna, calculados y escritos desde la derecha. La llevada puede ser 2: toca la casilla dos veces.",
+  "lessonWrittenSubPlainTitle": "Restas sin llevada",
+  "lessonWrittenSubPlainDesc": "Calcula columna por columna desde la derecha: primero las unidades. Escribe el resultado también de derecha a izquierda.",
+  "lessonWrittenSubOneTitle": "Restas con una llevada",
+  "lessonWrittenSubOneDesc": "En una columna la cifra de arriba no alcanza. Escribe de derecha a izquierda; puedes anotar llevadas encima de la raya.",
+  "lessonWrittenSubTwoTitle": "Restas con dos llevadas",
+  "lessonWrittenSubTwoDesc": "Dos veces la cifra de arriba no alcanza. Escribe de derecha a izquierda y anota las llevadas encima de la raya.",
+  "lessonWrittenSubZeroTitle": "Restas con ceros",
+  "lessonWrittenSubZeroDesc": "Arriba hay un 0 en las decenas. Ve columna por columna desde la derecha y toca las casillas pequeñas para tus notas.",
+  "lessonWrittenMixedTitle": "Sumas y restas mezcladas",
+  "lessonWrittenMixedDesc": "¡Mira el signo! Calcula y escribe de derecha a izquierda. Puedes anotar llevadas encima de la raya.",
+  "lessonWrittenAddBigTitle": "Sumas grandes",
+  "lessonWrittenAddBigDesc": "Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda y anota las llevadas encima de la raya.",
+  "lessonWrittenSubBigTitle": "Restas grandes",
+  "lessonWrittenSubBigDesc": "Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda; puedes anotar llevadas encima de la raya."
 }

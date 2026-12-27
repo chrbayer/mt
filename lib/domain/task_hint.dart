@@ -139,6 +139,17 @@ class ConvertHint extends TaskHint {
   const ConvertHint(this.pair, this.steps);
 }
 
+/// A written calculation column by column, ones first. Each column is its own
+/// open calculation with what comes in from the right; no result digit is
+/// given. It fits both ways of subtracting taught in school: the upper digit
+/// has ten added where it does not suffice, and the next column takes one
+/// more.
+class ColumnHint extends TaskHint {
+  final List<HintStep> columns;
+
+  const ColumnHint(this.columns);
+}
+
 /// A hint as a chain of small calculations.
 class StepHint extends TaskHint {
   final List<HintStep> steps;
@@ -200,7 +211,30 @@ TaskHint hintFor(Task task, {bool clock24 = false}) {
     TaskForm.spanHours => _spanHoursHint(a, a + b),
     TaskForm.spanEnd => _spanEndHint(a, b),
     TaskForm.convert => _convertHint(task),
+    TaskForm.column => _columnHint(task),
   };
+}
+
+ColumnHint _columnHint(Task task) {
+  final carries = task.carries;
+  final lines = <HintStep>[];
+  var unit = 1;
+  for (var column = 0; column < task.columns; column++, unit *= 10) {
+    final incoming = column == 0 ? 0 : carries[column - 1];
+    final sub = task.op == Operation.sub;
+    final terms = <int>[
+      // The upper number of a difference always reaches this far.
+      for (final (index, n) in task.summands.indexed)
+        if (n >= unit)
+          Task.digitAt(n, column) +
+              (sub && index == 0 ? 10 * carries[column] : 0),
+      if (incoming > 0) incoming,
+    ];
+    // "3 = ?" would be no calculation.
+    if (terms.length == 1) terms.add(0);
+    lines.add(HintStep(terms, task.op));
+  }
+  return ColumnHint(lines);
 }
 
 RoundHint _roundHint(int number, int place) {

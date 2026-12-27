@@ -1,0 +1,3 @@
+Neu: Schriftlich rechnen. Elf Lektionen mit Plus und Minus untereinander, bis 9999 und auch mit drei Zahlen. Das Ergebnis wird von rechts nach links getippt, Merkzahlen lassen sich antippen.
+
+Der neue Bereich erscheint, wenn ein bekannter Nachbarbereich an ist. Fehlt er, lässt er sich im Elternbereich beim Kind einschalten.

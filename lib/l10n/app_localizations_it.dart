@@ -2289,4 +2289,92 @@ class AppLocalizationsIt extends AppLocalizations {
   String hintConvertSplit(String unit, String total, String big, String small) {
     return 'Quante volte $unit sta in $total? Tanti sono i $big. Il resto rimane in $small.';
   }
+
+  @override
+  String get groupWritten => 'Calcoli in colonna';
+
+  @override
+  String get hintColumnByColumn => 'Colonna per colonna, da destra:';
+
+  @override
+  String columnNoteSlot(int column) {
+    return 'Riporto, colonna $column da destra';
+  }
+
+  @override
+  String get lessonWrittenAddPlainTitle => 'Addizioni senza riporto';
+
+  @override
+  String get lessonWrittenAddPlainDesc =>
+      'Calcola colonna per colonna da destra: prima le unità. Scrivi anche il risultato da destra a sinistra.';
+
+  @override
+  String get lessonWrittenAddOneTitle => 'Addizioni con un riporto';
+
+  @override
+  String get lessonWrittenAddOneDesc =>
+      'Calcola e scrivi da destra a sinistra. Per ricordare il riporto, tocca la casellina sopra la riga.';
+
+  @override
+  String get lessonWrittenAddTwoTitle => 'Addizioni con due riporti';
+
+  @override
+  String get lessonWrittenAddTwoDesc =>
+      'Ci sono due riporti. Scrivi il risultato da destra a sinistra e segnali nelle caselline sopra la riga.';
+
+  @override
+  String get lessonWrittenAddThreeTitle => 'Sommare tre numeri';
+
+  @override
+  String get lessonWrittenAddThreeDesc =>
+      'Tre numeri in colonna, calcolati e scritti da destra. Il riporto può essere 2: tocca la casellina due volte.';
+
+  @override
+  String get lessonWrittenSubPlainTitle => 'Sottrazioni senza prestito';
+
+  @override
+  String get lessonWrittenSubPlainDesc =>
+      'Calcola colonna per colonna da destra: prima le unità. Scrivi anche il risultato da destra a sinistra.';
+
+  @override
+  String get lessonWrittenSubOneTitle => 'Sottrazioni con un prestito';
+
+  @override
+  String get lessonWrittenSubOneDesc =>
+      'In una colonna la cifra sopra non basta. Scrivi da destra a sinistra; puoi segnare numeretti sopra la riga.';
+
+  @override
+  String get lessonWrittenSubTwoTitle => 'Sottrazioni, due prestiti';
+
+  @override
+  String get lessonWrittenSubTwoDesc =>
+      'Due volte la cifra sopra non basta. Scrivi da destra a sinistra e segna i numeretti sopra la riga.';
+
+  @override
+  String get lessonWrittenSubZeroTitle => 'Sottrazioni con lo zero';
+
+  @override
+  String get lessonWrittenSubZeroDesc =>
+      'Sopra c’è uno 0 nelle decine. Procedi colonna per colonna da destra e tocca le caselline per i tuoi appunti.';
+
+  @override
+  String get lessonWrittenMixedTitle => 'Più e meno in colonna';
+
+  @override
+  String get lessonWrittenMixedDesc =>
+      'Guarda il segno! Calcola e scrivi da destra a sinistra. Puoi segnare numeretti sopra la riga.';
+
+  @override
+  String get lessonWrittenAddBigTitle => 'Grandi addizioni';
+
+  @override
+  String get lessonWrittenAddBigDesc =>
+      'Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra e segna i riporti sopra la riga.';
+
+  @override
+  String get lessonWrittenSubBigTitle => 'Grandi sottrazioni';
+
+  @override
+  String get lessonWrittenSubBigDesc =>
+      'Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra; puoi segnare numeretti sopra la riga.';
 }

@@ -3694,6 +3694,156 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Wie oft passen {unit} ganz in {total}? So viele {big} sind es. Der Rest bleibt in {small}.'**
   String hintConvertSplit(String unit, String total, String big, String small);
+
+  /// No description provided for @groupWritten.
+  ///
+  /// In de, this message translates to:
+  /// **'Schriftlich rechnen'**
+  String get groupWritten;
+
+  /// No description provided for @hintColumnByColumn.
+  ///
+  /// In de, this message translates to:
+  /// **'Spalte für Spalte, von rechts:'**
+  String get hintColumnByColumn;
+
+  /// Screen reader label of the small tappable box for a carry in a written calculation; column 2 is the tens.
+  ///
+  /// In de, this message translates to:
+  /// **'Merkzahl, Spalte {column} von rechts'**
+  String columnNoteSlot(int column);
+
+  /// No description provided for @lessonWrittenAddPlainTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus ohne Übertrag'**
+  String get lessonWrittenAddPlainTitle;
+
+  /// No description provided for @lessonWrittenAddPlainDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechne Spalte für Spalte, von rechts: erst die Einer. Tippe das Ergebnis auch von rechts nach links.'**
+  String get lessonWrittenAddPlainDesc;
+
+  /// No description provided for @lessonWrittenAddOneTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus mit einem Übertrag'**
+  String get lessonWrittenAddOneTitle;
+
+  /// No description provided for @lessonWrittenAddOneDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Von rechts rechnen und von rechts tippen. Den Übertrag kannst du dir merken: Tippe auf das kleine Feld über dem Strich.'**
+  String get lessonWrittenAddOneDesc;
+
+  /// No description provided for @lessonWrittenAddTwoTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus mit zwei Überträgen'**
+  String get lessonWrittenAddTwoTitle;
+
+  /// No description provided for @lessonWrittenAddTwoDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Zweimal gibt es einen Übertrag. Tippe das Ergebnis von rechts nach links und notiere dir die Merkzahlen über dem Strich.'**
+  String get lessonWrittenAddTwoDesc;
+
+  /// No description provided for @lessonWrittenAddThreeTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Zahlen addieren'**
+  String get lessonWrittenAddThreeTitle;
+
+  /// No description provided for @lessonWrittenAddThreeDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Zahlen untereinander, von rechts gerechnet und getippt. Der Übertrag kann auch 2 sein: Tippe zweimal auf das kleine Feld.'**
+  String get lessonWrittenAddThreeDesc;
+
+  /// No description provided for @lessonWrittenSubPlainTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minus ohne Übergang'**
+  String get lessonWrittenSubPlainTitle;
+
+  /// No description provided for @lessonWrittenSubPlainDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechne Spalte für Spalte, von rechts: erst die Einer. Tippe das Ergebnis auch von rechts nach links.'**
+  String get lessonWrittenSubPlainDesc;
+
+  /// No description provided for @lessonWrittenSubOneTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minus mit einem Übergang'**
+  String get lessonWrittenSubOneTitle;
+
+  /// No description provided for @lessonWrittenSubOneDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'In einer Spalte reicht die obere Ziffer nicht. Tippe das Ergebnis von rechts nach links; kleine Merkzahlen kannst du über dem Strich antippen.'**
+  String get lessonWrittenSubOneDesc;
+
+  /// No description provided for @lessonWrittenSubTwoTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minus mit zwei Übergängen'**
+  String get lessonWrittenSubTwoTitle;
+
+  /// No description provided for @lessonWrittenSubTwoDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Zweimal reicht die obere Ziffer nicht. Von rechts nach links tippen und die Merkzahlen über dem Strich antippen.'**
+  String get lessonWrittenSubTwoDesc;
+
+  /// No description provided for @lessonWrittenSubZeroTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minus über die Null'**
+  String get lessonWrittenSubZeroTitle;
+
+  /// No description provided for @lessonWrittenSubZeroDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Oben steht bei den Zehnern eine 0. Geh Spalte für Spalte, von rechts, und tippe auf die kleinen Felder für deine Merkzahlen.'**
+  String get lessonWrittenSubZeroDesc;
+
+  /// No description provided for @lessonWrittenMixedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus und Minus gemischt'**
+  String get lessonWrittenMixedTitle;
+
+  /// No description provided for @lessonWrittenMixedDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau auf das Zeichen! Rechne und tippe von rechts nach links. Kleine Merkzahlen kannst du über dem Strich antippen.'**
+  String get lessonWrittenMixedDesc;
+
+  /// No description provided for @lessonWrittenAddBigTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Große Zahlen plus'**
+  String get lessonWrittenAddBigTitle;
+
+  /// No description provided for @lessonWrittenAddBigDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links und merke dir die Überträge über dem Strich.'**
+  String get lessonWrittenAddBigDesc;
+
+  /// No description provided for @lessonWrittenSubBigTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Große Zahlen minus'**
+  String get lessonWrittenSubBigTitle;
+
+  /// No description provided for @lessonWrittenSubBigDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links; Merkzahlen kannst du über dem Strich antippen.'**
+  String get lessonWrittenSubBigDesc;
 }
 
 class _AppLocalizationsDelegate

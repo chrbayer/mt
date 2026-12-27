@@ -610,4 +610,106 @@ void main() {
       expect(controller.submit(), AnswerFeedback.correct);
     });
   });
+
+  group('written calculations', () {
+    const sub = Task(a: 503, b: 498, op: Operation.sub, form: TaskForm.column);
+    const add = Task(a: 345, b: 278, op: Operation.add, form: TaskForm.column);
+    const three = Task(
+        a: 345, b: 278, c: 199, op: Operation.add, form: TaskForm.column);
+
+    PracticeController written(List<Task> tasks) => PracticeController(
+          lesson: lessonById('written_add_one'),
+          tasks: tasks,
+          stopwatch: FakeStopwatch(),
+        );
+
+    void press(PracticeController c, String digits) {
+      for (final digit in digits.split('')) {
+        c.pressDigit(int.parse(digit));
+      }
+    }
+
+    test('fill from the right, the ones first', () {
+      final c = written([add]);
+      press(c, '3');
+      expect(c.input, '3');
+      press(c, '2');
+      expect(c.input, '23');
+      press(c, '6');
+      expect(c.input, '623');
+      // As many boxes as columns.
+      expect(c.pressDigit(1), isFalse);
+      expect(c.submit(), AnswerFeedback.correct);
+    });
+
+    test('a zero is a digit like any other, leading ones included', () {
+      final short = written([sub])..pressDigit(5);
+      expect(short.submit(), AnswerFeedback.correct);
+
+      final padded = written([sub]);
+      press(padded, '500');
+      expect(padded.input, '005');
+      expect(padded.submit(), AnswerFeedback.correct);
+
+      final zeroFirst = written([add]);
+      press(zeroFirst, '01');
+      expect(zeroFirst.input, '10');
+    });
+
+    test('backspace takes the digit typed last', () {
+      final c = written([add]);
+      press(c, '32');
+      expect(c.backspace(), isTrue);
+      expect(c.input, '3');
+      expect(c.backspace(), isTrue);
+      expect(c.backspace(), isFalse);
+    });
+
+    test('a wrong attempt clears the digits and keeps the notes', () {
+      final c = written([add, add]);
+      expect(c.tapNote(1), isTrue);
+      press(c, '111');
+      expect(c.submit(), AnswerFeedback.wrong);
+      expect(c.input, isEmpty);
+      expect(c.notes, [0, 1, 0]);
+      press(c, '326');
+      expect(c.submit(), AnswerFeedback.correct);
+      // Locked during the green flash.
+      expect(c.tapNote(1), isFalse);
+      c.advance();
+      expect(c.notes, [0, 0, 0]);
+    });
+
+    test('a note cycles up to one less than there are numbers', () {
+      final two = written([add]);
+      expect(two.tapNote(2), isTrue);
+      expect(two.notes, [0, 0, 1]);
+      two.tapNote(2);
+      expect(two.notes, [0, 0, 0]);
+
+      final c = written([three]);
+      final seen = <int>[];
+      for (var i = 0; i < 3; i++) {
+        c.tapNote(1);
+        seen.add(c.notes[1]);
+      }
+      expect(seen, [1, 2, 0]);
+    });
+
+    test('there is no slot above the ones or past the last column', () {
+      final c = written([add]);
+      expect(c.tapNote(0), isFalse);
+      expect(c.tapNote(3), isFalse);
+      c.pause();
+      expect(c.tapNote(1), isFalse);
+      expect(controller.tapNote(1), isFalse);
+      expect(controller.notes, isEmpty);
+    });
+
+    test('a note is never judged', () {
+      final c = written([add])..tapNote(2);
+      press(c, '326');
+      expect(c.submit(), AnswerFeedback.correct);
+    });
+  });
 }

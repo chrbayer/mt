@@ -1,0 +1,3 @@
+New: Column Arithmetic. Eleven lessons of written addition and subtraction, up to 9999 and also with three numbers. The answer is typed from right to left, and carries can be noted with a tap.
+
+The new area appears if a neighbouring area was already on. If it is missing, switch it on for the child in the parent area.

@@ -108,6 +108,11 @@ Map<String, Widget Function()> layoutScreens() => <String, Widget Function()>{
   // Two amounts, two boxes and two units.
   '03e-geld': () =>
       PracticeScreen(lesson: lessonById('money_add'), taskCount: 10),
+  // Written arithmetic: three numbers, and the widest one.
+  '03i-schriftlich-drei': () =>
+      PracticeScreen(lesson: lessonById('written_add_three'), taskCount: 10),
+  '03j-schriftlich-gross': () =>
+      PracticeScreen(lesson: lessonById('written_sub_10000'), taskCount: 10),
   '04-ergebnis': () => ResultScreen(
     lesson: lessonById('add_100_carry'),
     sessionId: null,

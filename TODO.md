@@ -525,3 +525,15 @@ zum Umrechnen.
 als „bekannt" ein; neue Bereiche wären bei Updates von alten Versionen für jedes
 Kind an gewesen. Die Liste ist jetzt die von damals, auch beim Einspielen alter
 Sicherungen.
+
+---
+Paket 2.20.0.
+
+#81 erledigt (2.20.0) — Neuer Bereich „Schriftlich rechnen" mit elf Lektionen:
+Plus und Minus untereinander, Eingabe von rechts nach links, antippbare
+Merkzahlen, Tipp Spalte für Spalte.
+
+#82 offen — Wer seit 2.18.0 das Profil nicht gespeichert hat und bis 1000 übt,
+bekommt „Runden und Überschlagen", aber nicht „Schriftlich rechnen": die
+Nachbarregel misst nur gegen bekannte Bereiche, und beide Nachbarn sind unbekannt
+oder aus. Im Elternbereich einschaltbar.

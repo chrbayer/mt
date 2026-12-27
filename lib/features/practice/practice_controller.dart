@@ -48,6 +48,10 @@ class PracticeController extends ChangeNotifier {
   /// [TaskForm.moneyCompose] task collects any.
   final List<int> _pieces = [];
 
+  /// The small carry numbers of a written calculation, by column. Notes for
+  /// the child only: never checked, never stored.
+  final Map<int, int> _notes = {};
+
   int _wrongForCurrentTask = 0;
   AnswerFeedback _feedback = AnswerFeedback.none;
   bool _paused = false;
@@ -102,6 +106,13 @@ class PracticeController extends ChangeNotifier {
 
   /// The coins and notes laid out so far, in the order they were tapped.
   List<int> get pieces => List.unmodifiable(_pieces);
+
+  /// What is noted above the line, per column, ones first (where there is no
+  /// slot). Empty for a task that is not written in columns.
+  List<int> get notes => [
+        if (currentTask.entersFromRight)
+          for (var i = 0; i < currentTask.columns; i++) _notes[i] ?? 0,
+      ];
 
   /// Whether this task asks for two numbers.
   bool get hasSecondField => _expectedSecond != null;
@@ -163,6 +174,14 @@ class PracticeController extends ChangeNotifier {
     // Typing right after a mistake is allowed and clears the red state - the
     // child should not have to wait out an animation.
     if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
+    // Written down column by column: the next digit goes to the left of the
+    // ones already there, and a 0 is a digit like any other.
+    if (currentTask.entersFromRight) {
+      if (_input.length >= currentTask.maxAnswerDigits) return false;
+      _input = '$digit$_input';
+      notifyListeners();
+      return true;
+    }
     if (_replaceOnType) {
       _replaceOnType = false;
       _setActive('');
@@ -176,6 +195,22 @@ class PracticeController extends ChangeNotifier {
       if (_active.length >= currentTask.maxAnswerDigits) return false;
       _setActive('$_active$digit');
     }
+    notifyListeners();
+    return true;
+  }
+
+  /// Taps the carry slot above [column]: empty, 1, and with three summands 2.
+  /// The ones have no slot.
+  bool tapNote(int column) {
+    if (!_acceptsInput ||
+        !currentTask.entersFromRight ||
+        column < 1 ||
+        column >= currentTask.columns) {
+      return false;
+    }
+    if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
+    // Never more than one less than there are numbers.
+    _notes[column] = ((_notes[column] ?? 0) + 1) % currentTask.summands.length;
     notifyListeners();
     return true;
   }
@@ -252,7 +287,10 @@ class PracticeController extends ChangeNotifier {
         changed = true;
       }
     } else {
-      _setActive(_active.substring(0, _active.length - 1));
+      // The digit typed last: at the left end where the entry runs leftwards.
+      _setActive(currentTask.entersFromRight
+          ? _active.substring(1)
+          : _active.substring(0, _active.length - 1));
       changed = true;
     }
     notifyListeners();
@@ -310,6 +348,7 @@ class PracticeController extends ChangeNotifier {
     _input = '';
     _secondInput = '';
     _pieces.clear();
+    _notes.clear();
     _wrongForCurrentTask = 0;
 
     if (_index + 1 >= tasks.length) {

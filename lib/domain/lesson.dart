@@ -22,6 +22,9 @@ enum LessonGroup {
   /// Rounding to tens and hundreds, and estimating with the rounded numbers.
   rounding,
 
+  /// Addition and subtraction written in columns.
+  written,
+
   /// Working with thousands, but not with arbitrary four-digit numbers: whole
   /// thousands and whole hundreds, a placeholder among them, the places by
   /// name, and adding without crossing. Everything stays below 10000.
@@ -69,6 +72,31 @@ enum FactorScale {
 
   /// One factor is two-digit: 14 · 6.
   twoDigit,
+}
+
+/// What a lesson of written column arithmetic drills. The operation says
+/// whether it adds or subtracts; this says how hard the columns are.
+enum ColumnKind {
+  /// No carry at all.
+  plain,
+
+  /// Exactly one.
+  oneCrossing,
+
+  /// The ones and the tens both.
+  twoCrossings,
+
+  /// Three summands, at least one carry, often a carry of two.
+  threeSummands,
+
+  /// A zero in the tens of the upper number, which the ones have to get past.
+  throughZero,
+
+  /// Plus and minus, whatever comes.
+  mixed,
+
+  /// Four-digit numbers with at least two crossings.
+  large,
 }
 
 /// The presentation form of a task.
@@ -147,6 +175,10 @@ enum TaskForm {
 
   /// "3 m 45 cm = ? cm" and back again.
   convert,
+
+  /// Written addition or subtraction: the numbers under each other, the
+  /// answer filled in from the ones leftwards.
+  column,
 }
 
 /// Immutable description of one lesson. Lessons are defined as compile-time
@@ -210,6 +242,9 @@ class LessonSpec {
   /// lengths.
   final UnitPair? unitPair;
 
+  /// What a [TaskForm.column] lesson drills. Null for every other form.
+  final ColumnKind? columnKind;
+
   /// A target time the factors of [targetMsPerTask] cannot express.
   final int? targetOverrideMs;
 
@@ -236,6 +271,7 @@ class LessonSpec {
     this.roundPlace = 0,
     this.squares = false,
     this.unitPair,
+    this.columnKind,
     this.targetOverrideMs,
     this.scored = true,
     this.arrangement = PictureArrangement.row,
@@ -267,6 +303,8 @@ class LessonSpec {
       LessonGroup.upTo1000 => 9000,
       // One number to look at and one place to decide.
       LessonGroup.rounding => 5000,
+      // Every lesson there sets its own target.
+      LessonGroup.written => 12000,
       // Four-digit numbers, but the lessons here lean on whole thousands and
       // hundreds rather than on hard column arithmetic.
       LessonGroup.withThousands => 11000,
@@ -864,6 +902,109 @@ const _roundingLessons = [
   ),
 ];
 
+/// Written column addition and subtraction.
+const _writtenLessons = [
+  LessonSpec(
+    id: 'written_add_plain',
+    group: LessonGroup.written,
+    op: ArithmeticOp.add,
+    carry: CarryMode.none,
+    form: TaskForm.column,
+    columnKind: ColumnKind.plain,
+    targetOverrideMs: 10000,
+  ),
+  LessonSpec(
+    id: 'written_add_one',
+    group: LessonGroup.written,
+    op: ArithmeticOp.add,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.oneCrossing,
+    targetOverrideMs: 12000,
+  ),
+  LessonSpec(
+    id: 'written_add_two',
+    group: LessonGroup.written,
+    op: ArithmeticOp.add,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.twoCrossings,
+    targetOverrideMs: 14000,
+  ),
+  LessonSpec(
+    id: 'written_add_three',
+    group: LessonGroup.written,
+    op: ArithmeticOp.add,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.threeSummands,
+    targetOverrideMs: 20000,
+  ),
+  LessonSpec(
+    id: 'written_sub_plain',
+    group: LessonGroup.written,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.none,
+    form: TaskForm.column,
+    columnKind: ColumnKind.plain,
+    targetOverrideMs: 10000,
+  ),
+  LessonSpec(
+    id: 'written_sub_one',
+    group: LessonGroup.written,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.oneCrossing,
+    targetOverrideMs: 13000,
+  ),
+  LessonSpec(
+    id: 'written_sub_two',
+    group: LessonGroup.written,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.twoCrossings,
+    targetOverrideMs: 16000,
+  ),
+  LessonSpec(
+    id: 'written_sub_zero',
+    group: LessonGroup.written,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.throughZero,
+    targetOverrideMs: 16000,
+  ),
+  LessonSpec(
+    id: 'written_mixed',
+    group: LessonGroup.written,
+    op: ArithmeticOp.mixed,
+    carry: CarryMode.any,
+    form: TaskForm.column,
+    columnKind: ColumnKind.mixed,
+    targetOverrideMs: 15000,
+  ),
+  LessonSpec(
+    id: 'written_add_10000',
+    group: LessonGroup.written,
+    op: ArithmeticOp.add,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.large,
+    targetOverrideMs: 18000,
+  ),
+  LessonSpec(
+    id: 'written_sub_10000',
+    group: LessonGroup.written,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.required,
+    form: TaskForm.column,
+    columnKind: ColumnKind.large,
+    targetOverrideMs: 20000,
+  ),
+];
+
 /// Lengths and weights, converted in both directions. [ArithmeticOp.mulDiv]
 /// balances the two: multiplying goes to the small unit, dividing to the big
 /// one.
@@ -1022,6 +1163,7 @@ final List<LessonSpec> lessonCatalog = List.unmodifiable([
   ..._rangeGroup(LessonGroup.upTo1000, '1000'),
   _placeValueTo1000,
   ..._roundingLessons,
+  ..._writtenLessons,
   ..._withThousandsLessons,
   ..._timesTableLessons(),
   ..._reverseTimesTableLessons(),

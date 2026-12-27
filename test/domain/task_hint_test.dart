@@ -76,6 +76,9 @@ void _check(Task task, {bool clock24 = false}) {
       return;
     case AdviceHint():
       return;
+    case ColumnHint():
+      _checkColumn(task, hint);
+      return;
     case StepHint():
       break;
   }
@@ -95,6 +98,35 @@ void _check(Task task, {bool clock24 = false}) {
     if (step.result == null || step.operands.contains(null)) continue;
     expect(step.result, isNot(_goal(task)), reason: '$label ${hint.steps}');
   }
+}
+
+/// Working the columns through from the right, as a child would, has to give
+/// the answer - digit by digit, and with nothing of it said beforehand.
+void _checkColumn(Task task, ColumnHint hint) {
+  final label = '${task.summands} ${task.op.name}';
+  expect(hint.columns, hasLength(task.columns), reason: label);
+  var answer = 0;
+  var unit = 1;
+  var incoming = 0;
+  for (final step in hint.columns) {
+    expect(step.result, isNull, reason: label);
+    expect(step.op, task.op, reason: label);
+    expect(step.operands.length, greaterThanOrEqualTo(2), reason: label);
+    final terms = step.operands.cast<int>();
+    final value = terms.skip(1).fold<int>(
+        terms.first, (x, y) => _apply(step.op, x, y));
+    expect(value, greaterThanOrEqualTo(0), reason: '$label $step');
+    answer += value % 10 * unit;
+    unit *= 10;
+    // What came in from the right is written into the calculation.
+    if (incoming > 0) {
+      expect(terms.skip(1), contains(incoming), reason: '$label $step');
+    }
+    incoming = task.op == Operation.add
+        ? value ~/ 10
+        : (terms.first >= 10 ? 1 : 0);
+  }
+  expect(answer, task.expected, reason: '$label ${hint.columns}');
 }
 
 void _checkSpan(Task task, SpanHint hint) {

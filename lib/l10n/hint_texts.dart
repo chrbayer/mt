@@ -26,6 +26,10 @@ List<String> hintLines(AppLocalizations l10n, Task task, TaskHint hint) =>
       SpanHint(:final lines) => [
           for (final line in lines) _spanLine(l10n, line),
         ],
+      ColumnHint(:final columns) => [
+          l10n.hintColumnByColumn,
+          for (final step in columns) _step(l10n, step, false),
+        ],
       ConvertHint(:final pair, :final steps) => [
           '1 ${pair.big} = ${pair.factor} ${pair.small}',
           for (final step in steps) _step(l10n, step, false),
@@ -88,7 +92,8 @@ String taskSolution(AppLocalizations l10n, Task task, ClockSpeech speech) =>
       TaskForm.chain ||
       TaskForm.partner ||
       TaskForm.rounding ||
-      TaskForm.estimate =>
+      TaskForm.estimate ||
+      TaskForm.column =>
         renderTask(l10n, task, '${task.expected}'),
       TaskForm.spanMinutes ||
       TaskForm.spanHours ||
@@ -135,7 +140,8 @@ String taskWithSolution(
     TaskForm.spanMinutes ||
     TaskForm.spanHours ||
     TaskForm.spanEnd ||
-    TaskForm.convert =>
+    TaskForm.convert ||
+    TaskForm.column =>
       solution,
     TaskForm.clockPhrase =>
       '${l10n.taskRenderClock(task.a, '${task.b}'.padLeft(2, '0'))} → $solution',

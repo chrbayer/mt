@@ -183,7 +183,7 @@ String renderTask(AppLocalizations l10n, Task task, String answer,
     TaskForm.compare => '${pictureFor(a, b) * a}  ·  ${pictureFor(a, b) * b}',
     TaskForm.sequence => '${task.sequenceNumbers.join(' ')} ?',
     TaskForm.quantityAdd => '${task.picture * a} + ${task.picture * b}',
-    TaskForm.chain => '$prefix $answer',
+    TaskForm.chain || TaskForm.column => '$prefix $answer',
     TaskForm.rounding ||
     TaskForm.estimate =>
       '$prefix $answer (${placeNote(l10n, task)})',

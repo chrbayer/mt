@@ -560,7 +560,11 @@ class _RecommendationCard extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-                LessonExample(lesson: suggestion.lesson, fontSize: 24),
+                LessonExample(
+                  lesson: suggestion.lesson,
+                  fontSize: 24,
+                  stacked: false,
+                ),
                 const SizedBox(width: 16),
                 FilledButton.icon(
                   icon: const Icon(Icons.play_arrow_rounded, size: 30),

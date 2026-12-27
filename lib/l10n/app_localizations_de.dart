@@ -2249,4 +2249,92 @@ class AppLocalizationsDe extends AppLocalizations {
   String hintConvertSplit(String unit, String total, String big, String small) {
     return 'Wie oft passen $unit ganz in $total? So viele $big sind es. Der Rest bleibt in $small.';
   }
+
+  @override
+  String get groupWritten => 'Schriftlich rechnen';
+
+  @override
+  String get hintColumnByColumn => 'Spalte für Spalte, von rechts:';
+
+  @override
+  String columnNoteSlot(int column) {
+    return 'Merkzahl, Spalte $column von rechts';
+  }
+
+  @override
+  String get lessonWrittenAddPlainTitle => 'Plus ohne Übertrag';
+
+  @override
+  String get lessonWrittenAddPlainDesc =>
+      'Rechne Spalte für Spalte, von rechts: erst die Einer. Tippe das Ergebnis auch von rechts nach links.';
+
+  @override
+  String get lessonWrittenAddOneTitle => 'Plus mit einem Übertrag';
+
+  @override
+  String get lessonWrittenAddOneDesc =>
+      'Von rechts rechnen und von rechts tippen. Den Übertrag kannst du dir merken: Tippe auf das kleine Feld über dem Strich.';
+
+  @override
+  String get lessonWrittenAddTwoTitle => 'Plus mit zwei Überträgen';
+
+  @override
+  String get lessonWrittenAddTwoDesc =>
+      'Zweimal gibt es einen Übertrag. Tippe das Ergebnis von rechts nach links und notiere dir die Merkzahlen über dem Strich.';
+
+  @override
+  String get lessonWrittenAddThreeTitle => 'Drei Zahlen addieren';
+
+  @override
+  String get lessonWrittenAddThreeDesc =>
+      'Drei Zahlen untereinander, von rechts gerechnet und getippt. Der Übertrag kann auch 2 sein: Tippe zweimal auf das kleine Feld.';
+
+  @override
+  String get lessonWrittenSubPlainTitle => 'Minus ohne Übergang';
+
+  @override
+  String get lessonWrittenSubPlainDesc =>
+      'Rechne Spalte für Spalte, von rechts: erst die Einer. Tippe das Ergebnis auch von rechts nach links.';
+
+  @override
+  String get lessonWrittenSubOneTitle => 'Minus mit einem Übergang';
+
+  @override
+  String get lessonWrittenSubOneDesc =>
+      'In einer Spalte reicht die obere Ziffer nicht. Tippe das Ergebnis von rechts nach links; kleine Merkzahlen kannst du über dem Strich antippen.';
+
+  @override
+  String get lessonWrittenSubTwoTitle => 'Minus mit zwei Übergängen';
+
+  @override
+  String get lessonWrittenSubTwoDesc =>
+      'Zweimal reicht die obere Ziffer nicht. Von rechts nach links tippen und die Merkzahlen über dem Strich antippen.';
+
+  @override
+  String get lessonWrittenSubZeroTitle => 'Minus über die Null';
+
+  @override
+  String get lessonWrittenSubZeroDesc =>
+      'Oben steht bei den Zehnern eine 0. Geh Spalte für Spalte, von rechts, und tippe auf die kleinen Felder für deine Merkzahlen.';
+
+  @override
+  String get lessonWrittenMixedTitle => 'Plus und Minus gemischt';
+
+  @override
+  String get lessonWrittenMixedDesc =>
+      'Schau auf das Zeichen! Rechne und tippe von rechts nach links. Kleine Merkzahlen kannst du über dem Strich antippen.';
+
+  @override
+  String get lessonWrittenAddBigTitle => 'Große Zahlen plus';
+
+  @override
+  String get lessonWrittenAddBigDesc =>
+      'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links und merke dir die Überträge über dem Strich.';
+
+  @override
+  String get lessonWrittenSubBigTitle => 'Große Zahlen minus';
+
+  @override
+  String get lessonWrittenSubBigDesc =>
+      'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links; Merkzahlen kannst du über dem Strich antippen.';
 }

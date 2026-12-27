@@ -560,6 +560,9 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                                         showCounts: widget.lesson.showCounts,
                                         clock24: widget.lesson.clock24,
                                         pieces: controller.pieces,
+                                        notes: controller.notes,
+                                        onTapNote: (column) => _key(
+                                            () => controller.tapNote(column)),
                                       ),
                                     ),
                                   ),

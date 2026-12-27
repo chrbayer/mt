@@ -11,10 +11,10 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
 
 ## Was sie kann
 
-* **102 Lektionen** in zwölf Gruppen (Erste Schritte / Bis 10 / Bis 20 /
-  Bis 100 / Bis 1000 / Runden und Überschlagen / Mit Tausendern / Einmaleins /
-  Einmaleins rückwärts / Mal und Geteilt / Uhrzeit und Geld / Längen und
-  Gewichte).
+* **113 Lektionen** in dreizehn Gruppen (Erste Schritte / Bis 10 / Bis 20 /
+  Bis 100 / Bis 1000 / Runden und Überschlagen / Schriftlich rechnen / Mit
+  Tausendern / Einmaleins / Einmaleins rückwärts / Mal und Geteilt / Uhrzeit
+  und Geld / Längen und Gewichte).
   Ab 20 bietet jede Gruppe Plus und Minus mit und ohne Zehnerübergang, zwei
   Platzhalterformen (`34 + ? = 71`) und eine gemischte Lektion; jede Lektion
   hat ihre eigene Bestenliste.
@@ -112,6 +112,11 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
 * **Runden und Überschlagen**: auf Zehner und Hunderter runden (auch gemischt)
   und Plus und Minus überschlagen. Überschlagen heißt: **erst beide Zahlen
   runden, dann rechnen** — `340 + 340` auf Hunderter sind 600, nicht 700.
+* **Schriftlich rechnen**: Plus und Minus untereinander, auch mit drei Zahlen
+  und bis 9999, von ohne Übertrag bis Minus über die Null. Das Ergebnis wird
+  **von rechts nach links** getippt, die Einer zuerst. Über dem Strich liegen
+  kleine Felder für Merkzahlen: antippen, sie werden nicht bewertet. Die App
+  schreibt keines der beiden Subtraktionsverfahren vor.
 * **Mit Tausendern** hat neben den glatten Zahlen auch **Plus und Minus mit
   Übergang** bis 10000, und „Mal und Geteilt" die **Quadratzahlen** bis
   20 · 20.
@@ -253,7 +258,7 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   einem Knopf aus dem Verlauf räumen — für alle oder nur für das gewählte
   Kind. Löschen kostet Sterne, Blitze und Bestenlistenplätze, **aber nie die
   geübte Zeit**: sonst hätte die Tagesgrenze einen Löschknopf daneben.
-* **Fertige Lektionen ausblenden**: bei 102 Lektionen ist die Liste lang, und
+* **Fertige Lektionen ausblenden**: bei 113 Lektionen ist die Liste lang, und
   das meiste, woran ein Kind vorbeiscrollt, sitzt längst. Der Filter oben im
   Katalog kürzt sie in zwei Stufen — **mit 3 Sternen** verschwindet, was
   fehlerfrei läuft; **erst mit 3 Sternen und 3 Blitzen** ist strenger und

@@ -12,10 +12,10 @@ no network.
 
 ## What it can do
 
-* **102 lessons** in twelve groups (First Steps / Up to 10 / Up to 20 /
-  Up to 100 / Up to 1000 / Rounding and Estimating / With Thousands / Times
-  Tables / Times Tables Backwards / Multiply and Divide / Time and Money /
-  Length and Weight).
+* **113 lessons** in thirteen groups (First Steps / Up to 10 / Up to 20 /
+  Up to 100 / Up to 1000 / Rounding and Estimating / Column Arithmetic / With
+  Thousands / Times Tables / Times Tables Backwards / Multiply and Divide /
+  Time and Money / Length and Weight).
   From 20 up, every group offers plus and minus with and without crossing ten
   (regrouping, above 20), two
   missing-number forms (`34 + ? = 71`), and a mixed lesson. Each lesson has its
@@ -110,6 +110,11 @@ no network.
 * **Rounding and Estimating**: to the nearest ten and hundred (also mixed), and
   estimating sums and differences. Estimating means **rounding both numbers
   first, then calculating** — `340 + 340` to hundreds is 600, not 700.
+* **Column Arithmetic**: written addition and subtraction, also with three
+  numbers and up to 9999, from no carrying to subtracting across zero. The
+  answer is typed **from right to left**, the ones first. Small boxes above the
+  line take carry notes: tap them, they are never checked. Neither way of
+  subtracting (regrouping or counting up) is required.
 * **With Thousands** also has **plus and minus with regrouping** up to 10000,
   and "Multiply and Divide" the **square numbers** up to 20 × 20.
 * **Time spans**: how many minutes between two times, how long something takes
@@ -242,7 +247,7 @@ no network.
   one button — for everyone or only for the selected child. Deleting costs stars,
   bolts, and leaderboard places, **but never the practice time**: otherwise the daily
   limit would have a delete button beside it.
-* **Hide finished lessons**: with 102 lessons the list is long, and most of what a
+* **Hide finished lessons**: with 113 lessons the list is long, and most of what a
   child scrolls past is long since mastered. The filter at the top of the catalog
   trims it in two steps — **at 3 stars**, whatever runs error-free disappears; **only
   at 3 stars and 3 bolts** is the stricter filter, and it keeps whatever is correct

@@ -33,6 +33,9 @@ bool _isEasy(LessonSpec lesson, Task task) {
     case LessonGroup.firstSteps:
     case LessonGroup.rounding:
     case LessonGroup.measures:
+    // A round ten in a column is one more digit to handle, not a shortcut,
+    // and multiples of a hundred are never drawn.
+    case LessonGroup.written:
       return false;
     case LessonGroup.upTo20:
     case LessonGroup.upTo100:
@@ -462,6 +465,8 @@ Task? _sample(LessonSpec lesson, Operation op, Random random) {
       return _sampleSpan(lesson.form, random);
     case TaskForm.convert:
       return _sampleConversion(lesson, op, random);
+    case TaskForm.column:
+      return _sampleColumn(lesson.columnKind!, op, random);
     case TaskForm.result:
     case TaskForm.gap:
     case TaskForm.partner:
@@ -592,6 +597,116 @@ Task _sampleConversion(LessonSpec lesson, Operation op, Random random) {
     c: pair.code,
     form: TaskForm.convert,
   );
+}
+
+/// Share of the three-digit written tasks whose second number has two digits
+/// only: lining the digits up is part of the skill.
+const double _shortOperandShare = 0.2;
+
+/// Share of the tasks with three summands that carry a two somewhere. Drawn
+/// freely it would be the exception.
+const double _carryTwoShare = 0.35;
+
+/// A number from [min] to [max] that is no multiple of a hundred.
+int _columnOperand(Random random, int min, int max) {
+  while (true) {
+    final n = _between(random, min, max);
+    if (n % 100 != 0) return n;
+  }
+}
+
+Task _columnTask(int a, int b, Operation op, [int? c]) =>
+    Task(a: a, b: b, c: c, op: op, form: TaskForm.column);
+
+/// Whether the answer keeps to the columns of the largest number, and a
+/// difference is at least ten.
+bool _fitsColumns(Task task) => task.op == Operation.add
+    ? '${task.result}'.length <= task.columns
+    : task.result >= 10;
+
+/// A written calculation. Each draw loops until it fits, with everything that
+/// has a share decided up front so that rejection cannot shift it.
+Task _sampleColumn(ColumnKind kind, Operation op, Random random) {
+  if (kind == ColumnKind.large) return _sampleLargeColumn(op, random);
+  final short = random.nextDouble() < _shortOperandShare;
+  if (kind == ColumnKind.threeSummands) {
+    return _sampleThreeSummands(short, random);
+  }
+  if (kind == ColumnKind.throughZero) return _sampleThroughZero(short, random);
+
+  while (true) {
+    final task = _columnTask(
+      _columnOperand(random, 100, 999),
+      short
+          ? _columnOperand(random, 11, 99)
+          : _columnOperand(random, 100, 999),
+      op,
+    );
+    if (!_fitsColumns(task)) continue;
+    final carries = task.carries;
+    final crossings = carries.where((carry) => carry > 0).length;
+    final fits = switch (kind) {
+      ColumnKind.plain => crossings == 0,
+      ColumnKind.oneCrossing => crossings == 1,
+      ColumnKind.twoCrossings =>
+        crossings == 2 && carries[0] > 0 && carries[1] > 0,
+      _ => true,
+    };
+    if (fits) return task;
+  }
+}
+
+Task _sampleThreeSummands(bool short, Random random) {
+  final two = random.nextDouble() < _carryTwoShare;
+  // Which of the lower two numbers is the short one.
+  final shortIndex = short ? 1 + random.nextInt(2) : 0;
+  while (true) {
+    final numbers = [
+      for (var i = 0; i < 3; i++)
+        short && i == shortIndex
+            ? _columnOperand(random, 11, 99)
+            : _columnOperand(random, 100, 799),
+    ];
+    final task =
+        _columnTask(numbers[0], numbers[1], Operation.add, numbers[2]);
+    if (!_fitsColumns(task)) continue;
+    final carries = task.carries;
+    if (carries.every((carry) => carry == 0)) continue;
+    if (carries.contains(2) != two) continue;
+    return task;
+  }
+}
+
+/// A zero in the tens above, and ones below that are bigger than the ones
+/// above: what is missing has to be fetched past the zero. In a third of the
+/// tasks the ones above are zero too, as in 700.
+Task _sampleThroughZero(bool short, Random random) {
+  final zeroOnes = random.nextInt(3) == 0;
+  while (true) {
+    final ones = zeroOnes ? 0 : _between(random, 1, 8);
+    final a = 100 * _between(random, short ? 1 : 2, 9) + ones;
+    final b = short
+        ? _columnOperand(random, 11, 99)
+        : _columnOperand(random, 100, a - 1);
+    if (b % 10 <= ones || a - b < 10) continue;
+    return _columnTask(a, b, Operation.sub);
+  }
+}
+
+/// A four-digit number and one of three or four digits, at least two
+/// crossings.
+Task _sampleLargeColumn(Operation op, Random random) {
+  final (low, high) = random.nextBool() ? (100, 999) : (1000, 9999);
+  while (true) {
+    final task = _columnTask(
+      _columnOperand(random, 1000, 9999),
+      _columnOperand(random, low, high),
+      op,
+    );
+    if (!_fitsColumns(task)) continue;
+    if (task.carries.where((carry) => carry > 0).length < 2) continue;
+    return task;
+  }
 }
 
 /// A time on the clock face. Hours run 1..12 as they are read aloud, minutes
@@ -922,6 +1037,7 @@ Task? _sampleSum(LessonSpec lesson, Operation op, Random random) {
     case (LessonGroup.timesAndDivision, _):
     case (LessonGroup.everyday, _):
     case (LessonGroup.rounding, _):
+    case (LessonGroup.written, _):
     case (LessonGroup.measures, _):
       // Unreachable: those groups only ever ask for products and quotients,
       // and _sample dispatches those elsewhere.
