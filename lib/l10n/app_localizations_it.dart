@@ -1327,7 +1327,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupTimesAndDivision => 'Per e diviso';
 
   @override
-  String get groupEveryday => 'Ora e denaro';
+  String get groupEveryday => 'Ore e durate';
 
   @override
   String get lessonAddPlainTitle => 'Più senza passare la decina';
@@ -2377,4 +2377,142 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get lessonWrittenSubBigDesc =>
       'Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra; puoi segnare numeretti sopra la riga.';
+
+  @override
+  String get groupMoney => 'Soldi';
+
+  @override
+  String get lessonMoneyCountCentsTitle => 'Contare le monete';
+
+  @override
+  String get lessonMoneyCountCentsDesc =>
+      'Monetine sul tavolo: quanti centesimi sono in tutto?';
+
+  @override
+  String get lessonMoneyCountEurosTitle => 'Contare banconote e monete';
+
+  @override
+  String get lessonMoneyCountEurosDesc =>
+      'Solo euro interi: somma banconote e monete.';
+
+  @override
+  String get lessonMoneyCountMixedTitle => 'Contare euro e centesimi';
+
+  @override
+  String get lessonMoneyCountMixedDesc =>
+      'Banconote e monete, anche con centesimi. Scrivi prima gli euro, poi i centesimi.';
+
+  @override
+  String get lessonMoneyWholeTitle => 'Calcoli con euro interi';
+
+  @override
+  String get lessonMoneyWholeDesc =>
+      'Addizioni e sottrazioni in euro interi, fino a 100.';
+
+  @override
+  String get lessonMoneyCommaTitle => 'Convertire euro e centesimi';
+
+  @override
+  String get lessonMoneyCommaDesc =>
+      'Scrivere la stessa somma in un altro modo: con la virgola o solo in centesimi.';
+
+  @override
+  String get lessonMoneyFillTitle => 'Completare';
+
+  @override
+  String get lessonMoneyFillDesc =>
+      'Quanto manca per arrivare alla cifra tonda? Prima gli euro, poi i centesimi.';
+
+  @override
+  String get lessonMoneyShoppingTitle => 'Spesa al mercatino';
+
+  @override
+  String get lessonMoneyShoppingDesc =>
+      'Guarda il listino e calcola quanto costa la tua spesa.';
+
+  @override
+  String get lessonMoneyPriceListTitle => 'Listino con la virgola';
+
+  @override
+  String get lessonMoneyPriceListDesc =>
+      'Come al mercatino, ma i prezzi hanno i centesimi. Prima gli euro, poi i centesimi.';
+
+  @override
+  String get taskQuestionCountCents => 'Quanti centesimi sono?';
+
+  @override
+  String get taskQuestionCountMoney => 'Quanti soldi sono?';
+
+  @override
+  String get taskQuestionInCents => 'Quanto fa in centesimi?';
+
+  @override
+  String get taskQuestionInEuros => 'Quanto fa in euro e centesimi?';
+
+  @override
+  String get taskQuestionFill => 'Quanto manca?';
+
+  @override
+  String get taskQuestionShopping => 'Quanto costa la tua spesa?';
+
+  @override
+  String get shopPriceList => 'Prezzi';
+
+  @override
+  String get shopShoppingList => 'La tua spesa';
+
+  @override
+  String get shopApple => 'mela';
+
+  @override
+  String get shopBanana => 'banana';
+
+  @override
+  String get shopCookie => 'biscotto';
+
+  @override
+  String get shopDonut => 'ciambella';
+
+  @override
+  String get shopFlower => 'fiore';
+
+  @override
+  String get shopPencil => 'matita';
+
+  @override
+  String get shopBalloon => 'palloncino';
+
+  @override
+  String get shopDice => 'dado';
+
+  @override
+  String get shopBook => 'libro';
+
+  @override
+  String get shopBall => 'pallone';
+
+  @override
+  String get shopPaints => 'colori';
+
+  @override
+  String get shopCar => 'macchinina';
+
+  @override
+  String get moneyUnitWhole => 'euro';
+
+  @override
+  String get moneyUnitSmall => 'centesimi';
+
+  @override
+  String get lessonMoneyEstimateTitle => 'Stimare somme di denaro';
+
+  @override
+  String get lessonMoneyEstimateDesc =>
+      'Prima arrotonda le due somme all’euro (da 50 centesimi in su), poi calcola.';
+
+  @override
+  String get taskQuestionEstimateMoney => 'Arrotonda all’euro e calcola.';
+
+  @override
+  String get taskNoteEuros => 'all’euro';
 }

@@ -1325,7 +1325,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupTimesAndDivision => 'Multiply and Divide';
 
   @override
-  String get groupEveryday => 'Time and Money';
+  String get groupEveryday => 'Time and Durations';
 
   @override
   String get lessonAddPlainTitle => 'Plus without crossing ten';
@@ -1631,7 +1631,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonMoneyAddDesc =>
-      'Add two amounts. Enter the euros first, then the cents.';
+      'Add two amounts. Enter the dollars first, then the cents.';
 
   @override
   String get lessonMoneySubTitle => 'Taking away money';
@@ -1644,14 +1644,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonMoneyComposeDesc =>
-      'Make the amount from coins and notes. There are many right ways - the amount has to be exactly right in the end.';
+      'Make the amount from coins and bills. There are many right ways - the amount has to be exactly right in the end.';
 
   @override
   String get lessonMoneyChangeTitle => 'What change do I get?';
 
   @override
   String get lessonMoneyChangeDesc =>
-      'Something costs an odd amount and you pay with a round note or coin. You need to find the change.';
+      'Something costs an odd amount and you pay with a round bill or coin. You need to find the change.';
 
   @override
   String get lessonPlaceValue100Title => 'Ones and tens';
@@ -1715,7 +1715,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String taskQuestionMoneyCompose(String amount) {
-    return 'Make $amount - tap the coins and notes.';
+    return 'Make $amount - tap the coins and bills.';
   }
 
   @override
@@ -1749,7 +1749,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskLabelRemainder => 'Remainder';
 
   @override
-  String get taskLabelEuro => '€';
+  String get taskLabelEuro => '.';
 
   @override
   String get taskTimesSign => '×';
@@ -1758,7 +1758,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskLabelClock => ':';
 
   @override
-  String get taskUnitCents => 'c';
+  String get taskUnitCents => '¢';
 
   @override
   String placeOnes(int n) {
@@ -1991,17 +1991,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moneyAmount(String amount) {
-    return '€$amount';
+    return '\$$amount';
   }
 
   @override
   String moneyCoinCents(int n) {
-    return '${n}c';
+    return '$n¢';
   }
 
   @override
   String moneyCoinEuros(int n) {
-    return '€$n';
+    return '\$$n';
   }
 
   @override
@@ -2093,7 +2093,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintBiggestPiece =>
-      'Start with the biggest note or coin that still fits.';
+      'Start with the biggest bill or coin that still fits.';
 
   @override
   String get groupRounding => 'Rounding and Estimating';
@@ -2374,4 +2374,143 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lessonWrittenSubBigDesc =>
       'Numbers up to 9999 in columns. Work and type from right to left; you can tap notes above the line.';
+
+  @override
+  String get groupMoney => 'Money';
+
+  @override
+  String get lessonMoneyCountCentsTitle => 'Counting coins';
+
+  @override
+  String get lessonMoneyCountCentsDesc =>
+      'Small coins on the table: how many cents are they together?';
+
+  @override
+  String get lessonMoneyCountEurosTitle => 'Counting bills and coins';
+
+  @override
+  String get lessonMoneyCountEurosDesc =>
+      'Whole dollars only: add up the bills and coins.';
+
+  @override
+  String get lessonMoneyCountMixedTitle => 'Counting dollars and cents';
+
+  @override
+  String get lessonMoneyCountMixedDesc =>
+      'Bills and coins with cents among them. Enter the dollars first, then the cents.';
+
+  @override
+  String get lessonMoneyWholeTitle => 'Whole dollar sums';
+
+  @override
+  String get lessonMoneyWholeDesc =>
+      'Adding and taking away whole dollars, up to 100.';
+
+  @override
+  String get lessonMoneyCommaTitle => 'Dollars to cents and back';
+
+  @override
+  String get lessonMoneyCommaDesc =>
+      'Write the same amount differently: with a point or in cents only.';
+
+  @override
+  String get lessonMoneyFillTitle => 'Making it up';
+
+  @override
+  String get lessonMoneyFillDesc =>
+      'How much is missing to the round amount? Enter the dollars first, then the cents.';
+
+  @override
+  String get lessonMoneyShoppingTitle => 'Shopping at the bazaar';
+
+  @override
+  String get lessonMoneyShoppingDesc =>
+      'Look at the price list and work out what your shopping costs.';
+
+  @override
+  String get lessonMoneyPriceListTitle => 'Price list with cents';
+
+  @override
+  String get lessonMoneyPriceListDesc =>
+      'Like the bazaar, but the prices have cents. Enter the dollars first, then the cents.';
+
+  @override
+  String get taskQuestionCountCents => 'How many cents is this?';
+
+  @override
+  String get taskQuestionCountMoney => 'How much money is this?';
+
+  @override
+  String get taskQuestionInCents => 'How much is that in cents?';
+
+  @override
+  String get taskQuestionInEuros => 'How much is that in dollars and cents?';
+
+  @override
+  String get taskQuestionFill => 'How much is missing?';
+
+  @override
+  String get taskQuestionShopping => 'What does your shopping cost?';
+
+  @override
+  String get shopPriceList => 'Prices';
+
+  @override
+  String get shopShoppingList => 'Your shopping';
+
+  @override
+  String get shopApple => 'apple';
+
+  @override
+  String get shopBanana => 'banana';
+
+  @override
+  String get shopCookie => 'cookie';
+
+  @override
+  String get shopDonut => 'donut';
+
+  @override
+  String get shopFlower => 'flower';
+
+  @override
+  String get shopPencil => 'pencil';
+
+  @override
+  String get shopBalloon => 'balloon';
+
+  @override
+  String get shopDice => 'die';
+
+  @override
+  String get shopBook => 'book';
+
+  @override
+  String get shopBall => 'ball';
+
+  @override
+  String get shopPaints => 'paint box';
+
+  @override
+  String get shopCar => 'toy car';
+
+  @override
+  String get moneyUnitWhole => 'dollars';
+
+  @override
+  String get moneyUnitSmall => 'cents';
+
+  @override
+  String get lessonMoneyEstimateTitle => 'Estimating money';
+
+  @override
+  String get lessonMoneyEstimateDesc =>
+      'First round both amounts to whole dollars (50 cents and more go up), then calculate.';
+
+  @override
+  String get taskQuestionEstimateMoney =>
+      'Round to whole dollars, then calculate.';
+
+  @override
+  String get taskNoteEuros => 'to whole dollars';
 }

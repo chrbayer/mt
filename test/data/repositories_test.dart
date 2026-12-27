@@ -141,6 +141,7 @@ void main() {
         LessonGroup.written,
         LessonGroup.withThousands,
         LessonGroup.reverseTimesTables,
+        LessonGroup.money,
         LessonGroup.measures,
       ]);
       expect(reloaded.shows(LessonGroup.timesTables), isFalse);

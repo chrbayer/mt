@@ -135,7 +135,63 @@ void main() {
         hidden: ten.difference({LessonGroup.everyday}),
         known: ten,
       );
-      expect(visible, [LessonGroup.everyday, LessonGroup.measures]);
+      expect(visible,
+          [LessonGroup.everyday, LessonGroup.money, LessonGroup.measures]);
+    });
+  });
+
+  // The money lessons moved out of "time and money" into a group of their own.
+  group('money split off from everyday', () {
+    final before = LessonGroup.values.toSet()..remove(LessonGroup.money);
+
+    test('a child who had the money lessons keeps them', () {
+      final visible = visibleGroups(
+        hidden: before.difference({LessonGroup.everyday}),
+        known: before,
+      );
+      expect(visible, [LessonGroup.everyday, LessonGroup.money]);
+    });
+
+    test('a child without them does not get them', () {
+      final visible = visibleGroups(
+        hidden: {LessonGroup.everyday, LessonGroup.measures},
+        known: before,
+      );
+      expect(visible, isNot(contains(LessonGroup.money)));
+    });
+
+    test('not even by working next door', () {
+      final visible = visibleGroups(
+        hidden: before.difference({LessonGroup.measures}),
+        known: before,
+      );
+      expect(visible, [LessonGroup.measures]);
+    });
+
+    test('every catalogue of 2.20 keeps exactly its money lessons', () {
+      final old = before.toList();
+      for (var mask = 0; mask < 1 << old.length; mask++) {
+        final hidden = {
+          for (var i = 0; i < old.length; i++)
+            if (mask & (1 << i) != 0) old[i],
+        };
+        final visible = visibleGroups(hidden: hidden, known: before);
+        expect(visible.contains(LessonGroup.money),
+            !hidden.contains(LessonGroup.everyday),
+            reason: '$hidden');
+        expect(visible.where((g) => g != LessonGroup.money),
+            old.where((g) => !hidden.contains(g)));
+      }
+    });
+
+    test('a moved lesson can be assigned to whoever sees it', () {
+      final offered = assignableLessons(
+        visible: visibleGroups(
+          hidden: before.difference({LessonGroup.everyday}),
+          known: before,
+        ).toSet(),
+      );
+      expect(offered.map((l) => l.id), contains('money_add'));
     });
   });
 

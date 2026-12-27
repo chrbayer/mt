@@ -66,9 +66,9 @@ void main() {
   });
 
   test('money is written with the decimal comma and the euro sign', () {
-    expect(formatEuro(l10n, 350), '3,50 €');
-    expect(formatEuro(l10n, 5), '0,05 €');
-    expect(formatEuro(l10n, 2000), '20,00 €');
+    expect(formatMoney(l10n, 350), '3,50 €');
+    expect(formatMoney(l10n, 5), '0,05 €');
+    expect(formatMoney(l10n, 2000), '20,00 €');
   });
 
   test('a short day carries its weekday', () {

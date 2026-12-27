@@ -155,6 +155,21 @@ void main() {
       expect(await total(), maxStars);
     });
 
+    test('the money lessons reset with their own group', () async {
+      // Earned while they still belonged to "time and money": stars hang on
+      // the lesson ID, so they are simply there in the new group.
+      await run('money_add');
+      await run('clock_five');
+      final stats = container.read(statsRepositoryProvider);
+
+      await stats.resetStarsInGroup(mia.id, LessonGroup.everyday);
+      expect(await starsOf('money_add'), maxStars);
+      expect(await starsOf('clock_five'), 0);
+
+      await stats.resetStarsInGroup(mia.id, LessonGroup.money);
+      expect(await starsOf('money_add'), 0);
+    });
+
     test('they can be earned again afterwards', () async {
       await run('add_100_carry');
       await container

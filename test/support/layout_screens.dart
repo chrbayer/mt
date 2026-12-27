@@ -113,6 +113,19 @@ Map<String, Widget Function()> layoutScreens() => <String, Widget Function()>{
       PracticeScreen(lesson: lessonById('written_add_three'), taskCount: 10),
   '03j-schriftlich-gross': () =>
       PracticeScreen(lesson: lessonById('written_sub_10000'), taskCount: 10),
+  // The money forms: piles, two lists beside each other, long equations.
+  for (final (name, id) in const [
+    ('03k-muenzen', 'money_count_cents'),
+    ('03l-scheine', 'money_count_euros'),
+    ('03m-euro-cent', 'money_count_mixed'),
+    ('03n-ganze-euro', 'money_whole'),
+    ('03o-umwandeln', 'money_comma'),
+    ('03p-ergaenzen', 'money_fill'),
+    ('03q-ueberschlag', 'money_estimate'),
+    ('03r-basar', 'money_shopping'),
+    ('03s-preisliste', 'money_price_list'),
+  ])
+    name: () => PracticeScreen(lesson: lessonById(id), taskCount: 10),
   '04-ergebnis': () => ResultScreen(
     lesson: lessonById('add_100_carry'),
     sessionId: null,

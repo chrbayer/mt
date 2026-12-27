@@ -14,6 +14,7 @@ library;
 import 'package:intl/intl.dart';
 
 import '../domain/assignment.dart';
+import '../domain/money.dart';
 import '../domain/practice_limit.dart';
 import '../domain/units.dart';
 import 'l10n.dart';
@@ -92,9 +93,19 @@ String formatRemaining(AppLocalizations l10n, Duration left) =>
     l10n.remainingMinutes(remainingMinutes(left));
 
 /// Cents as they are written on a price tag: `350` becomes `3,50 €`.
-String formatEuro(AppLocalizations l10n, int cents) => l10n.moneyAmount(
+String formatMoney(AppLocalizations l10n, int cents) => l10n.moneyAmount(
     '${cents ~/ 100}${_decimalSeparator(l10n)}'
     '${(cents % 100).toString().padLeft(2, '0')}');
+
+/// The money of the language, see [Currency.forLanguage].
+Currency currencyOf(AppLocalizations l10n) =>
+    Currency.forLanguage(l10n.localeName);
+
+/// An amount the way a small price list writes it: `3 €`, `50 ct`, `2,40 €`.
+String formatShortMoney(AppLocalizations l10n, int cents) =>
+    cents < 100 || cents % 100 == 0
+        ? formatPiece(l10n, cents)
+        : formatMoney(l10n, cents);
 
 /// A minute of the day as `HH:mm`. Always 24 hours, in every language: the
 /// answer is typed this way, and "3:00 PM" would leave the hour open.

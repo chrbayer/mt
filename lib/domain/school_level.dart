@@ -17,8 +17,8 @@ enum SchoolLevel { preschool, grade1, grade2, grade3, grade4, everything }
 /// Rechnen" (Westermann, 2024 edition, classes 1 to 3):
 ///
 /// * class 1 goes up to 20 including crossing ten; money only up to 20 euros
-///   and only full hours at the end - hence no "time and money" group, whose
-///   lessons go further,
+///   and only full hours at the end - hence no money and no "time and time spans"
+///   group, whose lessons go further,
 /// * class 2 starts by repeating up to 20, then up to 100, all times tables,
 ///   dividing, money, clock times,
 /// * class 3 starts by repeating tables and division (also with remainder),
@@ -49,6 +49,7 @@ Set<LessonGroup> visibleGroupsFor(SchoolLevel level) => switch (level) {
           LessonGroup.timesTables,
           LessonGroup.reverseTimesTables,
           LessonGroup.everyday,
+          LessonGroup.money,
         },
       // Keeps "up to 100" and the times tables from year two.
       SchoolLevel.grade3 => const {
@@ -60,6 +61,7 @@ Set<LessonGroup> visibleGroupsFor(SchoolLevel level) => switch (level) {
           LessonGroup.reverseTimesTables,
           LessonGroup.timesAndDivision,
           LessonGroup.everyday,
+          LessonGroup.money,
           LessonGroup.measures,
         },
       // Keeps "up to 1000" from year three.
@@ -72,6 +74,7 @@ Set<LessonGroup> visibleGroupsFor(SchoolLevel level) => switch (level) {
           LessonGroup.reverseTimesTables,
           LessonGroup.timesAndDivision,
           LessonGroup.everyday,
+          LessonGroup.money,
           LessonGroup.measures,
         },
       SchoolLevel.everything => LessonGroup.values.toSet(),

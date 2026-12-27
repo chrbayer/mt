@@ -12,10 +12,10 @@ no network.
 
 ## What it can do
 
-* **113 lessons** in thirteen groups (First Steps / Up to 10 / Up to 20 /
+* **122 lessons** in fourteen groups (First Steps / Up to 10 / Up to 20 /
   Up to 100 / Up to 1000 / Rounding and Estimating / Column Arithmetic / With
   Thousands / Times Tables / Times Tables Backwards / Multiply and Divide /
-  Time and Money / Length and Weight).
+  Time and Durations / Money / Length and Weight).
   From 20 up, every group offers plus and minus with and without crossing ten
   (regrouping, above 20), two
   missing-number forms (`34 + ? = 71`), and a mixed lesson. Each lesson has its
@@ -121,13 +121,10 @@ no network.
   (hours and minutes) and when it ends. Always written on the 24-hour clock.
 * **Length and Weight**: converting mm, cm, m, km and g, kg, t in both
   directions (`3 m 5 cm = 305 cm`, `2050 m = 2 km 50 m`).
-* **Time and Money**: a drawn clock for reading the time (full and half hours,
-  quarter hours, five-minute steps), plus adding and subtracting amounts of money.
-  Both ask for two numbers — hours and minutes, euros and cents — using the same
-  two fields as "Division with remainder." The keypad stays the same everywhere;
-  there is no decimal-point key.
-  When telling the time, the boxes can also be **tapped** — to start with the
-  minutes, or to correct a mistyped hour.
+* **Time and Durations**: a drawn clock for reading the time (full and half
+  hours, quarter hours, five-minute steps). Hours and minutes are two numbers,
+  typed into the same two fields as "Division with remainder". The boxes can be
+  **tapped** — to start with the minutes, or to correct a mistyped hour.
 * **Time with 24 hours**: the same drawn clock, but the question asks for counting
   up to 23. Below the clock face is the time of day — morning, midday, afternoon,
   evening — because the hands look the same at 10 a.m. as at 10 p.m.
@@ -136,13 +133,19 @@ no network.
   `half past`, `quarter to`, …). Then the hour is typed in, **the hour that is
   named with it**. That is exactly where the task lies: 2:30 is „halb 3“
   (German, literally "half 3," meaning half past 2), not „halb 2“ (which means 1:30).
-* **Make an amount**: an amount has to be laid out with coins and notes. The keypad
-  shows the nine pieces from 5 ct to €20; pieces you tap appear as a pile, and the
-  backspace key removes the last one — holding it down clears the whole pile.
-  There are many correct ways to do it — in the end the amount has to be exactly
-  right.
-* **Change**: something costs an odd amount, you pay with a round note or coin,
-  and you need to work out the change.
+* **Money** is an area of its own with thirteen lessons: counting coins, bills
+  and both; laying out an amount; sums in whole dollars; converting dollars and
+  cents (`$3.05 = 305¢`); adding and subtracting amounts; filling up to a round
+  sum; estimating amounts to whole dollars; change; and shopping at a bazaar,
+  with whole prices and with cents. Coins and bills are drawn (round and
+  rectangular, value and colour, no copy of any real design). There is no
+  decimal-point key; dollars and cents have a box each.
+* **Dollars in English**: with the device set to English the app uses dollars
+  and US coins, in every other language euros.
+* **Make an amount**: the keypad shows the pieces from 5¢ to $20; pieces you tap
+  appear as a pile, and the backspace key removes the last one — holding it down
+  clears the whole pile. There are many correct ways to do it — in the end the
+  amount has to be exactly right.
 * **Duel**: two or more children get exactly the same round (same random seed),
   take turns on the same tablet, and then see the ranking. Only lessons unlocked
   for everyone taking part are offered.
@@ -247,7 +250,7 @@ no network.
   one button — for everyone or only for the selected child. Deleting costs stars,
   bolts, and leaderboard places, **but never the practice time**: otherwise the daily
   limit would have a delete button beside it.
-* **Hide finished lessons**: with 113 lessons the list is long, and most of what a
+* **Hide finished lessons**: with 122 lessons the list is long, and most of what a
   child scrolls past is long since mastered. The filter at the top of the catalog
   trims it in two steps — **at 3 stars**, whatever runs error-free disappears; **only
   at 3 stars and 3 bolts** is the stricter filter, and it keeps whatever is correct

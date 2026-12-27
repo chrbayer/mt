@@ -23,6 +23,12 @@ import 'lesson.dart';
 /// one drag the second in behind it, and a chain like that reaches places
 /// nobody chose.
 ///
+/// A group **split off** from another is not new in that sense: its lessons
+/// were there before, under the other name. It is on exactly when the group it
+/// came from is, and for bordering the two stand in the same place - so a
+/// child neither loses the lessons nor gets them for working next door, and
+/// whatever bordered the old group still does.
+///
 /// An empty [known] means every group is known. That is the reading a
 /// profile written before this rule existed needs - and the only safe one,
 /// since the alternative would hide the entire catalogue from a child whose
@@ -37,8 +43,19 @@ List<LessonGroup> visibleGroups({
       if (!hidden.contains(group)) group,
   };
 
-  bool bordersSomethingOn(LessonGroup group) => onAlready.any(
-      (other) => (other.index - group.index).abs() == 1);
+  int place(LessonGroup group) => LessonGroup.values
+      .take(group.index + 1)
+      .where((g) => !splitOff.containsKey(g))
+      .length;
+
+  bool bordersSomethingOn(LessonGroup group) {
+    final origin = splitOff[group];
+    if (origin != null && seen.contains(origin)) {
+      return onAlready.contains(origin);
+    }
+    return onAlready
+        .any((other) => (place(other) - place(group)).abs() == 1);
+  }
 
   return [
     for (final group in LessonGroup.values)
@@ -48,6 +65,9 @@ List<LessonGroup> visibleGroups({
         group,
   ];
 }
+
+/// Groups that took lessons with them out of another group.
+const splitOff = {LessonGroup.money: LessonGroup.everyday};
 
 /// Reads a stored comma-separated list of group names.
 ///

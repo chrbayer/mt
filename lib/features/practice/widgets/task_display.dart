@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/clock_speech.dart';
 import '../../../domain/lesson.dart';
+import '../../../domain/money.dart';
 import '../../../domain/task.dart';
 import '../../../theme/app_theme.dart';
 import '../practice_controller.dart';
@@ -9,6 +10,8 @@ import 'clock_face.dart';
 import 'column_task.dart';
 import 'counted_pair.dart';
 import 'dice_face.dart';
+import 'money_piece.dart';
+import 'shopping_cards.dart';
 import 'picture_group.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/task_texts.dart';
@@ -80,6 +83,11 @@ class TaskDisplay extends StatelessWidget {
         onTapNote: onTapNote,
       );
     }
+    // A pile takes whatever room is left, so it is not scaled with the rest.
+    if (task.form == TaskForm.moneyCount ||
+        task.form == TaskForm.moneyCompose) {
+      return _pileTask(context);
+    }
     final style = Theme.of(context).textTheme.displayLarge!;
     final twoBoxes = task.expectedSecond != null;
     final statement = taskStatement(context.l10n, task);
@@ -88,6 +96,8 @@ class TaskDisplay extends StatelessWidget {
         task.form == TaskForm.clock ||
         statement != null ||
         (task.form == TaskForm.convert && twoBoxes);
+    final lead = taskLead(context.l10n, task);
+    final suffix = taskSuffix(context.l10n, task);
     final box = _AnswerBox(
       input: input,
       feedback: feedback,
@@ -179,43 +189,13 @@ class TaskDisplay extends StatelessWidget {
       // Two answers, and the first of them is a word. The pad swaps to
       // words while that box is active, so both are typed the same way.
       TaskForm.clockPhrase => _clockPhraseRow(context),
-      // The pile itself is the answer, so it is drawn: a running total alone
-      // would not show which coins are already down.
-      TaskForm.moneyCompose => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _AnswerBox(
-            input: input.isEmpty
-                ? ''
-                : formatEuro(context.l10n, int.parse(input)),
-            feedback: feedback,
-            width: 400,
-          ),
-          const SizedBox(height: 18),
-          SizedBox(
-            height: 54,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final piece in pieces)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: _PieceChip(cents: piece),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
       _ => null,
     };
 
     if (illustration != null) {
-      // These two bring their own answer boxes; everything else gets one
-      // placed beside the picture.
-      final bringsItsOwnBox =
-          task.form == TaskForm.clockPhrase ||
-          task.form == TaskForm.moneyCompose;
+      // The spoken time brings its own answer boxes; everything else gets
+      // one placed beside the picture.
+      final bringsItsOwnBox = task.form == TaskForm.clockPhrase;
       return _WithQuestion(
         question: taskQuestion(context.l10n, task),
         child: bringsItsOwnBox
@@ -283,10 +263,14 @@ class TaskDisplay extends StatelessWidget {
               // it look stuck to the last one.
               if (statement == null)
                 SizedBox(width: task.form == TaskForm.sequence ? 40 : 20),
+              if (lead.isNotEmpty) ...[
+                Text(lead, style: style.copyWith(fontSize: 60)),
+                const SizedBox(width: 10),
+              ],
               box,
-              if (task.suffix.isNotEmpty) ...[
+              if (suffix.isNotEmpty) ...[
                 const SizedBox(width: 20),
-                Text(task.suffix, style: style),
+                Text(suffix, style: style),
               ],
               if (twoBoxes) ...[
                 const SizedBox(width: 22),
@@ -319,20 +303,126 @@ class TaskDisplay extends StatelessWidget {
     final question = clock24 && task.form == TaskForm.clock
         ? context.l10n.taskClock24Question
         : taskQuestion(context.l10n, task);
-    // A time span is told first and answered underneath.
-    final child = statement == null
+    // What is asked about stands above: the price tag, the price list, the
+    // two times of a span.
+    final shown = switch (task.form) {
+      TaskForm.change => TillPicture(price: task.b, paid: task.a),
+      TaskForm.shopping || TaskForm.priceList => ShoppingCards(task: task),
+      _ => statement == null
+          ? null
+          : Text(statement,
+              textAlign: TextAlign.center,
+              style: style.copyWith(fontSize: 72)),
+    };
+    final child = shown == null
         ? row
         : Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(statement,
-                  textAlign: TextAlign.center,
-                  style: style.copyWith(fontSize: 72)),
+              shown,
               const SizedBox(height: 28),
               row,
             ],
           );
     return _WithQuestion(question: question, child: child);
+  }
+
+  /// A pile to count with the answer below it, or the amount being laid out
+  /// with the pile below.
+  Widget _pileTask(BuildContext context) {
+    final compose = task.form == TaskForm.moneyCompose;
+    final shown = compose
+        ? pieces
+        : tableOrder(pileOf(context.l10n, task), task.b);
+    final twoBoxes = task.expectedSecond != null;
+    final unit = Theme.of(context)
+        .textTheme
+        .displayLarge!
+        .copyWith(fontSize: 60);
+    final lead = taskLead(context.l10n, task);
+    final suffix = taskSuffix(context.l10n, task);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final boxHeight =
+            (constraints.maxHeight * 0.24).clamp(72.0, 150.0).toDouble();
+        final answers = SizedBox(
+          height: boxHeight,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: compose
+                  ? [
+                      _AnswerBox(
+                        input: input.isEmpty
+                            ? ''
+                            : formatMoney(context.l10n, int.parse(input)),
+                        feedback: feedback,
+                        width: 400,
+                      ),
+                    ]
+                  : [
+                      if (lead.isNotEmpty) ...[
+                        Text(lead, style: unit),
+                        const SizedBox(width: 10),
+                      ],
+                      _AnswerBox(
+                        input: input,
+                        feedback: feedback,
+                        active:
+                            twoBoxes && activeField == AnswerField.primary,
+                        onTap:
+                            twoBoxes ? _select(AnswerField.primary) : null,
+                        width: twoBoxes ? 200 : 240,
+                      ),
+                      if (suffix.isNotEmpty) ...[
+                        const SizedBox(width: 20),
+                        Text(suffix, style: unit),
+                      ],
+                      if (twoBoxes) ...[
+                        const SizedBox(width: 22),
+                        Text(taskSecondLabel(context.l10n, task),
+                            style: unit),
+                        const SizedBox(width: 22),
+                        _AnswerBox(
+                          input: secondInput,
+                          feedback: feedback,
+                          active: activeField == AnswerField.second,
+                          onTap: _select(AnswerField.second),
+                          width: 200,
+                        ),
+                        if (taskSecondUnit(context.l10n, task).isNotEmpty) ...[
+                          const SizedBox(width: 16),
+                          Text(taskSecondUnit(context.l10n, task),
+                              style: unit),
+                        ],
+                      ],
+                    ],
+            ),
+          ),
+        );
+        final pile = Expanded(child: MoneyPile(pieces: shown));
+        return Column(
+          children: [
+            Text(
+              taskQuestion(context.l10n, task)!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 30, color: AppColors.textMuted),
+            ),
+            const SizedBox(height: 16),
+            if (compose) ...[
+              answers,
+              const SizedBox(height: 16),
+              pile,
+            ] else ...[
+              pile,
+              const SizedBox(height: 16),
+              answers,
+            ],
+          ],
+        );
+      },
+    );
   }
 
   /// The clock and the two boxes of a spoken time. The word box holds the
@@ -405,36 +495,6 @@ class _WithQuestion extends StatelessWidget {
           child: FittedBox(fit: BoxFit.scaleDown, child: child),
         ),
       ],
-    );
-  }
-}
-
-/// One coin or note in the pile a child has laid out.
-class _PieceChip extends StatelessWidget {
-  final int cents;
-
-  const _PieceChip({required this.cents});
-
-  @override
-  Widget build(BuildContext context) {
-    // Notes are drawn as notes and coins as coins: at the till they do not
-    // feel alike either.
-    final isNote = cents >= 500;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: isNote ? AppColors.correctSoft : AppColors.background,
-        border: Border.all(color: AppColors.divider, width: 2),
-        borderRadius: BorderRadius.circular(isNote ? 8 : 24),
-      ),
-      child: Text(
-        formatPiece(context.l10n, cents),
-        style: const TextStyle(
-          fontSize: 26,
-          fontWeight: FontWeight.w600,
-          color: AppColors.text,
-        ),
-      ),
     );
   }
 }

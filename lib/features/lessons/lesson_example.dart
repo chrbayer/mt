@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/lesson.dart';
+import '../../domain/money.dart';
 import '../../domain/task.dart';
 import '../../domain/task_generator.dart';
+import '../../domain/task_hint.dart';
 import '../../theme/app_theme.dart';
 import '../practice/widgets/counted_pair.dart';
 import '../practice/widgets/dice_face.dart';
+import '../practice/widgets/money_piece.dart';
 import '../practice/widgets/picture_group.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/task_texts.dart';
@@ -17,19 +20,34 @@ final _examples = <String, Task>{};
 /// A representative task for a lesson: `47 + 38 = ?` says far more than
 /// `50 + 50`, `1 + 18` or `253 - 253`. Those all occur in the lesson itself,
 /// they just make a poor advertisement for it.
-Task exampleTaskFor(LessonSpec lesson) => _examples.putIfAbsent(lesson.id, () {
+Task exampleTaskFor(LessonSpec lesson, [Currency currency = Currency.euro]) =>
+    _examples.putIfAbsent('${lesson.id}:${currency.name}', () {
       // A seed derived from the lesson id. With one shared seed every row of
       // the times table drew the same partner factor and the whole group
       // advertised itself with "9 x something".
       final seed = lesson.id.codeUnits
               .fold<int>(20260905, (value, unit) => value * 31 + unit) &
           0x7FFFFFFF;
-      final candidates = generateTasks(lesson: lesson, count: 8, seed: seed);
+      final candidates = generateTasks(
+          lesson: lesson, count: 8, seed: seed, currency: currency);
 
       bool representative(Task task) {
         // A clock, a price or a heap of pictures is whatever it is - there is
         // no trivial version to avoid.
         // "1 h" or "1 m" reads like the trivial one.
+        // A small pile fits on a tile.
+        if (task.form == TaskForm.moneyCount) {
+          final pile = countPile(task.countKind, task.a, task.b, currency);
+          // Without a piece worth one, which reads like the trivial member.
+          return pile.length <= 4 && !pile.contains(1) && !pile.contains(100);
+        }
+        // "1 ×" and a price of 1 read like the trivial member too.
+        if (task.form == TaskForm.shopping ||
+            task.form == TaskForm.priceList) {
+          return task.purchases.every((line) =>
+              line.quantity > 1 &&
+              line.price(whole: task.form == TaskForm.shopping) ~/ 100 != 1);
+        }
         if (task.form == TaskForm.spanEnd) return task.b ~/ 60 != 1;
         if (task.form == TaskForm.convert) return task.a != 1 && task.b != 0;
         // Full length numbers show the columns best.
@@ -64,7 +82,7 @@ String _fromTo(Task task) => '${formatDigitalTime(task.a)} → '
     '${formatDigitalTime(task.spanEndMinute)}';
 
 String exampleFor(AppLocalizations l10n, LessonSpec lesson) =>
-    taskExample(l10n, exampleTaskFor(lesson));
+    taskExample(l10n, exampleTaskFor(lesson, currencyOf(l10n)));
 
 /// The sample task as it should look on a tile.
 ///
@@ -87,7 +105,7 @@ class LessonExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final task = exampleTaskFor(lesson);
+    final task = exampleTaskFor(lesson, currencyOf(context.l10n));
 
     // Every tile speaks in the same blue. The first steps draw pictures and
     // dice instead of an equation, and in black they read as a different
@@ -106,6 +124,60 @@ class LessonExample extends StatelessWidget {
             ),
           ),
         );
+
+    // Coins and notes as small drawings, shrunk to the tile where needed.
+    Widget coins(List<int> pieces) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final piece in pieces)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: fontSize * 0.08),
+                child: MoneyPiece(cents: piece, unit: fontSize / 17),
+              ),
+          ],
+        );
+    if (task.form == TaskForm.moneyCount) {
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: coins(tableOrder(pileOf(context.l10n, task), task.b)),
+      );
+    }
+    if (task.form == TaskForm.moneyCompose) {
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              formatMoney(context.l10n, task.a),
+              style: TextStyle(
+                fontSize: fontSize,
+                color: ink,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(width: fontSize * 0.4),
+            coins(greedyPieces(task.a, currencyOf(context.l10n))
+                .take(3)
+                .toList()),
+          ],
+        ),
+      );
+    }
+    if (task.form == TaskForm.shopping || task.form == TaskForm.priceList) {
+      return Text(
+        [
+          for (final line in task.purchases)
+            '${line.quantity} × ${line.item.emoji}',
+        ].join('  '),
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: fontSize,
+          color: ink,
+          fontWeight: FontWeight.w600,
+        ),
+      );
+    }
 
     PictureGroup heap(int count, int seed) => PictureGroup(
           count: count,
@@ -190,6 +262,10 @@ class LessonExample extends StatelessWidget {
       TaskForm.rounding ||
       TaskForm.estimate =>
         ('${task.prefix} ?', placeNote(context.l10n, task)),
+      TaskForm.moneyEstimate => (
+          '${taskPrefix(context.l10n, task)} ?',
+          context.l10n.taskNoteEuros,
+        ),
       TaskForm.spanMinutes => (_fromTo(task), '? min'),
       TaskForm.spanHours => (_fromTo(task), '? h ? min'),
       TaskForm.spanEnd => (

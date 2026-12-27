@@ -1328,7 +1328,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get groupTimesAndDivision => 'Multiplicar y dividir';
 
   @override
-  String get groupEveryday => 'Hora y dinero';
+  String get groupEveryday => 'Hora y duración';
 
   @override
   String get lessonAddPlainTitle => 'Suma sin pasar la decena';
@@ -2378,4 +2378,142 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get lessonWrittenSubBigDesc =>
       'Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda; puedes anotar llevadas encima de la raya.';
+
+  @override
+  String get groupMoney => 'Dinero';
+
+  @override
+  String get lessonMoneyCountCentsTitle => 'Contar monedas';
+
+  @override
+  String get lessonMoneyCountCentsDesc =>
+      'Monedas pequeñas en la mesa: ¿cuántos céntimos son en total?';
+
+  @override
+  String get lessonMoneyCountEurosTitle => 'Contar billetes y monedas';
+
+  @override
+  String get lessonMoneyCountEurosDesc =>
+      'Solo euros enteros: suma los billetes y las monedas.';
+
+  @override
+  String get lessonMoneyCountMixedTitle => 'Contar euros y céntimos';
+
+  @override
+  String get lessonMoneyCountMixedDesc =>
+      'Billetes y monedas, también con céntimos. Escribe primero los euros y después los céntimos.';
+
+  @override
+  String get lessonMoneyWholeTitle => 'Cuentas con euros enteros';
+
+  @override
+  String get lessonMoneyWholeDesc =>
+      'Sumas y restas con euros enteros, hasta 100.';
+
+  @override
+  String get lessonMoneyCommaTitle => 'Convertir euros y céntimos';
+
+  @override
+  String get lessonMoneyCommaDesc =>
+      'Escribir la misma cantidad de otra forma: con coma o solo en céntimos.';
+
+  @override
+  String get lessonMoneyFillTitle => 'Completar';
+
+  @override
+  String get lessonMoneyFillDesc =>
+      '¿Cuánto falta para la cantidad redonda? Primero los euros, después los céntimos.';
+
+  @override
+  String get lessonMoneyShoppingTitle => 'De compras en el mercadillo';
+
+  @override
+  String get lessonMoneyShoppingDesc =>
+      'Mira la lista de precios y calcula cuánto cuesta tu compra.';
+
+  @override
+  String get lessonMoneyPriceListTitle => 'Lista de precios con coma';
+
+  @override
+  String get lessonMoneyPriceListDesc =>
+      'Como en el mercadillo, pero los precios llevan céntimos. Primero los euros, después los céntimos.';
+
+  @override
+  String get taskQuestionCountCents => '¿Cuántos céntimos hay?';
+
+  @override
+  String get taskQuestionCountMoney => '¿Cuánto dinero hay?';
+
+  @override
+  String get taskQuestionInCents => '¿Cuánto es en céntimos?';
+
+  @override
+  String get taskQuestionInEuros => '¿Cuánto es en euros y céntimos?';
+
+  @override
+  String get taskQuestionFill => '¿Cuánto falta?';
+
+  @override
+  String get taskQuestionShopping => '¿Cuánto cuesta tu compra?';
+
+  @override
+  String get shopPriceList => 'Precios';
+
+  @override
+  String get shopShoppingList => 'Tu compra';
+
+  @override
+  String get shopApple => 'manzana';
+
+  @override
+  String get shopBanana => 'plátano';
+
+  @override
+  String get shopCookie => 'galleta';
+
+  @override
+  String get shopDonut => 'rosquilla';
+
+  @override
+  String get shopFlower => 'flor';
+
+  @override
+  String get shopPencil => 'lápiz';
+
+  @override
+  String get shopBalloon => 'globo';
+
+  @override
+  String get shopDice => 'dado';
+
+  @override
+  String get shopBook => 'libro';
+
+  @override
+  String get shopBall => 'balón';
+
+  @override
+  String get shopPaints => 'pinturas';
+
+  @override
+  String get shopCar => 'cochecito';
+
+  @override
+  String get moneyUnitWhole => 'euros';
+
+  @override
+  String get moneyUnitSmall => 'céntimos';
+
+  @override
+  String get lessonMoneyEstimateTitle => 'Estimar cantidades de dinero';
+
+  @override
+  String get lessonMoneyEstimateDesc =>
+      'Primero redondea las dos cantidades a euros enteros (desde 50 céntimos, hacia arriba) y luego calcula.';
+
+  @override
+  String get taskQuestionEstimateMoney => 'Redondea a euros enteros y calcula.';
+
+  @override
+  String get taskNoteEuros => 'en euros enteros';
 }

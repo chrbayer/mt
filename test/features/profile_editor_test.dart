@@ -129,7 +129,7 @@ void main() {
 
     expect(
       find.text('Bis 20, Bis 100, Einmaleins, Einmaleins rückwärts, '
-          'Uhrzeit und Geld'),
+          'Uhrzeit und Zeitspannen, Geld'),
       findsOneWidget,
     );
     expect(tester.getRect(find.text('Speichern')), before);

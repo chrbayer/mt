@@ -1331,7 +1331,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupTimesAndDivision => 'Multiplier et diviser';
 
   @override
-  String get groupEveryday => 'Heure et argent';
+  String get groupEveryday => 'Heure et durées';
 
   @override
   String get lessonAddPlainTitle => 'Plus sans passer la dizaine';
@@ -2385,4 +2385,143 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get lessonWrittenSubBigDesc =>
       'Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche ; tu peux noter des retenues au-dessus du trait.';
+
+  @override
+  String get groupMoney => 'Argent';
+
+  @override
+  String get lessonMoneyCountCentsTitle => 'Compter les pièces';
+
+  @override
+  String get lessonMoneyCountCentsDesc =>
+      'De petites pièces sur la table : combien de centimes font-elles ?';
+
+  @override
+  String get lessonMoneyCountEurosTitle => 'Compter billets et pièces';
+
+  @override
+  String get lessonMoneyCountEurosDesc =>
+      'Seulement des euros entiers : additionne les billets et les pièces.';
+
+  @override
+  String get lessonMoneyCountMixedTitle => 'Compter euros et centimes';
+
+  @override
+  String get lessonMoneyCountMixedDesc =>
+      'Des billets et des pièces, avec des centimes. Saisis d’abord les euros, puis les centimes.';
+
+  @override
+  String get lessonMoneyWholeTitle => 'Calculer en euros entiers';
+
+  @override
+  String get lessonMoneyWholeDesc =>
+      'Additions et soustractions en euros entiers, jusqu’à 100.';
+
+  @override
+  String get lessonMoneyCommaTitle => 'Convertir euros et centimes';
+
+  @override
+  String get lessonMoneyCommaDesc =>
+      'Écrire la même somme autrement : avec une virgule ou en centimes.';
+
+  @override
+  String get lessonMoneyFillTitle => 'Compléter';
+
+  @override
+  String get lessonMoneyFillDesc =>
+      'Combien manque-t-il pour arriver à la somme ronde ? D’abord les euros, puis les centimes.';
+
+  @override
+  String get lessonMoneyShoppingTitle => 'Achats à la kermesse';
+
+  @override
+  String get lessonMoneyShoppingDesc =>
+      'Regarde la liste des prix et calcule ce que coûtent tes achats.';
+
+  @override
+  String get lessonMoneyPriceListTitle => 'Liste des prix avec virgule';
+
+  @override
+  String get lessonMoneyPriceListDesc =>
+      'Comme à la kermesse, mais les prix ont des centimes. D’abord les euros, puis les centimes.';
+
+  @override
+  String get taskQuestionCountCents => 'Combien de centimes y a-t-il ?';
+
+  @override
+  String get taskQuestionCountMoney => 'Combien d’argent y a-t-il ?';
+
+  @override
+  String get taskQuestionInCents => 'Combien cela fait-il en centimes ?';
+
+  @override
+  String get taskQuestionInEuros =>
+      'Combien cela fait-il en euros et centimes ?';
+
+  @override
+  String get taskQuestionFill => 'Combien manque-t-il ?';
+
+  @override
+  String get taskQuestionShopping => 'Combien coûtent tes achats ?';
+
+  @override
+  String get shopPriceList => 'Prix';
+
+  @override
+  String get shopShoppingList => 'Tes achats';
+
+  @override
+  String get shopApple => 'pomme';
+
+  @override
+  String get shopBanana => 'banane';
+
+  @override
+  String get shopCookie => 'biscuit';
+
+  @override
+  String get shopDonut => 'beignet';
+
+  @override
+  String get shopFlower => 'fleur';
+
+  @override
+  String get shopPencil => 'crayon';
+
+  @override
+  String get shopBalloon => 'ballon';
+
+  @override
+  String get shopDice => 'dé';
+
+  @override
+  String get shopBook => 'livre';
+
+  @override
+  String get shopBall => 'balle';
+
+  @override
+  String get shopPaints => 'peinture';
+
+  @override
+  String get shopCar => 'petite auto';
+
+  @override
+  String get moneyUnitWhole => 'euros';
+
+  @override
+  String get moneyUnitSmall => 'centimes';
+
+  @override
+  String get lessonMoneyEstimateTitle => 'Estimer des sommes';
+
+  @override
+  String get lessonMoneyEstimateDesc =>
+      'Arrondis d’abord les deux sommes à l’euro (à partir de 50 centimes, au-dessus), puis calcule.';
+
+  @override
+  String get taskQuestionEstimateMoney => 'Arrondis à l’euro, puis calcule.';
+
+  @override
+  String get taskNoteEuros => 'à l’euro près';
 }

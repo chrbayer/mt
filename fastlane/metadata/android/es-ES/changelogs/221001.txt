@@ -1,0 +1,3 @@
+Nuevo: área «Dinero» con trece lecciones. Contar monedas y billetes dibujados, calcular con euros enteros, convertir, completar, estimar e ir de compras.
+
+«Hora y dinero» pasa a llamarse «Hora y duración». Quien tenía las lecciones de dinero las conserva, con sus estrellas y tiempos.

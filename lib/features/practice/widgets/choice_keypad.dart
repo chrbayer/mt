@@ -13,6 +13,10 @@ import 'big_keypad.dart';
 class ChoiceKeypad extends StatelessWidget {
   final List<String> labels;
 
+  /// Draws a key instead of writing its label, given the room inside it. The
+  /// label stays as what a screen reader says.
+  final Widget Function(int index, Size size)? faces;
+
   /// Which label is currently chosen, if any. Marked so a child can see what
   /// they tapped without hunting for it in the answer box.
   final int? selected;
@@ -36,6 +40,7 @@ class ChoiceKeypad extends StatelessWidget {
   const ChoiceKeypad({
     super.key,
     required this.labels,
+    this.faces,
     required this.onChoice,
     required this.onSubmit,
     this.selected,
@@ -65,7 +70,12 @@ class ChoiceKeypad extends StatelessWidget {
               index == selected ? AppColors.primary : AppColors.surface,
           // Long words get small rather than clipped: "5 nach halb" has to
           // fit the same key as "halb".
-          child: FittedBox(
+          child: faces != null
+              ? LayoutBuilder(
+                  builder: (context, constraints) =>
+                      faces!(index, constraints.biggest),
+                )
+              : FittedBox(
             fit: BoxFit.scaleDown,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -82,6 +92,8 @@ class ChoiceKeypad extends StatelessWidget {
           ),
         ),
       if (onBackspace != null) ...[
+        // A shorter pad still has its backspace bottom left.
+        for (var i = labels.length; i % columns != 0; i++) null,
         KeypadKey(
           key: const Key('backspace'),
           onTap: () => _tap(onBackspace!),

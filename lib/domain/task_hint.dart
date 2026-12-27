@@ -9,6 +9,7 @@ library;
 import 'dart:math';
 
 import 'lesson.dart';
+import 'money.dart';
 import 'task.dart';
 import 'units.dart';
 
@@ -150,6 +151,31 @@ class ColumnHint extends TaskHint {
   const ColumnHint(this.columns);
 }
 
+/// One euro or dollar is a hundred cents, then the calculation. No [steps]
+/// where each would already be one of the two answers: then words do it.
+class MoneyConvertHint extends TaskHint {
+  final List<HintStep> steps;
+
+  const MoneyConvertHint(this.steps);
+}
+
+/// Up to a round amount in two hops: `a + step = via`, then `via + ? =
+/// target`. All in cents.
+class FillHint extends TaskHint {
+  final int given;
+  final int via;
+  final int target;
+
+  const FillHint(this.given, this.via, this.target);
+}
+
+/// A shopping list line by line, the sum left open. All in cents.
+class ShoppingHint extends TaskHint {
+  final List<({int quantity, int price})> lines;
+
+  const ShoppingHint(this.lines);
+}
+
 /// A hint as a chain of small calculations.
 class StepHint extends TaskHint {
   final List<HintStep> steps;
@@ -157,12 +183,20 @@ class StepHint extends TaskHint {
   /// Whether the numbers are amounts in cents.
   final bool money;
 
-  const StepHint(this.steps, {this.money = false});
+  /// Whether they are whole euros or dollars, written with the sign.
+  final bool units;
+
+  const StepHint(this.steps, {this.money = false, this.units = false});
 }
 
 /// The hint for [task]. [clock24] is a property of the lesson, not of the
-/// task - the hour alone cannot tell.
-TaskHint hintFor(Task task, {bool clock24 = false}) {
+/// task - the hour alone cannot tell. [currency] decides which pieces a pile
+/// is made of.
+TaskHint hintFor(
+  Task task, {
+  bool clock24 = false,
+  Currency currency = Currency.euro,
+}) {
   final (a, b) = (task.a, task.b);
   return switch (task.form) {
     TaskForm.result => switch (task.op) {
@@ -212,7 +246,80 @@ TaskHint hintFor(Task task, {bool clock24 = false}) {
     TaskForm.spanEnd => _spanEndHint(a, b),
     TaskForm.convert => _convertHint(task),
     TaskForm.column => _columnHint(task),
+    TaskForm.moneyCount => _countHint(task, currency),
+    // Whole euros are just numbers.
+    TaskForm.moneyWhole => task.op == Operation.add
+        ? _addHint(a ~/ 100, b ~/ 100)
+        : _subHint(a ~/ 100, b ~/ 100),
+    TaskForm.moneyConvert => _moneyConvertHint(task),
+    TaskForm.moneyFill => _fillHint(a, b),
+    // The rounding done, the calculation open.
+    TaskForm.moneyEstimate => StepHint([
+        HintStep(
+          [roundHalfUp(a, 100) ~/ 100, roundHalfUp(b, 100) ~/ 100],
+          task.op,
+        ),
+      ], units: true),
+    TaskForm.shopping || TaskForm.priceList => ShoppingHint([
+        for (final line in task.purchases)
+          (
+            quantity: line.quantity,
+            price: line.price(whole: task.form == TaskForm.shopping),
+          ),
+      ]),
   };
+}
+
+/// Biggest first, with running totals, at most three lines and the last one
+/// open. Cents and whole units are plain numbers, mixed piles are amounts.
+StepHint _countHint(Task task, Currency currency) {
+  final kind = task.countKind;
+  final pieces = countPile(kind, task.a, task.b, currency);
+  final unit = kind == CountKind.whole ? 100 : 1;
+  final values = [for (final p in pieces) p ~/ unit]
+    ..sort((x, y) => y.compareTo(x));
+  final last = values.length >= 4 ? 2 : 1;
+  final steps = <HintStep>[];
+  var next = 0;
+  var total = 0;
+  while (next < values.length - last) {
+    final take = min(steps.isEmpty ? 3 : values.length, values.length - last - next);
+    final part = values.sublist(next, next + take);
+    // A first line of one piece would add nothing up.
+    if (steps.isEmpty && take < 2) break;
+    final sum = part.fold<int>(total, (s, v) => s + v);
+    steps.add(HintStep([if (steps.isNotEmpty) total, ...part],
+        Operation.add, sum));
+    total = sum;
+    next += take;
+  }
+  steps.add(HintStep(
+      [if (steps.isNotEmpty) total, ...values.sublist(next)], Operation.add));
+  return StepHint(steps, money: kind == CountKind.mixed);
+}
+
+MoneyConvertHint _moneyConvertHint(Task task) {
+  final units = task.a ~/ 100;
+  final cents = task.a % 100;
+  if (task.op == Operation.mul) {
+    return MoneyConvertHint([
+      HintStep([units, 100], Operation.mul, cents == 0 ? null : units * 100),
+      if (cents > 0) HintStep([units * 100, cents], Operation.add),
+    ]);
+  }
+  return MoneyConvertHint([
+    if (cents == 0) HintStep([null, 100], Operation.mul, task.a),
+  ]);
+}
+
+/// First to the next whole euro, or else to the next ten cents; where either
+/// would be the whole way, words.
+TaskHint _fillHint(int given, int target) {
+  for (final unit in const [100, 10]) {
+    final via = (given ~/ unit + 1) * unit;
+    if (given % unit != 0 && via < target) return FillHint(given, via, target);
+  }
+  return const AdviceHint(HintAdvice.countOn);
 }
 
 ColumnHint _columnHint(Task task) {
@@ -590,10 +697,10 @@ StepHint _placeValueHint(Task task) {
 
 /// One way to lay [cents] out: the biggest piece that still fits, again and
 /// again.
-List<int> greedyPieces(int cents) {
+List<int> greedyPieces(int cents, [Currency currency = Currency.euro]) {
   final pieces = <int>[];
   var rest = cents;
-  for (final piece in moneyPieces.reversed) {
+  for (final piece in currency.padPieces.reversed) {
     while (rest >= piece) {
       pieces.add(piece);
       rest -= piece;

@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'clock_speech.dart';
 import 'lesson.dart';
+import 'money.dart';
 import 'task.dart';
 import 'units.dart';
 
@@ -30,6 +31,7 @@ bool _isEasy(LessonSpec lesson, Task task) {
     case LessonGroup.reverseTimesTables:
     case LessonGroup.timesAndDivision:
     case LessonGroup.everyday:
+    case LessonGroup.money:
     case LessonGroup.firstSteps:
     case LessonGroup.rounding:
     case LessonGroup.measures:
@@ -80,6 +82,7 @@ List<Task> generateTasks({
   required int count,
   required int seed,
   List<Task> review = const [],
+  Currency currency = Currency.euro,
 }) {
   assert(count > 0);
   final random = Random(seed);
@@ -131,7 +134,7 @@ List<Task> generateTasks({
     Task? picked;
 
     for (var attempt = 0; attempt < _maxAttempts; attempt++) {
-      final candidate = _sample(lesson, op, random);
+      final candidate = _sample(lesson, op, random, currency);
       if (candidate == null) continue;
 
       // Never the same task twice in a row - whatever else gets relaxed.
@@ -165,6 +168,7 @@ List<Task> generateTasks({
       lesson,
       op,
       random,
+      currency,
       avoid: tasks.isEmpty ? null : tasks.last.key,
     );
 
@@ -368,12 +372,13 @@ List<Operation> _operationSequence(
 Task _sampleUntilValid(
   LessonSpec lesson,
   Operation op,
-  Random random, {
+  Random random,
+  Currency currency, {
   String? avoid,
 }) {
   Task? fallback;
   for (var i = 0; i < 10000; i++) {
-    final candidate = _sample(lesson, op, random);
+    final candidate = _sample(lesson, op, random, currency);
     if (candidate == null) continue;
     if (candidate.key != avoid) return candidate;
     fallback ??= candidate;
@@ -385,7 +390,12 @@ Task _sampleUntilValid(
 
 /// Draws one candidate for the given operation, or null when the draw missed
 /// the lesson's constraints (rejection sampling).
-Task? _sample(LessonSpec lesson, Operation op, Random random) {
+Task? _sample(
+  LessonSpec lesson,
+  Operation op,
+  Random random,
+  Currency currency,
+) {
   // Several forms are told apart by their form, not by their operation:
   // counting apples is not an addition at all.
   switch (lesson.form) {
@@ -394,9 +404,22 @@ Task? _sample(LessonSpec lesson, Operation op, Random random) {
     case TaskForm.money:
       return _sampleMoney(lesson, op, random);
     case TaskForm.moneyCompose:
-      return _sampleComposeAmount(random);
+      return _sampleComposeAmount(random, currency);
     case TaskForm.change:
-      return _sampleChange(random);
+      return _sampleChange(random, currency);
+    case TaskForm.moneyCount:
+      return _sampleCount(lesson.countKind!, random, currency);
+    case TaskForm.moneyWhole:
+      return _sampleWholeMoney(op, random);
+    case TaskForm.moneyConvert:
+      return _sampleMoneyConversion(op, random);
+    case TaskForm.moneyFill:
+      return _sampleFill(random);
+    case TaskForm.moneyEstimate:
+      return _sampleMoneyEstimate(op, random);
+    case TaskForm.shopping:
+    case TaskForm.priceList:
+      return _sampleShopping(lesson.form, random);
     case TaskForm.quantity:
       // a is how many, b only picks the picture.
       return Task(
@@ -789,13 +812,14 @@ Task _sampleClock(LessonSpec lesson, Random random) {
 /// An amount to lay out. Built by drawing a handful of coins and adding them
 /// up, so it can always be laid with few pieces - a random amount would too
 /// often need a fistful of ten-cent coins.
-Task _sampleComposeAmount(Random random) {
+Task _sampleComposeAmount(Random random, Currency currency) {
   // Small pieces first: without the cap almost every draw would be euros,
   // and the cent coins would never come up.
   final pieces = _between(random, 2, 4);
   var total = 0;
   for (var i = 0; i < pieces; i++) {
-    total += moneyPieces[random.nextInt(moneyPieces.length - 2)];
+    final values = currency.padPieces;
+    total += values[random.nextInt(values.length - 2)];
   }
   return Task(
     a: total,
@@ -807,14 +831,134 @@ Task _sampleComposeAmount(Random random) {
 
 /// A price and a round amount handed over. `a` is what is given and `b` the
 /// price, so `a - b` is the change the child has to work out.
-Task? _sampleChange(Random random) {
-  const given = [100, 200, 500, 1000, 2000];
+Task? _sampleChange(Random random, Currency currency) {
+  final given = currency.handedAmounts;
   final handed = given[random.nextInt(given.length)];
   final price = _between(random, 1, handed ~/ 5 - 1) * 5;
   // Paying with a note that barely covers the price is not what anybody
   // does, and the change would be a single coin.
   if (handed - price < 10) return null;
   return Task(a: handed, b: price, op: Operation.sub, form: TaskForm.change);
+}
+
+/// A pile to count, drawn piece by piece and remembered by its seed.
+Task? _sampleCount(CountKind kind, Random random, Currency currency) {
+  final values = kind.denominations(currency);
+  final count = _between(random, kind.minPieces, kind.maxPieces);
+  final List<int> pieces;
+  if (kind == CountKind.mixed) {
+    // At least one coin and one whole piece by construction.
+    final coins = [for (final v in values) if (v < 100) v];
+    final wholes = [for (final v in values) if (v >= 100) v];
+    final small = _between(random, 1, count - 1);
+    pieces = [
+      for (var i = 0; i < count; i++)
+        i < small
+            ? coins[random.nextInt(coins.length)]
+            : wholes[random.nextInt(wholes.length)],
+    ];
+  } else {
+    pieces = [
+      for (var i = 0; i < count; i++) values[random.nextInt(values.length)],
+    ];
+  }
+  final total = pieces.fold<int>(0, (sum, p) => sum + p);
+  if (!kind.accepts(pieces, total)) return null;
+  return Task(
+    a: total,
+    b: pileSeed(kind, currency, pieces),
+    c: kind.code,
+    op: Operation.add,
+    form: TaskForm.moneyCount,
+  );
+}
+
+/// Plus and minus with whole euros, results from 5 to 100. Round tens are
+/// let through only now and then, or half the lesson would be tens.
+Task? _sampleWholeMoney(Operation op, Random random) {
+  final int a;
+  final int b;
+  if (op == Operation.add) {
+    a = _between(random, 2, 98);
+    b = _between(random, 1, 100 - a);
+    if (a + b < 5) return null;
+  } else {
+    a = _between(random, 10, 100);
+    b = _between(random, 2, a - 5);
+  }
+  if ((a % 10 == 0 || b % 10 == 0) && random.nextInt(5) != 0) return null;
+  return Task(a: a * 100, b: b * 100, op: op, form: TaskForm.moneyWhole);
+}
+
+/// Share of the amounts to convert that have a zero in the middle: 3,05.
+const double _zeroCentShare = 0.4;
+
+/// An amount from 1,05 to 19,95 to write the other way round.
+Task _sampleMoneyConversion(Operation op, Random random) {
+  final cents = random.nextDouble() < _zeroCentShare
+      ? 5
+      : 5 * _between(random, 2, 19);
+  return Task(
+    a: 100 * _between(random, 1, 19) + cents,
+    b: 0,
+    op: op,
+    form: TaskForm.moneyConvert,
+  );
+}
+
+/// What is missing up to a round amount. Never from a whole euro: that would
+/// be a subtraction of small numbers.
+Task? _sampleFill(Random random) {
+  const targets = [100, 200, 500, 1000, 2000, 5000];
+  final target = targets[random.nextInt(targets.length)];
+  final given = 5 * _between(random, 1, target ~/ 5 - 1);
+  if (given % 100 == 0) return null;
+  return Task(a: given, b: target, op: Operation.add, form: TaskForm.moneyFill);
+}
+
+/// An amount from 0,55 to 50 to round to whole units, never one already.
+/// The border cases lie around the half: 45, 50 and 55 cents.
+int _amountToRound(Random random) {
+  bool isBorder(int cents) => cents >= 45 && cents <= 55;
+  final border = random.nextDouble() < _borderShare;
+  while (true) {
+    final cents = 5 * _between(random, 1, 19);
+    if (isBorder(cents) != border) continue;
+    final amount = 100 * _between(random, 0, 49) + cents;
+    if (amount >= 55) return amount;
+  }
+}
+
+/// Two amounts to round and then add or take away.
+Task? _sampleMoneyEstimate(Operation op, Random random) {
+  final task = Task(
+    a: _amountToRound(random),
+    b: _amountToRound(random),
+    op: op,
+    form: TaskForm.moneyEstimate,
+  );
+  if (op == Operation.sub && task.a <= task.b) return null;
+  final result = task.moneyAnswer;
+  return result < 100 || result > 10000 ? null : task;
+}
+
+/// Two different things, one to three of each.
+Task? _sampleShopping(TaskForm form, Random random) {
+  final first = shopItems[random.nextInt(shopItems.length)];
+  final second = shopItems[random.nextInt(shopItems.length)];
+  if (first == second) return null;
+  final lines = [
+    Purchase(first, _between(random, 1, 3)),
+    Purchase(second, _between(random, 1, 3)),
+  ];
+  final task = Task(
+    a: lines[0].stored,
+    b: lines[1].stored,
+    op: Operation.add,
+    form: form,
+  );
+  final limit = form == TaskForm.shopping ? 6000 : 3000;
+  return task.shoppingTotal > limit ? null : task;
 }
 
 /// Two amounts of money, held in cents. Both land on five cents, the way
@@ -1036,6 +1180,7 @@ Task? _sampleSum(LessonSpec lesson, Operation op, Random random) {
     case (LessonGroup.reverseTimesTables, _):
     case (LessonGroup.timesAndDivision, _):
     case (LessonGroup.everyday, _):
+    case (LessonGroup.money, _):
     case (LessonGroup.rounding, _):
     case (LessonGroup.written, _):
     case (LessonGroup.measures, _):

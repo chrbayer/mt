@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/clock_speech.dart';
 import '../../domain/lesson.dart';
+import '../../domain/money.dart';
 import '../../domain/practice_limit.dart';
 import '../../domain/task.dart';
 import '../../domain/task_generator.dart';
@@ -20,6 +21,7 @@ import '../lessons/pause_notice.dart';
 import 'widgets/big_keypad.dart';
 import 'widgets/choice_keypad.dart';
 import 'widgets/help_card.dart';
+import 'widgets/money_piece.dart';
 import 'widgets/progress_dots.dart';
 import 'widgets/task_display.dart';
 import '../../l10n/l10n.dart';
@@ -193,6 +195,8 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
           );
     if (!mounted) return;
 
+    final language = Localizations.localeOf(context).languageCode;
+    final currency = Currency.forLanguage(language);
     setState(() {
       _controller = PracticeController(
         lesson: widget.lesson,
@@ -201,9 +205,10 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
           count: widget.taskCount,
           seed: _seed,
           review: review,
+          currency: currency,
         ),
-        speech: ClockSpeech.forLanguage(
-            Localizations.localeOf(context).languageCode),
+        speech: ClockSpeech.forLanguage(language),
+        currency: currency,
       )..addListener(_onControllerChanged);
     });
 
@@ -253,11 +258,13 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
   }) {
     final form = controller.currentTask.form;
     if (form == TaskForm.moneyCompose) {
+      final pieces = controller.currency.padPieces;
       return ChoiceKeypad(
-        labels: [for (final cents in moneyPieces) formatPiece(context.l10n, cents)],
+        labels: [for (final cents in pieces) formatPiece(context.l10n, cents)],
+        faces: (index, size) => MoneyKeyFace(cents: pieces[index], size: size),
         enabled: enabled,
         haptics: haptics,
-        onChoice: (index) => _key(() => controller.pressPiece(moneyPieces[index])),
+        onChoice: (index) => _key(() => controller.pressPiece(pieces[index])),
         onBackspace: () => _key(controller.backspace),
         onClear: () => _key(controller.clearPieces),
         onSubmit: _submit,

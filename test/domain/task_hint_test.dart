@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mathe_trainer/domain/lesson.dart';
+import 'package:mathe_trainer/domain/money.dart';
 import 'package:mathe_trainer/domain/task.dart';
 import 'package:mathe_trainer/domain/task_generator.dart';
 import 'package:mathe_trainer/domain/task_hint.dart';
@@ -16,6 +17,14 @@ int _apply(Operation op, int x, int y) => switch (op) {
 /// counted in cents.
 int _goal(Task task) => switch (task.form) {
       TaskForm.money || TaskForm.change => task.result,
+      // A pile of whole euros is added up in euros, a mixed one in cents.
+      TaskForm.moneyCount => switch (task.countKind) {
+          CountKind.cents || CountKind.mixed => task.a,
+          CountKind.whole => task.a ~/ 100,
+        },
+      // The small amounts are written out in cents, and cents to euros asks
+      // for the euros.
+      TaskForm.moneyConvert => task.expected,
       _ => task.expected,
     };
 
@@ -76,6 +85,15 @@ void _check(Task task, {bool clock24 = false}) {
       return;
     case AdviceHint():
       return;
+    case MoneyConvertHint():
+      _checkMoneyConvert(task, hint);
+      return;
+    case FillHint():
+      _checkFill(task, hint);
+      return;
+    case ShoppingHint():
+      _checkShopping(task, hint);
+      return;
     case ColumnHint():
       _checkColumn(task, hint);
       return;
@@ -98,6 +116,45 @@ void _check(Task task, {bool clock24 = false}) {
     if (step.result == null || step.operands.contains(null)) continue;
     expect(step.result, isNot(_goal(task)), reason: '$label ${hint.steps}');
   }
+}
+
+void _checkMoneyConvert(Task task, MoneyConvertHint hint) {
+  final label = '$task';
+  if (task.op == Operation.mul) {
+    expect(_solve(StepHint(hint.steps)), task.expected, reason: label);
+    expect(hint.steps.last.result, isNull, reason: label);
+    for (final step in hint.steps) {
+      expect(step.result, isNot(task.expected), reason: label);
+    }
+  } else if (task.a % 100 == 0) {
+    expect(_solve(StepHint(hint.steps)), task.expected, reason: label);
+  } else {
+    expect(hint.steps, isEmpty, reason: label);
+  }
+}
+
+/// Both hops are true, and neither is the whole way.
+void _checkFill(Task task, FillHint hint) {
+  final label = '$task';
+  expect(hint.given, task.a, reason: label);
+  expect(hint.target, task.b, reason: label);
+  expect(hint.via, greaterThan(task.a), reason: label);
+  expect(hint.via, lessThan(task.b), reason: label);
+  expect(hint.via - task.a, isNot(task.moneyAnswer), reason: label);
+  expect(task.b - hint.via, isNot(task.moneyAnswer), reason: label);
+}
+
+/// The lines are the shopping list, and their sum is the price.
+void _checkShopping(Task task, ShoppingHint hint) {
+  final label = '$task';
+  expect(hint.lines, hasLength(2), reason: label);
+  var total = 0;
+  for (final line in hint.lines) {
+    expect(line.quantity * line.price, lessThan(task.shoppingTotal),
+        reason: label);
+    total += line.quantity * line.price;
+  }
+  expect(total, task.shoppingTotal, reason: label);
 }
 
 /// Working the columns through from the right, as a child would, has to give

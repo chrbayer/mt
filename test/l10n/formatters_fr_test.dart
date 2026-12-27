@@ -18,8 +18,8 @@ void main() {
   });
 
   test('money has the euro sign behind and a decimal comma', () {
-    expect(formatEuro(l10n, 250), '2,50 €');
-    expect(formatEuro(l10n, 5), '0,05 €');
+    expect(formatMoney(l10n, 250), '2,50 €');
+    expect(formatMoney(l10n, 5), '0,05 €');
     expect(formatPiece(l10n, 50), '50 c');
     expect(formatPiece(l10n, 200), '2 €');
   });

@@ -15,8 +15,9 @@ import 'task_texts.dart';
 List<String> hintLines(AppLocalizations l10n, Task task, TaskHint hint) =>
     switch (hint) {
       AdviceHint(:final advice) => [_advice(l10n, task, advice)],
-      StepHint(:final steps, :final money) => [
-          for (final step in steps) _step(l10n, step, money),
+      StepHint(:final steps, :final money, :final units) => [
+          for (final step in steps)
+            _step(l10n, step, money, units: units),
         ],
       RoundHint(:final number, :final low, :final high, :final halfway) => [
           halfway
@@ -29,6 +30,33 @@ List<String> hintLines(AppLocalizations l10n, Task task, TaskHint hint) =>
       ColumnHint(:final columns) => [
           l10n.hintColumnByColumn,
           for (final step in columns) _step(l10n, step, false),
+        ],
+      MoneyConvertHint(:final steps) => [
+          '${l10n.moneyCoinEuros(1)} = ${l10n.moneyCoinCents(100)}',
+          for (final step in steps) _step(l10n, step, false),
+          if (steps.isEmpty)
+            l10n.hintConvertSplit(
+              l10n.moneyCoinCents(100),
+              l10n.moneyCoinCents(task.a),
+              l10n.moneyUnitWhole,
+              l10n.moneyUnitSmall,
+            ),
+        ],
+      FillHint(:final given, :final via, :final target) => [
+          '${formatMoney(l10n, given)} + ${formatMoney(l10n, via - given)} = '
+              '${formatMoney(l10n, via)}',
+          '${formatMoney(l10n, via)} + ? = ${formatMoney(l10n, target)}',
+        ],
+      ShoppingHint(:final lines) => [
+          // "1 · 35 ct = 35 ct" only takes room from the price list.
+          for (final line in lines.where((line) => line.quantity > 1))
+            '${line.quantity} ${l10n.taskTimesSign} '
+                '${formatShortMoney(l10n, line.price)} = '
+                '${formatShortMoney(l10n, line.quantity * line.price)}',
+          '${[
+            for (final line in lines)
+              formatShortMoney(l10n, line.quantity * line.price),
+          ].join(' + ')} = ?',
         ],
       ConvertHint(:final pair, :final steps) => [
           '1 ${pair.big} = ${pair.factor} ${pair.small}',
@@ -55,12 +83,15 @@ String _spanLine(AppLocalizations l10n, SpanLine line) => switch (line) {
             '${end == null ? '?' : formatDigitalTime(end)}',
     };
 
-String _step(AppLocalizations l10n, HintStep step, bool money) {
+String _step(AppLocalizations l10n, HintStep step, bool money,
+    {bool units = false}) {
   String value(int? n) => n == null
       ? '?'
       : money
-          ? formatEuro(l10n, n)
-          : '$n';
+          ? formatMoney(l10n, n)
+          : units
+              ? l10n.moneyCoinEuros(n)
+              : '$n';
   final sign =
       step.op == Operation.mul ? l10n.taskTimesSign : symbolOf(step.op);
   return '${step.operands.map(value).join(' $sign ')} = ${value(step.result)}';
@@ -103,13 +134,23 @@ String taskSolution(AppLocalizations l10n, Task task, ClockSpeech speech) =>
             '${task.expectedSecond ?? ''}'),
       TaskForm.remainder =>
         renderTask(l10n, task, '${task.result}', '${task.remainder}'),
-      TaskForm.money => renderTask(l10n, task, formatEuro(l10n, task.result)),
+      TaskForm.money => renderTask(l10n, task, formatMoney(l10n, task.result)),
       TaskForm.clock => renderTask(l10n, task, ''),
       TaskForm.clockPhrase => spokenTime(l10n, task, speech: speech),
       TaskForm.moneyCompose => [
-          for (final piece in greedyPieces(task.a)) formatPiece(l10n, piece),
+          for (final piece in greedyPieces(task.a, currencyOf(l10n)))
+            formatPiece(l10n, piece),
         ].join(' + '),
-      TaskForm.change => formatEuro(l10n, task.result),
+      TaskForm.moneyCount ||
+      TaskForm.moneyWhole ||
+      TaskForm.moneyConvert ||
+      TaskForm.moneyFill ||
+      TaskForm.moneyEstimate ||
+      TaskForm.shopping ||
+      TaskForm.priceList =>
+        renderTask(l10n, task, '${task.expected}',
+            '${task.expectedSecond ?? ''}'),
+      TaskForm.change => formatMoney(l10n, task.result),
       TaskForm.quantity ||
       TaskForm.dice ||
       TaskForm.compare ||
@@ -141,11 +182,18 @@ String taskWithSolution(
     TaskForm.spanHours ||
     TaskForm.spanEnd ||
     TaskForm.convert ||
-    TaskForm.column =>
+    TaskForm.column ||
+    TaskForm.moneyCount ||
+    TaskForm.moneyWhole ||
+    TaskForm.moneyConvert ||
+    TaskForm.moneyFill ||
+    TaskForm.moneyEstimate ||
+    TaskForm.shopping ||
+    TaskForm.priceList =>
       solution,
     TaskForm.clockPhrase =>
       '${l10n.taskRenderClock(task.a, '${task.b}'.padLeft(2, '0'))} → $solution',
-    TaskForm.moneyCompose => '${formatEuro(l10n, task.a)} = $solution',
+    TaskForm.moneyCompose => '${formatMoney(l10n, task.a)} = $solution',
     TaskForm.change => '${renderTask(l10n, task, '')} → $solution',
     TaskForm.compare => '${renderTask(l10n, task, '')} → $solution',
     TaskForm.sequence => '${task.sequenceNumbers.join(' ')} $solution',

@@ -2162,7 +2162,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupEveryday.
   ///
   /// In de, this message translates to:
-  /// **'Uhrzeit und Geld'**
+  /// **'Uhrzeit und Zeitspannen'**
   String get groupEveryday;
 
   /// Title of a lesson. "Zehnerübergang" is the German school term for crossing a multiple of ten when adding or subtracting (carrying / borrowing).
@@ -3844,6 +3844,264 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links; Merkzahlen kannst du über dem Strich antippen.'**
   String get lessonWrittenSubBigDesc;
+
+  /// No description provided for @groupMoney.
+  ///
+  /// In de, this message translates to:
+  /// **'Geld'**
+  String get groupMoney;
+
+  /// No description provided for @lessonMoneyCountCentsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Münzen zählen'**
+  String get lessonMoneyCountCentsTitle;
+
+  /// No description provided for @lessonMoneyCountCentsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleine Münzen auf dem Tisch: wie viel Cent sind es zusammen?'**
+  String get lessonMoneyCountCentsDesc;
+
+  /// No description provided for @lessonMoneyCountEurosTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheine und Münzen zählen'**
+  String get lessonMoneyCountEurosTitle;
+
+  /// No description provided for @lessonMoneyCountEurosDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur ganze Euro: Scheine und Münzen zusammenrechnen.'**
+  String get lessonMoneyCountEurosDesc;
+
+  /// No description provided for @lessonMoneyCountMixedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Euro und Cent zählen'**
+  String get lessonMoneyCountMixedTitle;
+
+  /// No description provided for @lessonMoneyCountMixedDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheine und Münzen mit Cent dabei. Erst die Euro eingeben, dann die Cent.'**
+  String get lessonMoneyCountMixedDesc;
+
+  /// No description provided for @lessonMoneyWholeTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechnen mit ganzen Euro'**
+  String get lessonMoneyWholeTitle;
+
+  /// No description provided for @lessonMoneyWholeDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus und Minus mit ganzen Euro, bis 100.'**
+  String get lessonMoneyWholeDesc;
+
+  /// No description provided for @lessonMoneyCommaTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Euro und Cent umwandeln'**
+  String get lessonMoneyCommaTitle;
+
+  /// No description provided for @lessonMoneyCommaDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Denselben Betrag anders schreiben: mit Komma oder nur in Cent.'**
+  String get lessonMoneyCommaDesc;
+
+  /// No description provided for @lessonMoneyFillTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergänzen'**
+  String get lessonMoneyFillTitle;
+
+  /// No description provided for @lessonMoneyFillDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel fehlt noch bis zum runden Betrag? Erst die Euro eingeben, dann die Cent.'**
+  String get lessonMoneyFillDesc;
+
+  /// No description provided for @lessonMoneyShoppingTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufen auf dem Basar'**
+  String get lessonMoneyShoppingTitle;
+
+  /// No description provided for @lessonMoneyShoppingDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau in die Preisliste und rechne aus, was dein Einkauf kostet.'**
+  String get lessonMoneyShoppingDesc;
+
+  /// No description provided for @lessonMoneyPriceListTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisliste mit Komma'**
+  String get lessonMoneyPriceListTitle;
+
+  /// No description provided for @lessonMoneyPriceListDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie auf dem Basar, aber die Preise haben Cent. Erst die Euro eingeben, dann die Cent.'**
+  String get lessonMoneyPriceListDesc;
+
+  /// No description provided for @taskQuestionCountCents.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel Cent sind das?'**
+  String get taskQuestionCountCents;
+
+  /// No description provided for @taskQuestionCountMoney.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel Geld ist das?'**
+  String get taskQuestionCountMoney;
+
+  /// No description provided for @taskQuestionInCents.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel ist das in Cent?'**
+  String get taskQuestionInCents;
+
+  /// No description provided for @taskQuestionInEuros.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel ist das in Euro und Cent?'**
+  String get taskQuestionInEuros;
+
+  /// No description provided for @taskQuestionFill.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel fehlt noch?'**
+  String get taskQuestionFill;
+
+  /// No description provided for @taskQuestionShopping.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel kostet dein Einkauf?'**
+  String get taskQuestionShopping;
+
+  /// No description provided for @shopPriceList.
+  ///
+  /// In de, this message translates to:
+  /// **'Preise'**
+  String get shopPriceList;
+
+  /// No description provided for @shopShoppingList.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Einkauf'**
+  String get shopShoppingList;
+
+  /// No description provided for @shopApple.
+  ///
+  /// In de, this message translates to:
+  /// **'Apfel'**
+  String get shopApple;
+
+  /// No description provided for @shopBanana.
+  ///
+  /// In de, this message translates to:
+  /// **'Banane'**
+  String get shopBanana;
+
+  /// No description provided for @shopCookie.
+  ///
+  /// In de, this message translates to:
+  /// **'Keks'**
+  String get shopCookie;
+
+  /// No description provided for @shopDonut.
+  ///
+  /// In de, this message translates to:
+  /// **'Donut'**
+  String get shopDonut;
+
+  /// No description provided for @shopFlower.
+  ///
+  /// In de, this message translates to:
+  /// **'Blume'**
+  String get shopFlower;
+
+  /// No description provided for @shopPencil.
+  ///
+  /// In de, this message translates to:
+  /// **'Stift'**
+  String get shopPencil;
+
+  /// No description provided for @shopBalloon.
+  ///
+  /// In de, this message translates to:
+  /// **'Ballon'**
+  String get shopBalloon;
+
+  /// No description provided for @shopDice.
+  ///
+  /// In de, this message translates to:
+  /// **'Würfel'**
+  String get shopDice;
+
+  /// No description provided for @shopBook.
+  ///
+  /// In de, this message translates to:
+  /// **'Buch'**
+  String get shopBook;
+
+  /// No description provided for @shopBall.
+  ///
+  /// In de, this message translates to:
+  /// **'Ball'**
+  String get shopBall;
+
+  /// No description provided for @shopPaints.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbkasten'**
+  String get shopPaints;
+
+  /// No description provided for @shopCar.
+  ///
+  /// In de, this message translates to:
+  /// **'Auto'**
+  String get shopCar;
+
+  /// No description provided for @moneyUnitWhole.
+  ///
+  /// In de, this message translates to:
+  /// **'Euro'**
+  String get moneyUnitWhole;
+
+  /// No description provided for @moneyUnitSmall.
+  ///
+  /// In de, this message translates to:
+  /// **'Cent'**
+  String get moneyUnitSmall;
+
+  /// No description provided for @lessonMoneyEstimateTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Geldbeträge überschlagen'**
+  String get lessonMoneyEstimateTitle;
+
+  /// No description provided for @lessonMoneyEstimateDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst beide Beträge auf ganze Euro runden (ab 50 Cent aufwärts), dann rechnen.'**
+  String get lessonMoneyEstimateDesc;
+
+  /// No description provided for @taskQuestionEstimateMoney.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde auf ganze Euro und rechne.'**
+  String get taskQuestionEstimateMoney;
+
+  /// No description provided for @taskNoteEuros.
+  ///
+  /// In de, this message translates to:
+  /// **'auf ganze Euro'**
+  String get taskNoteEuros;
 }
 
 class _AppLocalizationsDelegate

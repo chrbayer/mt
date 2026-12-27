@@ -28,12 +28,12 @@ void main() {
     expect(formatTotalTime(l10n, (3 * 60 + 12) * 60000), '3 h 12 min');
   });
 
-  test('money has the euro sign in front and a decimal point', () {
-    expect(formatEuro(l10n, 350), '€3.50');
-    expect(formatEuro(l10n, 5), '€0.05');
-    expect(formatEuro(l10n, 2000), '€20.00');
-    expect(formatPiece(l10n, 50), '50c');
-    expect(formatPiece(l10n, 200), '€2');
+  test('money is in dollars, with the sign in front and a decimal point', () {
+    expect(formatMoney(l10n, 350), r'$3.50');
+    expect(formatMoney(l10n, 5), r'$0.05');
+    expect(formatMoney(l10n, 2000), r'$20.00');
+    expect(formatPiece(l10n, 50), '50¢');
+    expect(formatPiece(l10n, 200), r'$2');
   });
 
   test('times of day are on a twelve-hour clock', () {

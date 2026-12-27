@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'clock_speech.dart';
 import 'lesson.dart';
+import 'money.dart';
 import 'units.dart';
 
 /// The concrete operation of a generated task ([ArithmeticOp.mixed] is
@@ -36,9 +37,8 @@ const countingPictures = ['🍎', '🐟', '⭐', '🚗', '🐝', '🎈'];
 String pictureFor(int a, int b) =>
     countingPictures[(a * 5 + b) % countingPictures.length];
 
-/// Coins and notes a child actually handles, in cents. One and two cent
-/// pieces are left out: every amount asked for lands on five cents, and two
-/// more keys would only make the pad harder to aim at.
+/// The euro pad for laying out an amount, in cents; [Currency.padPieces] has
+/// the one of each currency.
 const moneyPieces = [5, 10, 20, 50, 100, 200, 500, 1000, 2000];
 
 /// The part of the day, so a clock face can be read as a 24-hour time at
@@ -77,6 +77,16 @@ int roundHalfUp(int n, int place) => (n + place ~/ 2) ~/ place * place;
 /// * [TaskForm.convert]: [a] big units and [b] small ones, [c] the
 ///   [UnitPair.code]; [Operation.mul] asks for the small unit,
 ///   [Operation.div] for the big one.
+/// * [TaskForm.moneyCount]: [a] the amount, [b] the pile seed (see
+///   [countPile]), [c] the [CountKind.code].
+/// * [TaskForm.moneyWhole]: [a] [op] [b], both whole units in cents.
+/// * [TaskForm.moneyConvert]: [a] the amount; [Operation.mul] asks for cents,
+///   [Operation.div] for units and cents.
+/// * [TaskForm.moneyFill]: [a] what is there, [b] what it has to become.
+/// * [TaskForm.moneyEstimate]: [a] [op] [b], each rounded to whole units
+///   before calculating.
+/// * [TaskForm.shopping], [TaskForm.priceList]: [a] and [b] are two lines of
+///   the shopping list, [Purchase.stored].
 class Task {
   final int a;
   final int b;
@@ -110,7 +120,8 @@ class Task {
         TaskForm.money ||
         TaskForm.change ||
         TaskForm.chain ||
-        TaskForm.column =>
+        TaskForm.column ||
+        TaskForm.moneyWhole =>
           true,
         TaskForm.partner ||
         TaskForm.clock ||
@@ -127,7 +138,13 @@ class Task {
         TaskForm.spanMinutes ||
         TaskForm.spanHours ||
         TaskForm.spanEnd ||
-        TaskForm.convert =>
+        TaskForm.convert ||
+        TaskForm.moneyCount ||
+        TaskForm.moneyConvert ||
+        TaskForm.moneyFill ||
+        TaskForm.moneyEstimate ||
+        TaskForm.shopping ||
+        TaskForm.priceList =>
           false,
       };
 
@@ -177,6 +194,43 @@ class Task {
 
   /// The whole amount of a [TaskForm.convert] task in its small unit.
   int get smallAmount => a * unitPair.factor + b;
+
+  /// What a [TaskForm.moneyCount] task lays out.
+  CountKind get countKind => CountKind.byCode(c!);
+
+  /// The two lines of a shopping list.
+  List<Purchase> get purchases => [Purchase.unpack(a), Purchase.unpack(b)];
+
+  /// What a shopping task costs, in cents.
+  int get shoppingTotal => purchases.fold(
+      0, (sum, p) => sum + p.total(whole: form == TaskForm.shopping));
+
+  /// The amount in cents that a money task asks for, however it is typed.
+  int get moneyAnswer => switch (form) {
+        TaskForm.money || TaskForm.change || TaskForm.moneyWhole => result,
+        TaskForm.moneyCompose ||
+        TaskForm.moneyCount ||
+        TaskForm.moneyConvert =>
+          a,
+        TaskForm.moneyFill => b - a,
+        // The rounded numbers, not the rounded result.
+        TaskForm.moneyEstimate =>
+          _apply(op, roundHalfUp(a, 100), roundHalfUp(b, 100)),
+        TaskForm.shopping || TaskForm.priceList => shoppingTotal,
+        _ => throw StateError('no money task: $form'),
+      };
+
+  /// Whether the answer is typed as whole units and cents in two boxes.
+  bool get asksUnitsAndCents => switch (form) {
+        TaskForm.money ||
+        TaskForm.change ||
+        TaskForm.moneyFill ||
+        TaskForm.priceList =>
+          true,
+        TaskForm.moneyCount => countKind == CountKind.mixed,
+        TaskForm.moneyConvert => op == Operation.div,
+        _ => false,
+      };
 
   /// The place a rounding or estimating task rounds to.
   int get place => form == TaskForm.estimate ? c! : b;
@@ -245,6 +299,14 @@ class Task {
         TaskForm.column =>
           result,
         TaskForm.gap || TaskForm.partner => b,
+        TaskForm.moneyWhole ||
+        TaskForm.moneyEstimate ||
+        TaskForm.shopping =>
+          moneyAnswer ~/ 100,
+        TaskForm.priceList || TaskForm.moneyFill => moneyAnswer ~/ 100,
+        TaskForm.moneyCount =>
+          countKind == CountKind.cents ? a : a ~/ 100,
+        TaskForm.moneyConvert => op == Operation.mul ? a : a ~/ 100,
         // Amounts are held in cents, so this is the euro part.
         TaskForm.money || TaskForm.change => result ~/ 100,
         // The whole amount in cents; there is nothing to split into two
@@ -292,6 +354,15 @@ class Task {
   int? expectedSecondIn(ClockSpeech speech) => switch (form) {
         TaskForm.remainder => remainder,
         TaskForm.money || TaskForm.change => result % 100,
+        TaskForm.moneyCount ||
+        TaskForm.moneyConvert ||
+        TaskForm.moneyFill ||
+        TaskForm.priceList =>
+          asksUnitsAndCents ? moneyAnswer % 100 : null,
+        TaskForm.moneyWhole ||
+        TaskForm.moneyEstimate ||
+        TaskForm.shopping =>
+          null,
         TaskForm.clock => b,
         // "halb 3" names the hour that is coming, not the one gone by - in
         // German; the language decides.
@@ -334,6 +405,8 @@ class Task {
         // Fixed, so the box does not tell whether the answer reaches 1000.
         TaskForm.rounding || TaskForm.estimate => 4,
         TaskForm.convert => op == Operation.mul ? 4 : 3,
+        // Fixed, so the box does not tell how long the answer is.
+        TaskForm.moneyConvert => op == Operation.mul ? 4 : 3,
         // One box per column.
         TaskForm.column => columns,
         _ => expected > 999 ? 4 : 3,
@@ -384,7 +457,14 @@ class Task {
         TaskForm.spanMinutes ||
         TaskForm.spanHours ||
         TaskForm.spanEnd ||
-        TaskForm.convert =>
+        TaskForm.convert ||
+        TaskForm.moneyCount ||
+        TaskForm.moneyWhole ||
+        TaskForm.moneyConvert ||
+        TaskForm.moneyFill ||
+        TaskForm.moneyEstimate ||
+        TaskForm.shopping ||
+        TaskForm.priceList =>
           '',
       };
 
@@ -426,6 +506,23 @@ class Task {
       return '$low:$high:${op.name}:$c:estimate';
     }
     if (form == TaskForm.convert) return '$a:$b:$c:${op.name}:convert';
+    // The same amount shortly after would be the same answer, whatever pile
+    // it comes as.
+    if (form == TaskForm.moneyCount) return '$a:$c:count';
+    if (form == TaskForm.moneyConvert) return '$a:${op.name}:money';
+    if (form == TaskForm.moneyFill) return '$a:$b:fill';
+    if (form == TaskForm.moneyEstimate) {
+      final (low, high) = op == Operation.add && a > b ? (b, a) : (a, b);
+      return '$low:$high:${op.name}:money-estimate';
+    }
+    if (form == TaskForm.shopping || form == TaskForm.priceList) {
+      final (low, high) = a <= b ? (a, b) : (b, a);
+      return '$low:$high:${form.name}';
+    }
+    if (form == TaskForm.moneyWhole && op == Operation.add) {
+      final (low, high) = a <= b ? (a, b) : (b, a);
+      return '$low:$high:money';
+    }
     if (form == TaskForm.spanMinutes ||
         form == TaskForm.spanHours ||
         form == TaskForm.spanEnd) {

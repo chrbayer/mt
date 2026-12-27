@@ -9,11 +9,11 @@ import 'package:mathe_trainer/domain/task.dart';
 import 'package:mathe_trainer/features/practice/practice_screen.dart';
 import 'package:mathe_trainer/features/practice/widgets/big_keypad.dart';
 import 'package:mathe_trainer/features/practice/widgets/choice_keypad.dart';
+import 'package:mathe_trainer/features/practice/widgets/money_piece.dart';
 import 'package:mathe_trainer/features/practice/widgets/task_display.dart';
 import 'package:mathe_trainer/providers.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';
 import 'package:mathe_trainer/l10n/task_texts.dart';
-import 'package:mathe_trainer/l10n/formatters.dart';
 
 /// Two lessons answer with something other than digits: a spoken time is
 /// tapped as words, an amount is laid out from coins. Both are driven here
@@ -143,7 +143,11 @@ void main() {
       // A coin for every piece, and no digits to type.
       expect(find.byType(BigKeypad), findsNothing);
       for (final piece in moneyPieces) {
-        expect(find.text(formatPiece(deL10n, piece)), findsWidgets, reason: '$piece');
+        expect(
+            find.byWidgetPredicate(
+                (w) => w is MoneyPiece && w.cents == piece),
+            findsOneWidget,
+            reason: '$piece');
       }
 
       // 1 € is at index 4, 50 ct at index 3.

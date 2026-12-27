@@ -1320,7 +1320,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupTimesAndDivision => 'Mal und Geteilt';
 
   @override
-  String get groupEveryday => 'Uhrzeit und Geld';
+  String get groupEveryday => 'Uhrzeit und Zeitspannen';
 
   @override
   String get lessonAddPlainTitle => 'Plus ohne Zehnerübergang';
@@ -2337,4 +2337,141 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lessonWrittenSubBigDesc =>
       'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links; Merkzahlen kannst du über dem Strich antippen.';
+
+  @override
+  String get groupMoney => 'Geld';
+
+  @override
+  String get lessonMoneyCountCentsTitle => 'Münzen zählen';
+
+  @override
+  String get lessonMoneyCountCentsDesc =>
+      'Kleine Münzen auf dem Tisch: wie viel Cent sind es zusammen?';
+
+  @override
+  String get lessonMoneyCountEurosTitle => 'Scheine und Münzen zählen';
+
+  @override
+  String get lessonMoneyCountEurosDesc =>
+      'Nur ganze Euro: Scheine und Münzen zusammenrechnen.';
+
+  @override
+  String get lessonMoneyCountMixedTitle => 'Euro und Cent zählen';
+
+  @override
+  String get lessonMoneyCountMixedDesc =>
+      'Scheine und Münzen mit Cent dabei. Erst die Euro eingeben, dann die Cent.';
+
+  @override
+  String get lessonMoneyWholeTitle => 'Rechnen mit ganzen Euro';
+
+  @override
+  String get lessonMoneyWholeDesc => 'Plus und Minus mit ganzen Euro, bis 100.';
+
+  @override
+  String get lessonMoneyCommaTitle => 'Euro und Cent umwandeln';
+
+  @override
+  String get lessonMoneyCommaDesc =>
+      'Denselben Betrag anders schreiben: mit Komma oder nur in Cent.';
+
+  @override
+  String get lessonMoneyFillTitle => 'Ergänzen';
+
+  @override
+  String get lessonMoneyFillDesc =>
+      'Wie viel fehlt noch bis zum runden Betrag? Erst die Euro eingeben, dann die Cent.';
+
+  @override
+  String get lessonMoneyShoppingTitle => 'Einkaufen auf dem Basar';
+
+  @override
+  String get lessonMoneyShoppingDesc =>
+      'Schau in die Preisliste und rechne aus, was dein Einkauf kostet.';
+
+  @override
+  String get lessonMoneyPriceListTitle => 'Preisliste mit Komma';
+
+  @override
+  String get lessonMoneyPriceListDesc =>
+      'Wie auf dem Basar, aber die Preise haben Cent. Erst die Euro eingeben, dann die Cent.';
+
+  @override
+  String get taskQuestionCountCents => 'Wie viel Cent sind das?';
+
+  @override
+  String get taskQuestionCountMoney => 'Wie viel Geld ist das?';
+
+  @override
+  String get taskQuestionInCents => 'Wie viel ist das in Cent?';
+
+  @override
+  String get taskQuestionInEuros => 'Wie viel ist das in Euro und Cent?';
+
+  @override
+  String get taskQuestionFill => 'Wie viel fehlt noch?';
+
+  @override
+  String get taskQuestionShopping => 'Wie viel kostet dein Einkauf?';
+
+  @override
+  String get shopPriceList => 'Preise';
+
+  @override
+  String get shopShoppingList => 'Dein Einkauf';
+
+  @override
+  String get shopApple => 'Apfel';
+
+  @override
+  String get shopBanana => 'Banane';
+
+  @override
+  String get shopCookie => 'Keks';
+
+  @override
+  String get shopDonut => 'Donut';
+
+  @override
+  String get shopFlower => 'Blume';
+
+  @override
+  String get shopPencil => 'Stift';
+
+  @override
+  String get shopBalloon => 'Ballon';
+
+  @override
+  String get shopDice => 'Würfel';
+
+  @override
+  String get shopBook => 'Buch';
+
+  @override
+  String get shopBall => 'Ball';
+
+  @override
+  String get shopPaints => 'Farbkasten';
+
+  @override
+  String get shopCar => 'Auto';
+
+  @override
+  String get moneyUnitWhole => 'Euro';
+
+  @override
+  String get moneyUnitSmall => 'Cent';
+
+  @override
+  String get lessonMoneyEstimateTitle => 'Geldbeträge überschlagen';
+
+  @override
+  String get lessonMoneyEstimateDesc =>
+      'Erst beide Beträge auf ganze Euro runden (ab 50 Cent aufwärts), dann rechnen.';
+
+  @override
+  String get taskQuestionEstimateMoney => 'Runde auf ganze Euro und rechne.';
+
+  @override
+  String get taskNoteEuros => 'auf ganze Euro';
 }

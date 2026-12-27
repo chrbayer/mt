@@ -71,7 +71,8 @@ abstract final class AppColors {
     Color(0xFFFBF2DA), // Einmaleins - Sonne
     Color(0xFFFCEBDB), // Einmaleins rückwärts - Apricot
     Color(0xFFFBE9EE), // Mal und Geteilt - Rosé
-    Color(0xFFF2E9F6), // Uhrzeit und Geld - Flieder
+    Color(0xFFF2E9F6), // Uhrzeit und Zeitspannen - Flieder
+    Color(0xFFE7F5E4), // Geld - Lindgrün
     Color(0xFFF1EDE2), // Längen und Gewichte - Sand
   ];
 
@@ -90,6 +91,7 @@ abstract final class AppColors {
     Color(0xFFDBCCBE),
     Color(0xFFDACACF),
     Color(0xFFD2CAD6),
+    Color(0xFFC7D6C2),
     Color(0xFFD3CEBF),
   ];
 

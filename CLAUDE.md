@@ -87,7 +87,7 @@ im Sinn von Rechenaufgabe = *problem*, Aufgabe im Sinn von Zuweisung =
 Verliebte Zahlen = *number bonds to 10*, n-er-Reihe = *n times table*. US-
 Schreibweise (*color*, *practice*). Zeitangaben: `formatClockPattern` und
 `formatLogTimePattern` sind Muster in der ARB (de 24 Stunden, en 12 Stunden mit
-AM/PM); Geld im Englischen „€2.50“ und „50c“.
+AM/PM); Geld im Englischen „$2.50“ und „50¢“ (siehe „Währung nach Sprache“).
 
 **Uhrzeit sagen auf Englisch** zählt erst ab „twenty-five to“ (Index 6, :35) zur
 kommenden Stunde: 2:30 ist „half past 2“, 2:35 „twenty-five to 3“ — Deutsch
@@ -379,8 +379,8 @@ Schuljahr beginnt mit Wiederholen.
 **Woher die Zuordnung kommt:** geprüft an den Stoffverteilungsplänen des
 Verlags zu „Denken und Rechnen" (Westermann, Ausgabe 2024, Klassen 1–3).
 Klasse 1 reicht bis 20 mit Zehnerübergang, Geld nur bis 20 € und erst am Ende
-nur volle Stunden — deshalb dort kein „Uhrzeit und Geld", dessen Lektionen
-weiter gehen. Klasse 2 wiederholt bis 20, dann bis 100, alle Reihen,
+nur volle Stunden — deshalb dort weder „Uhrzeit und Zeitspannen“ noch „Geld“,
+deren Lektionen weiter gehen. Klasse 2 wiederholt bis 20, dann bis 100, alle Reihen,
 Dividieren, Geld, Uhrzeiten. Klasse 3 wiederholt Einmaleins und Division (auch
 mit Rest), dann bis 1000, Geld mit Komma, Zeitspannen. Für Klasse 4 wurde
 **kein Plan gefunden, der sicher aus dieser Reihe stammt**: 1000/10000 ist das
@@ -1992,6 +1992,53 @@ ist in einer Spalte nur eine weitere Ziffer. Alle Zielzeiten stehen als
 Ein Profil aus 2.18.0, seither nicht gespeichert, bekommt die Gruppe über die
 Nachbarregel nur, wenn „Mit Tausendern" an ist — „Runden" ist dort selbst
 unbekannt. Die Regel bleibt trotzdem, wie sie ist.
+
+## Gezeichnetes Geld
+
+`MoneyPiece` zeichnet Münzen **rund** und Scheine **eckig**, nur mit Wert und
+Farbe — keine Bilddatei und keine Nachahmung echter Entwürfe. Die Größen sind
+in Millimetern angegeben und mit einer gemeinsamen Einheit skaliert, damit die
+Münzen die echte Reihenfolge behalten. Jede Fläche hält 4,5:1 zum Werttext
+(`test/features/money_test.dart`), das Semantics-Label ist der Wert. Ein Haufen
+(`MoneyPile`) bricht um und verkleinert sich, statt überzulaufen; die
+Reihenfolge ist gemischt, aber über Neuaufbauten fest (`tableOrder`).
+
+## Währung nach Sprache
+
+Englisch zahlt in Dollar, alle anderen Sprachen in Euro (`Currency` in
+`domain/money.dart`, gebaut wie `ClockSpeech`). Sie kommt aus der
+**aufgelösten** Locale und wird in Generator, Tipp und Controller
+hineingereicht; Vorgabe Euro. **Gespeichert wird sie nicht**: Beträge sind
+Cent, Aufgaben aus der anderen Sprache bleiben lösbar (ein Haufen wird aus
+Betrag und Nummer in der jeweiligen Währung neu gelegt; ein gegebener Betrag
+ohne passendes Stück steht als Zahl da). Kein $2-Schein, kein 50-¢-Stück,
+keine 20 ¢. Auf Englisch steht „$“ vor dem ersten Kasten und „.“ zwischen
+beiden; eine einzelne Ziffer im Cent-Kasten zählt als Zehner („5“ = 50 ¢).
+
+## Bereich „Geld“
+
+Die Geldlektionen sind aus „Uhrzeit und Zeitspannen“ (Enum weiter `everyday`)
+in `LessonGroup.money` umgezogen, mit unveränderten IDs und Zielzeiten. Damit
+niemand sie beim Update verliert, gilt in `visibleGroups` für **abgespaltene**
+Bereiche (`splitOff`) nicht die Nachbarregel: ein unbekanntes „Geld“ ist genau
+dann an, wenn „Uhrzeit und Zeitspannen“ an ist, und ein abgespaltener Bereich
+zählt nicht als Abstand (Längen und Gewichte grenzt weiter an `everyday`).
+
+## Gespeicherte Form von Zählen und Einkaufen
+
+* **Zählen** (`moneyCount`): `a` Betrag, `b` Nummer des Haufens, `c` der Code
+  von `CountKind` (**nie umnummerieren**). `countPile` wählt daraus in jeder
+  Währung denselben Haufen mit genau diesem Betrag.
+* **Einkaufen** (`shopping`, `priceList`): `a` und `b` sind je `Code · 10 +
+  Anzahl` (`Purchase`). Die Codes in `shopItems` werden **nie umnummeriert**;
+  die vier gezeigten Zeilen folgen aus den beiden gefragten (`priceListFor`).
+* `moneyConvert`: `a` Cent, Richtung ist die Operation. `moneyFill`: `a`
+  gegeben, `b` Zielbetrag. `moneyEstimate`: beide Beträge in Cent, die Antwort
+  in ganzen Euro aus den einzeln kaufmännisch gerundeten Beträgen — eine eigene
+  Form, weil `estimate` mit Stelle 100 eine Antwort in Cent ergäbe.
+
+Zielzeiten: Münzen 10 s, Scheine 9 s, gemischt 14 s, ganze Euro 9 s, Umwandeln
+8 s, Ergänzen 14 s, Überschlagen 12 s, Basar 15 s, Preisliste 22 s.
 
 ## Stellenwerte
 

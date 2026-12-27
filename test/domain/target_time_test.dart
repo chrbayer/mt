@@ -30,10 +30,28 @@ void main() {
     expect(
         {for (final id in _written.keys) id: lessonById(id).targetMsPerTask},
         _written);
-    expect(_pinned.length + _added.length + _written.length,
+  });
+
+  test('the targets of the money lessons added in 2.21.0', () {
+    expect({for (final id in _money.keys) id: lessonById(id).targetMsPerTask},
+        _money);
+    expect(
+        _pinned.length + _added.length + _written.length + _money.length,
         lessonCatalog.length);
   });
 }
+
+const _money = {
+  'money_count_cents': 10000,
+  'money_count_euros': 9000,
+  'money_count_mixed': 14000,
+  'money_whole': 9000,
+  'money_comma': 8000,
+  'money_fill': 14000,
+  'money_estimate': 12000,
+  'money_shopping': 15000,
+  'money_price_list': 22000,
+};
 
 const _added = {
   'round_to_tens': 5000,

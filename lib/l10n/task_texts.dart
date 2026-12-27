@@ -6,6 +6,7 @@ library;
 
 import '../domain/clock_speech.dart';
 import '../domain/lesson.dart';
+import '../domain/money.dart';
 import '../domain/task.dart';
 import 'formatters.dart';
 import 'l10n.dart';
@@ -17,11 +18,20 @@ String? taskQuestion(AppLocalizations l10n, Task task) => switch (task.form) {
       TaskForm.clock => l10n.taskQuestionClock,
       TaskForm.clockPhrase => l10n.taskQuestionClockPhrase,
       TaskForm.moneyCompose =>
-        l10n.taskQuestionMoneyCompose(formatEuro(l10n, task.a)),
+        l10n.taskQuestionMoneyCompose(formatMoney(l10n, task.a)),
+      TaskForm.moneyCount => task.countKind == CountKind.cents
+          ? l10n.taskQuestionCountCents
+          : l10n.taskQuestionCountMoney,
+      TaskForm.moneyConvert => task.op == Operation.mul
+          ? l10n.taskQuestionInCents
+          : l10n.taskQuestionInEuros,
+      TaskForm.moneyFill => l10n.taskQuestionFill,
+      TaskForm.moneyEstimate => l10n.taskQuestionEstimateMoney,
+      TaskForm.shopping || TaskForm.priceList => l10n.taskQuestionShopping,
       // The price and what is handed over are both in the question, so
       // nothing is written as an equation: at the till nobody writes one.
       TaskForm.change => l10n.taskQuestionChange(
-          formatEuro(l10n, task.b), formatEuro(l10n, task.a)),
+          formatMoney(l10n, task.b), formatMoney(l10n, task.a)),
       TaskForm.quantity => l10n.taskQuestionQuantity,
       TaskForm.dice => task.b == 0
           ? l10n.taskQuestionDiceOne
@@ -54,6 +64,8 @@ String? taskStatement(AppLocalizations l10n, Task task) => switch (task.form) {
       TaskForm.spanEnd =>
         '${l10n.taskSpanStart(formatDigitalTime(task.a))}\n'
             '${l10n.taskSpanDuration(formatSpan(l10n, task.b))}',
+      TaskForm.moneyFill =>
+        '${formatMoney(l10n, task.a)} + ? = ${formatMoney(l10n, task.b)}',
       _ => null,
     };
 
@@ -62,10 +74,47 @@ String? taskStatement(AppLocalizations l10n, Task task) => switch (task.form) {
 String placeNote(AppLocalizations l10n, Task task) =>
     task.place == 10 ? l10n.taskNoteTens : l10n.taskNoteHundreds;
 
-/// Label between the two boxes, for the forms that have two.
+/// Whether amounts are written with the currency sign in front: `$2.50`.
+bool _signLeads(AppLocalizations l10n) => currencyOf(l10n) == Currency.usDollar;
+
+/// Forms whose answer is an amount of money, in one box or two.
+bool _isMoneyAnswer(Task task) => switch (task.form) {
+      TaskForm.money ||
+      TaskForm.change ||
+      TaskForm.moneyCount ||
+      TaskForm.moneyWhole ||
+      TaskForm.moneyConvert ||
+      TaskForm.moneyFill ||
+      TaskForm.moneyEstimate ||
+      TaskForm.shopping ||
+      TaskForm.priceList =>
+        true,
+      _ => false,
+    };
+
+/// Whether the single box of a money task takes cents rather than units.
+bool _asksCents(Task task) =>
+    (task.form == TaskForm.moneyCount && task.countKind == CountKind.cents) ||
+    (task.form == TaskForm.moneyConvert && task.op == Operation.mul);
+
+/// Text left of the first box: the currency sign where it leads.
+String taskLead(AppLocalizations l10n, Task task) =>
+    _isMoneyAnswer(task) && _signLeads(l10n) && !_asksCents(task)
+        ? l10n.moneyAmount('').trim()
+        : '';
+
+/// Text right of a single box: the unit, or whatever follows in the task.
+String taskSuffix(AppLocalizations l10n, Task task) {
+  if (!_isMoneyAnswer(task) || task.asksUnitsAndCents) return task.suffix;
+  if (_asksCents(task)) return l10n.taskUnitCents;
+  return _signLeads(l10n) ? '' : l10n.taskLabelEuro;
+}
+
+/// Label between the two boxes, for the forms that have two. For money in
+/// dollars it is the decimal point.
 String taskSecondLabel(AppLocalizations l10n, Task task) => switch (task.form) {
       TaskForm.remainder => l10n.taskLabelRemainder,
-      TaskForm.money || TaskForm.change => l10n.taskLabelEuro,
+      _ when _isMoneyAnswer(task) => l10n.taskLabelEuro,
       TaskForm.clock || TaskForm.spanEnd => l10n.taskLabelClock,
       // Unit symbols, the same in every language.
       TaskForm.spanHours => 'h',
@@ -75,7 +124,8 @@ String taskSecondLabel(AppLocalizations l10n, Task task) => switch (task.form) {
 
 /// Unit after the second box, where there is one.
 String taskSecondUnit(AppLocalizations l10n, Task task) => switch (task.form) {
-      TaskForm.money || TaskForm.change => l10n.taskUnitCents,
+      _ when _isMoneyAnswer(task) =>
+        _signLeads(l10n) ? '' : l10n.taskUnitCents,
       TaskForm.spanHours => 'min',
       TaskForm.convert => task.unitPair.small,
       _ => '',
@@ -103,8 +153,17 @@ List<String> placeParts(AppLocalizations l10n, Task task) {
 /// price are written here.
 String taskPrefix(AppLocalizations l10n, Task task) => switch (task.form) {
       TaskForm.money =>
-        '${formatEuro(l10n, task.a)} ${task.opSymbol} '
-            '${formatEuro(l10n, task.b)} =',
+        '${formatMoney(l10n, task.a)} ${task.opSymbol} '
+            '${formatMoney(l10n, task.b)} =',
+      TaskForm.moneyWhole =>
+        '${formatShortMoney(l10n, task.a)} ${task.opSymbol} '
+            '${formatShortMoney(l10n, task.b)} =',
+      TaskForm.moneyEstimate =>
+        '${formatMoney(l10n, task.a)} ${task.opSymbol} '
+            '${formatMoney(l10n, task.b)} ≈',
+      TaskForm.moneyConvert => task.op == Operation.mul
+          ? '${formatMoney(l10n, task.a)} ='
+          : '${l10n.moneyCoinCents(task.a)} =',
       // The parts themselves, smallest first, as they were dictated.
       TaskForm.placeValue => placeParts(l10n, task).join(', '),
       TaskForm.convert => task.op == Operation.mul
@@ -173,9 +232,24 @@ String renderTask(AppLocalizations l10n, Task task, String answer,
     TaskForm.clock =>
       l10n.taskRenderClock(a, b.toString().padLeft(2, '0')),
     TaskForm.clockPhrase => spokenTime(l10n, task, speech: speech),
-    TaskForm.moneyCompose => formatEuro(l10n, a),
+    TaskForm.moneyCompose => formatMoney(l10n, a),
     TaskForm.change => l10n.taskRenderChange(
-        formatEuro(l10n, b), formatEuro(l10n, a)),
+        formatMoney(l10n, b), formatMoney(l10n, a)),
+    TaskForm.moneyCount =>
+      '${[
+        for (final piece in pileOf(l10n, task)) formatPiece(l10n, piece),
+      ].join(' + ')} = ${moneyText(l10n, task, answer, secondAnswer)}',
+    TaskForm.moneyWhole || TaskForm.moneyConvert =>
+      '$prefix ${moneyText(l10n, task, answer, secondAnswer)}',
+    TaskForm.moneyEstimate =>
+      '$prefix ${moneyText(l10n, task, answer, secondAnswer)} '
+          '(${l10n.taskNoteEuros})',
+    TaskForm.moneyFill => '${formatMoney(l10n, a)} + '
+        '${moneyText(l10n, task, answer, secondAnswer)} = '
+        '${formatMoney(l10n, b)}',
+    TaskForm.shopping || TaskForm.priceList =>
+      '${shoppingLines(l10n, task).join(' + ')} = '
+          '${moneyText(l10n, task, answer, secondAnswer)}',
     TaskForm.quantity => pictureFor(a, b) * a,
     // "Würfel 2" told nobody anything; the pips are what is on screen.
     TaskForm.dice =>
@@ -199,6 +273,58 @@ String renderTask(AppLocalizations l10n, Task task, String answer,
             '$secondAnswer ${task.unitPair.small}',
   };
 }
+
+/// The pile of a counting task in the money of the language, biggest first.
+List<int> pileOf(AppLocalizations l10n, Task task) =>
+    countPile(task.countKind, task.a, task.b, currencyOf(l10n));
+
+/// What was typed as a written amount; a question mark while nothing is.
+String moneyText(
+  AppLocalizations l10n,
+  Task task,
+  String answer,
+  String secondAnswer,
+) {
+  final open = answer == '?';
+  if (task.asksUnitsAndCents) {
+    return open
+        ? answer
+        : formatMoney(
+            l10n, int.parse(answer) * 100 + int.parse(secondAnswer));
+  }
+  if (_asksCents(task)) {
+    return open
+        ? '? ${l10n.taskUnitCents}'
+        : l10n.moneyCoinCents(int.parse(answer));
+  }
+  return open
+      ? l10n.moneyAmount('?')
+      : l10n.moneyCoinEuros(int.parse(answer));
+}
+
+/// The shopping list with its prices: `2 × 🍎 (1 €)`.
+List<String> shoppingLines(AppLocalizations l10n, Task task) => [
+      for (final line in task.purchases)
+        '${line.quantity} × ${line.item.emoji} (${formatShortMoney(l10n,
+            line.price(whole: task.form == TaskForm.shopping))})',
+    ];
+
+/// What a thing at the bazaar is called.
+String shopItemName(AppLocalizations l10n, ShopItem item) =>
+    switch (item.code) {
+      1 => l10n.shopApple,
+      2 => l10n.shopBanana,
+      3 => l10n.shopCookie,
+      4 => l10n.shopDonut,
+      5 => l10n.shopFlower,
+      6 => l10n.shopPencil,
+      7 => l10n.shopBalloon,
+      8 => l10n.shopDice,
+      9 => l10n.shopBook,
+      10 => l10n.shopBall,
+      11 => l10n.shopPaints,
+      _ => l10n.shopCar,
+    };
 
 String _fromTo(Task task) =>
     '${formatDigitalTime(task.a)} → ${formatDigitalTime(task.spanEndMinute)}';

@@ -508,7 +508,7 @@ void main() {
       // Child and lesson are shown but not offered: those two are what the
       // assignment is.
       expect(find.text('Geld zusammenzählen · ${groupTitle(deL10n, 
-          LessonGroup.everyday)}'), findsWidgets);
+          LessonGroup.money)}'), findsWidgets);
       expect(find.byType(DropdownButtonFormField<String>), findsNothing);
       expect(find.text('Speichern'), findsOneWidget);
     });
@@ -547,7 +547,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text('Geld zusammenzählen · ${groupTitle(deL10n, LessonGroup.everyday)}'),
+      find.text('Geld zusammenzählen · ${groupTitle(deL10n, LessonGroup.money)}'),
       findsOneWidget,
     );
   });

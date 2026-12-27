@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/clock_speech.dart';
 import '../../../domain/task.dart';
 import '../../../domain/task_hint.dart';
+import '../../../l10n/formatters.dart';
 import '../../../l10n/hint_texts.dart';
 import '../../../l10n/l10n.dart';
 import '../../../theme/app_theme.dart';
@@ -25,6 +26,9 @@ class HelpCard extends StatelessWidget {
     this.clock24 = false,
   });
 
+  TaskHint _hint(AppLocalizations l10n) =>
+      hintFor(task, clock24: clock24, currency: currencyOf(l10n));
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -39,13 +43,14 @@ class HelpCard extends StatelessWidget {
               ),
             ),
           ]
-        : hintLines(l10n, task, hintFor(task, clock24: clock24));
+        : hintLines(l10n, task, _hint(l10n));
     // Calculations read larger than sentences.
-    final hint = hintFor(task, clock24: clock24);
+    final hint = _hint(l10n);
     final words = !solution &&
         (hint is AdviceHint ||
             hint is RoundHint ||
-            (hint is ConvertHint && hint.steps.isEmpty));
+            (hint is ConvertHint && hint.steps.isEmpty) ||
+            (hint is MoneyConvertHint && hint.steps.isEmpty));
 
     const calculation = TextStyle(
       fontSize: 26,

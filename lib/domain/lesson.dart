@@ -5,6 +5,7 @@
 /// updates even if the catalog order changes.
 library;
 
+import 'money.dart';
 import 'units.dart';
 
 /// The section a lesson belongs to on the lesson screen.
@@ -33,6 +34,9 @@ enum LessonGroup {
   reverseTimesTables,
   timesAndDivision,
   everyday,
+
+  /// Coins, notes, prices and change. Split off from [everyday].
+  money,
 
   /// Converting lengths and weights.
   measures,
@@ -176,6 +180,27 @@ enum TaskForm {
   /// "3 m 45 cm = ? cm" and back again.
   convert,
 
+  /// A pile of coins and notes to count.
+  moneyCount,
+
+  /// Plus and minus with whole euros or dollars.
+  moneyWhole,
+
+  /// "3,05 € = ? ct" and back.
+  moneyConvert,
+
+  /// "2,35 € + ? = 5,00 €".
+  moneyFill,
+
+  /// "3,95 € + 5,10 € ≈ ? €" - round both to whole units, then calculate.
+  moneyEstimate,
+
+  /// A price list and a shopping list, whole prices.
+  shopping,
+
+  /// The same with prices to the cent.
+  priceList,
+
   /// Written addition or subtraction: the numbers under each other, the
   /// answer filled in from the ones leftwards.
   column,
@@ -245,6 +270,9 @@ class LessonSpec {
   /// What a [TaskForm.column] lesson drills. Null for every other form.
   final ColumnKind? columnKind;
 
+  /// What a [TaskForm.moneyCount] lesson lays out. Null for every other form.
+  final CountKind? countKind;
+
   /// A target time the factors of [targetMsPerTask] cannot express.
   final int? targetOverrideMs;
 
@@ -272,6 +300,7 @@ class LessonSpec {
     this.squares = false,
     this.unitPair,
     this.columnKind,
+    this.countKind,
     this.targetOverrideMs,
     this.scored = true,
     this.arrangement = PictureArrangement.row,
@@ -317,6 +346,7 @@ class LessonSpec {
       LessonGroup.timesAndDivision => 7000,
       // Reading a dial or a price tag takes longer than reading two numbers.
       LessonGroup.everyday => 8000,
+      LessonGroup.money => 8000,
       LessonGroup.measures => 8000,
     };
 
@@ -743,9 +773,9 @@ const _firstStepsLessons = [
   ),
 ];
 
-/// Reading a clock and handling money: the two places where school maths
-/// walks out of the exercise book. Both ask for two numbers, which the app
-/// already knows how to take from the division with remainder.
+/// Reading a clock and reckoning with times of day. The clock asks for two
+/// numbers, which the app already knows how to take from the division with
+/// remainder.
 const _everydayLessons = [
   LessonSpec(
     id: 'clock_half',
@@ -788,35 +818,6 @@ const _everydayLessons = [
     form: TaskForm.clockPhrase,
     minuteStep: 5,
   ),
-  LessonSpec(
-    id: 'money_add',
-    group: LessonGroup.everyday,
-    op: ArithmeticOp.add,
-    carry: CarryMode.any,
-    form: TaskForm.money,
-  ),
-  LessonSpec(
-    id: 'money_sub',
-    group: LessonGroup.everyday,
-    op: ArithmeticOp.sub,
-    carry: CarryMode.any,
-    form: TaskForm.money,
-  ),
-  LessonSpec(
-    id: 'money_compose',
-    group: LessonGroup.everyday,
-    op: ArithmeticOp.add,
-    carry: CarryMode.any,
-    form: TaskForm.moneyCompose,
-  ),
-  LessonSpec(
-    id: 'money_change',
-    group: LessonGroup.everyday,
-    op: ArithmeticOp.sub,
-    carry: CarryMode.any,
-    form: TaskForm.change,
-  ),
-  // Time spans, all within one day.
   LessonSpec(
     id: 'span_minutes',
     group: LessonGroup.everyday,
@@ -1005,6 +1006,114 @@ const _writtenLessons = [
   ),
 ];
 
+/// Money, from counting what lies on the table to a shopping trip. The
+/// amounts are in cents; which coins and notes there are follows the language.
+const _moneyLessons = [
+  LessonSpec(
+    id: 'money_count_cents',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.moneyCount,
+    countKind: CountKind.cents,
+    targetOverrideMs: 10000,
+  ),
+  LessonSpec(
+    id: 'money_count_euros',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.moneyCount,
+    countKind: CountKind.whole,
+    targetOverrideMs: 9000,
+  ),
+  LessonSpec(
+    id: 'money_count_mixed',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.moneyCount,
+    countKind: CountKind.mixed,
+    targetOverrideMs: 14000,
+  ),
+  LessonSpec(
+    id: 'money_compose',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.moneyCompose,
+  ),
+  LessonSpec(
+    id: 'money_whole',
+    group: LessonGroup.money,
+    op: ArithmeticOp.mixed,
+    carry: CarryMode.any,
+    form: TaskForm.moneyWhole,
+    targetOverrideMs: 9000,
+  ),
+  LessonSpec(
+    id: 'money_comma',
+    group: LessonGroup.money,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.moneyConvert,
+    targetOverrideMs: 8000,
+  ),
+  LessonSpec(
+    id: 'money_add',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.money,
+  ),
+  LessonSpec(
+    id: 'money_sub',
+    group: LessonGroup.money,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.any,
+    form: TaskForm.money,
+  ),
+  LessonSpec(
+    id: 'money_fill',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.moneyFill,
+    targetOverrideMs: 14000,
+  ),
+  LessonSpec(
+    id: 'money_estimate',
+    group: LessonGroup.money,
+    op: ArithmeticOp.mixed,
+    carry: CarryMode.any,
+    form: TaskForm.moneyEstimate,
+    targetOverrideMs: 12000,
+  ),
+  LessonSpec(
+    id: 'money_change',
+    group: LessonGroup.money,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.any,
+    form: TaskForm.change,
+  ),
+  LessonSpec(
+    id: 'money_shopping',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.shopping,
+    targetOverrideMs: 15000,
+  ),
+  LessonSpec(
+    id: 'money_price_list',
+    group: LessonGroup.money,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.priceList,
+    targetOverrideMs: 22000,
+  ),
+];
+
 /// Lengths and weights, converted in both directions. [ArithmeticOp.mulDiv]
 /// balances the two: multiplying goes to the small unit, dividing to the big
 /// one.
@@ -1169,6 +1278,7 @@ final List<LessonSpec> lessonCatalog = List.unmodifiable([
   ..._reverseTimesTableLessons(),
   ..._timesAndDivisionLessons,
   ..._everydayLessons,
+  ..._moneyLessons,
   ..._measuresLessons,
 ]);
 

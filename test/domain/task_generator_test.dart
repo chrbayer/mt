@@ -70,6 +70,8 @@ void main() {
                     LessonGroup.timesAndDivision => 999,
                     // Money is held in cents, so the numbers are the biggest of all.
                     LessonGroup.everyday => 2000,
+                    // Counting and ordinary sums go up to 100 euros, in cents.
+                    LessonGroup.money => 10000,
                     // A number of up to 999 may round up to a thousand.
                     LessonGroup.rounding => 1000,
                     // Written arithmetic goes up to four digits.
@@ -89,7 +91,9 @@ void main() {
                     // A place that is not named is a count of zero.
                     lesson.form == TaskForm.placeValue ||
                     // "4 km" has no metres behind it.
-                    lesson.form == TaskForm.convert
+                    lesson.form == TaskForm.convert ||
+                    // An amount to write differently has no second operand.
+                    lesson.form == TaskForm.moneyConvert
                 ? 0
                 : 1;
             for (final task in tasks) {
@@ -187,6 +191,7 @@ void main() {
         // Clock hands land on zero minutes and money on round euro amounts;
         // neither is a shortcut the way "47 + 1" is.
         if (lesson.group == LessonGroup.everyday) return;
+        if (lesson.group == LessonGroup.money) return;
         // The first steps deal in ones and fives by their very nature.
         if (lesson.group == LessonGroup.firstSteps) return;
         // A lesson of whole thousands is round from end to end. Capping that
@@ -897,8 +902,8 @@ void main() {
         expect(task.expectedSecond, 70);
         expect(taskSecondLabel(deL10n, task), '€');
         expect(taskSecondUnit(deL10n, task), 'ct');
-        expect(formatEuro(deL10n, 5), '0,05 €');
-        expect(formatEuro(deL10n, 2000), '20,00 €');
+        expect(formatMoney(deL10n, 5), '0,05 €');
+        expect(formatMoney(deL10n, 2000), '20,00 €');
       });
 
       test('a clock task reads as a time, not as a sum', () {
@@ -1220,14 +1225,15 @@ void main() {
   });
 
   group('lesson catalog', () {
-    test('has 113 lessons in thirteen groups with unique ids', () {
-      expect(lessonCatalog, hasLength(113));
-      expect(LessonGroup.values, hasLength(13));
+    test('has 122 lessons in fourteen groups with unique ids', () {
+      expect(lessonCatalog, hasLength(122));
+      expect(LessonGroup.values, hasLength(14));
       expect(lessonsInGroup(LessonGroup.written), hasLength(11));
       expect(lessonsInGroup(LessonGroup.rounding), hasLength(7));
       expect(lessonsInGroup(LessonGroup.measures), hasLength(6));
       expect(lessonsInGroup(LessonGroup.firstSteps), hasLength(12));
-      expect(lessonsInGroup(LessonGroup.everyday), hasLength(12));
+      expect(lessonsInGroup(LessonGroup.everyday), hasLength(8));
+      expect(lessonsInGroup(LessonGroup.money), hasLength(13));
       // Nine rows of the times table plus a mixed one.
       expect(lessonsInGroup(LessonGroup.timesTables), hasLength(10));
       // The seven it always had, plus Punkt vor Strich.
@@ -1244,7 +1250,7 @@ void main() {
       // adding without crossing, and plus and minus with it.
       expect(lessonsInGroup(LessonGroup.withThousands), hasLength(7));
       expect(lessonCatalog.first.id, 'count_pictures');
-      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(113));
+      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(122));
     });
 
     // The rule the numerals follow: a number belongs where an amount is meant

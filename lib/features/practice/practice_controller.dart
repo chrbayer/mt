@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/clock_speech.dart';
 import '../../domain/lesson.dart';
+import '../../domain/money.dart';
 import '../../domain/task.dart';
 
 /// Visual state of the answer box after a submission.
@@ -35,6 +36,10 @@ class PracticeController extends ChangeNotifier {
   /// the active locale; German is the default.
   final ClockSpeech speech;
 
+  /// The money of the app's language. In dollars the amount is written
+  /// `$3.05`, so the cents box holds two digits and keeps a leading zero.
+  final Currency currency;
+
   int _index = 0;
   String _input = '';
   String _secondInput = '';
@@ -63,6 +68,7 @@ class PracticeController extends ChangeNotifier {
     required this.tasks,
     Stopwatch? stopwatch,
     this.speech = ClockSpeech.de,
+    this.currency = Currency.euro,
   })  : assert(tasks.isNotEmpty, 'a run needs at least one task'),
         _stopwatch = stopwatch ?? Stopwatch() {
     _stopwatch.start();
@@ -85,6 +91,12 @@ class PracticeController extends ChangeNotifier {
       : AnswerField.primary;
 
   int? get _expectedSecond => currentTask.expectedSecondIn(speech);
+
+  /// Whether the active box holds the cents behind a decimal point.
+  bool get _inCentsBox =>
+      currency == Currency.usDollar &&
+      _field == AnswerField.second &&
+      currentTask.asksUnitsAndCents;
   int get index => _index;
   int get taskCount => tasks.length;
   String get input => _input;
@@ -189,10 +201,11 @@ class PracticeController extends ChangeNotifier {
     // A bare 0 is a legitimate answer - "8 - 8", "17 : 4 Rest 1" - so it can
     // be typed. A following digit replaces it instead of producing "07" -
     // except on the clock, where "00" and "05" are how the minutes look.
-    if (_active == '0' && !currentTask.keepsLeadingZero) {
+    if (_active == '0' && !currentTask.keepsLeadingZero && !_inCentsBox) {
       _setActive('$digit');
     } else {
-      if (_active.length >= currentTask.maxAnswerDigits) return false;
+      final limit = _inCentsBox ? 2 : currentTask.maxAnswerDigits;
+      if (_active.length >= limit) return false;
       _setActive('$_active$digit');
     }
     notifyListeners();
@@ -315,8 +328,14 @@ class PracticeController extends ChangeNotifier {
     }
 
     final answer = int.parse(_input);
-    final secondMatches = !hasSecondField ||
-        int.parse(_secondInput) == _expectedSecond;
+    // Behind a decimal point "5" reads as fifty cents.
+    final second = currency == Currency.usDollar &&
+            currentTask.asksUnitsAndCents &&
+            _secondInput.length == 1
+        ? '${_secondInput}0'
+        : _secondInput;
+    final secondMatches =
+        !hasSecondField || int.parse(second) == _expectedSecond;
     if (answer == currentTask.expected && secondMatches) {
       _results.add(
         TaskResult(

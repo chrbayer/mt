@@ -157,7 +157,8 @@ void main() {
       'Bis 1000',
       'Einmaleins',
       'Mal und Geteilt',
-      'Uhrzeit und Geld',
+      'Uhrzeit und Zeitspannen',
+      'Geld',
     ]) {
       for (var i = 0; i < 12 && find.text(heading).evaluate().isEmpty; i++) {
         await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));

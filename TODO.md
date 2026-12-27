@@ -537,3 +537,18 @@ Merkzahlen, Tipp Spalte für Spalte.
 bekommt „Runden und Überschlagen", aber nicht „Schriftlich rechnen": die
 Nachbarregel misst nur gegen bekannte Bereiche, und beide Nachbarn sind unbekannt
 oder aus. Im Elternbereich einschaltbar.
+
+---
+Paket 2.21.0.
+
+#83 erledigt (2.21.0) — Münzen und Scheine sind gezeichnet: im Münz-Tastenfeld,
+im gelegten Haufen, beim Zählen, beim Rückgeld und auf den Kacheln.
+
+#84 erledigt (2.21.0) — Auf Englisch rechnet die App mit Dollar und US-Stücken,
+in allen anderen Sprachen mit Euro.
+
+#85 erledigt (2.21.0) — Eigener Bereich „Geld“; „Uhrzeit und Geld“ heißt
+„Uhrzeit und Zeitspannen“. Wer den alten Bereich anhatte, bekommt den neuen.
+
+#86 erledigt (2.21.0) — Neun neue Geldlektionen: Zählen (drei), ganze Euro,
+Umwandeln, Ergänzen, Überschlagen, Einkaufen auf dem Basar (zwei).

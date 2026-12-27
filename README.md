@@ -11,10 +11,10 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
 
 ## Was sie kann
 
-* **113 Lektionen** in dreizehn Gruppen (Erste Schritte / Bis 10 / Bis 20 /
+* **122 Lektionen** in vierzehn Gruppen (Erste Schritte / Bis 10 / Bis 20 /
   Bis 100 / Bis 1000 / Runden und Überschlagen / Schriftlich rechnen / Mit
   Tausendern / Einmaleins / Einmaleins rückwärts / Mal und Geteilt / Uhrzeit
-  und Geld / Längen und Gewichte).
+  und Zeitspannen / Geld / Längen und Gewichte).
   Ab 20 bietet jede Gruppe Plus und Minus mit und ohne Zehnerübergang, zwei
   Platzhalterformen (`34 + ? = 71`) und eine gemischte Lektion; jede Lektion
   hat ihre eigene Bestenliste.
@@ -125,13 +125,11 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   24-Stunden-Schreibweise.
 * **Längen und Gewichte**: mm, cm, m, km sowie g, kg, t umrechnen, in beide
   Richtungen (`3 m 5 cm = 305 cm`, `2050 m = 2 km 50 m`).
-* **Uhrzeit und Geld**: eine gezeichnete Uhr zum Ablesen (volle und halbe
-  Stunden, Viertelstunden, Fünf-Minuten-Schritte) sowie Beträge addieren und
-  abziehen. Beide fragen zwei Zahlen ab — Stunden und Minuten, Euro und Cent —
-  über dieselben zwei Felder wie „Geteilt mit Rest". Die Tastatur bleibt
-  überall dieselbe, es gibt keine Komma-Taste.
-  Bei der Uhrzeit lassen sich die Felder auch **antippen** — um mit den
-  Minuten anzufangen oder eine vertippte Stunde zu verbessern.
+* **Uhrzeit und Zeitspannen**: eine gezeichnete Uhr zum Ablesen (volle und
+  halbe Stunden, Viertelstunden, Fünf-Minuten-Schritte). Gefragt sind zwei
+  Zahlen, Stunden und Minuten, über dieselben zwei Felder wie „Geteilt mit
+  Rest“. Die Felder lassen sich **antippen** — um mit den Minuten anzufangen
+  oder eine vertippte Stunde zu verbessern.
 * **Uhrzeit mit 24 Stunden**: dieselbe gezeichnete Uhr, aber gefragt ist die
   Zählung bis 23. Unter dem Zifferblatt steht die Tageszeit — vormittags,
   mittags, nachmittags, abends —, denn die Zeiger sehen um 10 Uhr morgens
@@ -141,13 +139,21 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   `halb`, `viertel vor`, …); danach wird die Stunde eingetippt, **die dabei
   genannt wird**. Genau darin steckt die Aufgabe: 2:30 ist „halb 3", nicht
   „halb 2".
-* **Betrag zusammenlegen**: ein Betrag soll aus Münzen und Scheinen gelegt
-  werden. Die Tastatur zeigt die neun Stücke von 5 ct bis 20 €; getippte
-  Stücke erscheinen als Häufchen, die Rücktaste nimmt das letzte wieder weg —
-  lang gedrückt räumt sie den ganzen Haufen ab.
-  Es gibt viele richtige Wege — am Ende muss der Betrag genau stimmen.
-* **Rückgeld**: etwas kostet einen krummen Betrag, bezahlt wird mit einem
-  glatten Schein oder Stück, gesucht ist das Wechselgeld.
+* **Geld** ist ein eigener Bereich mit dreizehn Lektionen: Münzen, Scheine
+  und beides gemischt zählen; einen Betrag zusammenlegen; mit ganzen Euro
+  rechnen; Euro und Cent umwandeln (`3,05 € = 305 ct`); Beträge addieren und
+  abziehen; bis zum runden Betrag ergänzen; Beträge auf ganze Euro
+  überschlagen; Rückgeld; und zweimal Einkaufen auf dem Basar, mit ganzen
+  Preisen und mit Komma. Münzen und Scheine sind gezeichnet (rund und eckig,
+  mit Wert und Farbe, keine Abbildung echter Entwürfe). Beträge mit zwei
+  Zahlen nutzen dieselben zwei Felder wie „Geteilt mit Rest“; eine
+  Komma-Taste gibt es nicht.
+* **Dollar auf Englisch**: auf einem englisch eingestellten Gerät rechnet die
+  App mit Dollar und US-Münzen, in allen anderen Sprachen mit Euro.
+* **Betrag zusammenlegen**: die Tastatur zeigt die Münzen und Scheine von
+  5 ct bis 20 €; getippte Stücke erscheinen als Häufchen, die Rücktaste nimmt
+  das letzte wieder weg — lang gedrückt räumt sie den ganzen Haufen ab. Es
+  gibt viele richtige Wege, am Ende muss der Betrag genau stimmen.
 * **Duell**: zwei oder mehr Kinder bekommen exakt denselben Durchgang
   (gleicher Zufalls-Seed), spielen nacheinander am selben Tablet und sehen
   danach die Rangfolge. Angeboten werden nur Lektionen, die allen Beteiligten
@@ -258,7 +264,7 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   einem Knopf aus dem Verlauf räumen — für alle oder nur für das gewählte
   Kind. Löschen kostet Sterne, Blitze und Bestenlistenplätze, **aber nie die
   geübte Zeit**: sonst hätte die Tagesgrenze einen Löschknopf daneben.
-* **Fertige Lektionen ausblenden**: bei 113 Lektionen ist die Liste lang, und
+* **Fertige Lektionen ausblenden**: bei 122 Lektionen ist die Liste lang, und
   das meiste, woran ein Kind vorbeiscrollt, sitzt längst. Der Filter oben im
   Katalog kürzt sie in zwei Stufen — **mit 3 Sternen** verschwindet, was
   fehlerfrei läuft; **erst mit 3 Sternen und 3 Blitzen** ist strenger und
