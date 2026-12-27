@@ -1,0 +1,5 @@
+En français, en anglais et en italien, la multiplication s’écrit maintenant
+avec une croix (3 × 4), comme à l’école.
+
+Pour l’heure, on peut aussi taper les minutes 00 ou 05, et une case n’accepte
+plus que deux chiffres.

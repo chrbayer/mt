@@ -137,8 +137,9 @@ class PracticeController extends ChangeNotifier {
     // child should not have to wait out an animation.
     if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
     // A bare 0 is a legitimate answer - "8 - 8", "17 : 4 Rest 1" - so it can
-    // be typed. A following digit replaces it instead of producing "07".
-    if (_active == '0') {
+    // be typed. A following digit replaces it instead of producing "07" -
+    // except on the clock, where "00" and "05" are how the minutes look.
+    if (_active == '0' && !currentTask.keepsLeadingZero) {
       _setActive('$digit');
     } else {
       if (_active.length >= currentTask.maxAnswerDigits) return false;

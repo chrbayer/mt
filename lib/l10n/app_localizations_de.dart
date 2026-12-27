@@ -1734,6 +1734,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taskLabelEuro => '€';
 
   @override
+  String get taskTimesSign => '·';
+
+  @override
   String get taskLabelClock => 'Uhr';
 
   @override

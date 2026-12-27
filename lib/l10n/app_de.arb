@@ -1468,6 +1468,10 @@
   "@taskLabelEuro": {
     "description": "Label between the euro box and the cent box."
   },
+  "taskTimesSign": "·",
+  "@taskTimesSign": {
+    "description": "The multiplication sign as primary schools write it: a dot in German (3 · 4), a cross in English, French and Italian (3 × 4). Lesson descriptions use the same sign."
+  },
   "taskLabelClock": "Uhr",
   "@taskLabelClock": {
     "description": "Label between the hour box and the minute box (as in \"3 Uhr 15\")."

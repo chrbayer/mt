@@ -461,6 +461,7 @@
   "taskQuestionPlaceValue": "¿Qué número es?",
   "taskLabelRemainder": "Resto",
   "taskLabelEuro": "€",
+  "taskTimesSign": "·",
   "taskLabelClock": ":",
   "taskUnitCents": "cts",
   "placeOnes": "{n, plural, =1{1 unidad} other{{n} unidades}}",

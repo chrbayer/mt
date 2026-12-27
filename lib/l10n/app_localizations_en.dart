@@ -1391,7 +1391,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lessonTimesTableDesc(int n) {
-    return 'Every problem from the $n times table, both ways: $n · 4 as well as 4 · $n.';
+    return 'Every problem from the $n times table, both ways: $n × 4 as well as 4 × $n.';
   }
 
   @override
@@ -1401,7 +1401,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lessonReverseTableDesc(int n, int product) {
-    return 'Divided by $n. Every problem is the reverse of one from the $n times table: $n · 4 = $product becomes $product : $n = 4.';
+    return 'Divided by $n. Every problem is the reverse of one from the $n times table: $n × 4 = $product becomes $product : $n = 4.';
   }
 
   @override
@@ -1465,14 +1465,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonMulTensDesc =>
-      'The times table with a zero behind it: 3 · 4 = 12, so 30 · 4 = 120.';
+      'The times table with a zero behind it: 3 × 4 = 12, so 30 × 4 = 120.';
 
   @override
   String get lessonMulTwoDigitTitle => 'Times beyond the times table';
 
   @override
   String get lessonMulTwoDigitDesc =>
-      'Multiply a two-digit number, for example 14 · 6.';
+      'Multiply a two-digit number, for example 14 × 6.';
 
   @override
   String get lessonDivTwoDigitTitle => 'Divide beyond the times table';
@@ -1493,7 +1493,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonPunktVorStrichDesc =>
-      'Times and divide come before plus and minus - even when they come last: in 40 − 3 · 6, the 3 · 6 is worked out first.';
+      'Times and divide come before plus and minus - even when they come last: in 40 − 3 × 6, the 3 × 6 is worked out first.';
 
   @override
   String get lessonCountPicturesTitle => 'How many? (row)';
@@ -1734,6 +1734,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskLabelEuro => '€';
+
+  @override
+  String get taskTimesSign => '×';
 
   @override
   String get taskLabelClock => ':';

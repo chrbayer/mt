@@ -1,0 +1,5 @@
+En inglés, francés e italiano, la multiplicación se escribe ahora con un aspa
+(3 × 4), como se enseña allí en la escuela.
+
+En las horas, los minutos también se pueden escribir como 00 o 05, y una
+casilla ya no admite más de dos cifras.

@@ -1393,7 +1393,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String lessonTimesTableDesc(int n) {
-    return 'Tutti i calcoli della tabellina $n, nei due sensi: $n · 4 e anche 4 · $n.';
+    return 'Tutti i calcoli della tabellina $n, nei due sensi: $n × 4 e anche 4 × $n.';
   }
 
   @override
@@ -1403,7 +1403,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String lessonReverseTableDesc(int n, int product) {
-    return 'Diviso per $n. Ogni calcolo è l’inverso di uno della tabellina $n: $n · 4 = $product diventa $product : $n = 4.';
+    return 'Diviso per $n. Ogni calcolo è l’inverso di uno della tabellina $n: $n × 4 = $product diventa $product : $n = 4.';
   }
 
   @override
@@ -1467,14 +1467,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get lessonMulTensDesc =>
-      'La tabellina con uno zero dietro: 3 · 4 = 12, quindi 30 · 4 = 120.';
+      'La tabellina con uno zero dietro: 3 × 4 = 12, quindi 30 × 4 = 120.';
 
   @override
   String get lessonMulTwoDigitTitle => 'Per oltre la tabellina';
 
   @override
   String get lessonMulTwoDigitDesc =>
-      'Moltiplica un numero di due cifre, per esempio 14 · 6.';
+      'Moltiplica un numero di due cifre, per esempio 14 × 6.';
 
   @override
   String get lessonDivTwoDigitTitle => 'Diviso oltre la tabellina';
@@ -1495,7 +1495,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get lessonPunktVorStrichDesc =>
-      'Per e diviso vengono prima di più e meno - anche quando stanno alla fine: in 40 − 3 · 6 si calcola prima 3 · 6.';
+      'Per e diviso vengono prima di più e meno - anche quando stanno alla fine: in 40 − 3 × 6 si calcola prima 3 × 6.';
 
   @override
   String get lessonCountPicturesTitle => 'Quanti? (in fila)';
@@ -1737,6 +1737,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taskLabelEuro => '€';
+
+  @override
+  String get taskTimesSign => '×';
 
   @override
   String get taskLabelClock => ':';

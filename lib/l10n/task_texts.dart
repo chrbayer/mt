@@ -75,7 +75,10 @@ String taskPrefix(AppLocalizations l10n, Task task) => switch (task.form) {
             '${formatEuro(l10n, task.b)} =',
       // The parts themselves, smallest first, as they were dictated.
       TaskForm.placeValue => placeParts(l10n, task).join(', '),
-      _ => task.prefix,
+      // The domain writes the German dot; how a multiplication is written
+      // belongs to the language (French schools write a cross).
+      _ => task.prefix
+          .replaceAll(symbolOf(Operation.mul), l10n.taskTimesSign),
     };
 
 /// The word for the part of the day under a 24-hour clock.

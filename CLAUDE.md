@@ -34,7 +34,10 @@ Text wird, steht in `lib/l10n/`:
 * `task_texts.dart` — Frage, Feldbeschriftungen, Stellenwert-Teile,
   Tageszeit, gesprochene Uhrzeit, und `taskPrefix`/`renderTask` für die
   Formen, in denen Wörter oder ein Preis stecken (Geld, Stellenwerte).
-  `Task.prefix` bleibt für das, was nur Zahlen und Symbole sind.
+  `Task.prefix` bleibt für das, was nur Zahlen und Symbole sind — das
+  **Malzeichen** darin tauscht `taskPrefix` gegen `taskTimesSign`: `·` in de
+  und es, `×` in en, fr und it (Hinweis aus #2). Die Lektionsbeschreibungen
+  tragen dasselbe Zeichen; angezeigt wird deshalb nie `Task.prefix` direkt.
 * `formatters.dart` — Zeit („12,5 s“), Dauer, Geld, Datum, Restzeit, Frist,
   jeweils mit `AppLocalizations` als erstem Argument. Dezimaltrenner und Euro-
   Zeichen kommen von der Sprache; **keine** Literale wie `' s'` oder `'€'` in
@@ -231,7 +234,11 @@ die Zeit selbst vorspulen können.
 
 Die Zifferntastatur akzeptiert eine einzelne **0** als Antwort — es gibt
 Aufgaben mit Ergebnis 0 (`8 − 8`, später auch `3 · 0`). Eine folgende Ziffer
-ersetzt die 0, statt `07` daraus zu machen. Entsprechend schließt der Generator
+ersetzt die 0, statt `07` daraus zu machen. **Ausnahme Uhr**
+(`Task.keepsLeadingZero`): dort bleiben `00` und `05` stehen, denn so steht es
+auf jeder Digitaluhr; mehr als zwei Ziffern nimmt eine Uhrzeit nicht an. Eine
+unmögliche Stunde wie 27 wird nicht gesperrt, sondern als falsch gewertet.
+Entsprechend schließt der Generator
 Ergebnisse von 0 nicht aus, wohl aber knappe Beinahe-Treffer wie `74 − 73`.
 
 Querformat, sehr große Typografie, keine Ablenkung. Während der Übung wird

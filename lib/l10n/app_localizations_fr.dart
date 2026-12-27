@@ -1397,7 +1397,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String lessonTimesTableDesc(int n) {
-    return 'Tous les calculs de la table de $n, dans les deux sens : $n · 4 comme 4 · $n.';
+    return 'Tous les calculs de la table de $n, dans les deux sens : $n × 4 comme 4 × $n.';
   }
 
   @override
@@ -1407,7 +1407,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String lessonReverseTableDesc(int n, int product) {
-    return 'Divisé par $n. Chaque calcul est l’inverse d’un calcul de la table de $n : $n · 4 = $product devient $product : $n = 4.';
+    return 'Divisé par $n. Chaque calcul est l’inverse d’un calcul de la table de $n : $n × 4 = $product devient $product : $n = 4.';
   }
 
   @override
@@ -1472,14 +1472,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lessonMulTensDesc =>
-      'La table avec un zéro derrière : 3 · 4 = 12, donc 30 · 4 = 120.';
+      'La table avec un zéro derrière : 3 × 4 = 12, donc 30 × 4 = 120.';
 
   @override
   String get lessonMulTwoDigitTitle => 'Fois au-delà des tables';
 
   @override
   String get lessonMulTwoDigitDesc =>
-      'Multiplie un nombre à deux chiffres, par exemple 14 · 6.';
+      'Multiplie un nombre à deux chiffres, par exemple 14 × 6.';
 
   @override
   String get lessonDivTwoDigitTitle => 'Diviser au-delà des tables';
@@ -1500,7 +1500,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lessonPunktVorStrichDesc =>
-      'Fois et divisé passent avant plus et moins – même quand ils viennent en dernier : dans 40 − 3 · 6, on calcule d’abord 3 · 6.';
+      'Fois et divisé passent avant plus et moins – même quand ils viennent en dernier : dans 40 − 3 × 6, on calcule d’abord 3 × 6.';
 
   @override
   String get lessonCountPicturesTitle => 'Combien ? (en ligne)';
@@ -1746,6 +1746,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taskLabelEuro => '€';
+
+  @override
+  String get taskTimesSign => '×';
 
   @override
   String get taskLabelClock => 'h';

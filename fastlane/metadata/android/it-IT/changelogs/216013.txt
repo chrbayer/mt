@@ -1,0 +1,5 @@
+In italiano, inglese e francese la moltiplicazione si scrive ora con la croce
+(3 × 4), come a scuola.
+
+Per l’ora, i minuti si possono scrivere anche come 00 o 05, e una casella non
+accetta più di due cifre.

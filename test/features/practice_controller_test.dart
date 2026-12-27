@@ -410,4 +410,40 @@ void main() {
     gap.pressDigit(7);
     expect(gap.submit(), AnswerFeedback.correct);
   });
+
+  group('typing a time', () {
+    PracticeController at(int hour, int minute) => PracticeController(
+          lesson: lessonCatalog.firstWhere((l) => l.form == TaskForm.clock),
+          tasks: [
+            Task(a: hour, b: minute, op: Operation.add, form: TaskForm.clock),
+          ],
+          stopwatch: FakeStopwatch(),
+        );
+
+    test('minutes may be typed the way a digital clock shows them', () {
+      for (final (minute, digits) in [(0, [0, 0]), (0, [0]), (5, [0, 5])]) {
+        final time = at(3, minute);
+        time.pressDigit(3);
+        time.submit();
+        for (final digit in digits) {
+          expect(time.pressDigit(digit), isTrue);
+        }
+        expect(time.secondInput, digits.join());
+        expect(time.submit(), AnswerFeedback.correct);
+      }
+    });
+
+    test('neither box takes a third digit', () {
+      final time = at(12, 45);
+      time.pressDigit(1);
+      time.pressDigit(2);
+      expect(time.pressDigit(3), isFalse);
+      expect(time.input, '12');
+      time.submit();
+      time.pressDigit(4);
+      time.pressDigit(5);
+      expect(time.pressDigit(0), isFalse);
+      expect(time.secondInput, '45');
+    });
+  });
 }

@@ -2870,6 +2870,12 @@ abstract class AppLocalizations {
   /// **'€'**
   String get taskLabelEuro;
 
+  /// The multiplication sign as primary schools write it: a dot in German (3 · 4), a cross in English, French and Italian (3 × 4). Lesson descriptions use the same sign.
+  ///
+  /// In de, this message translates to:
+  /// **'·'**
+  String get taskTimesSign;
+
   /// Label between the hour box and the minute box (as in "3 Uhr 15").
   ///
   /// In de, this message translates to:

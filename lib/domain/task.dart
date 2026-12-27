@@ -221,8 +221,17 @@ class Task {
   ///
   /// The box refuses one digit too many instead of swallowing it, and how
   /// many that is depends on the task rather than on the app: three up to a
-  /// thousand, four for the lessons that work with thousands.
-  int get maxAnswerDigits => expected > 999 ? 4 : 3;
+  /// thousand, four for the lessons that work with thousands - and two for
+  /// the time, because no hour and no minute has more.
+  int get maxAnswerDigits => switch (form) {
+        TaskForm.clock || TaskForm.clockPhrase => 2,
+        _ => expected > 999 ? 4 : 3,
+      };
+
+  /// Whether a leading zero stays in the box. A digital clock shows 14:05 and
+  /// 15:00, so a child may type the time exactly like that; in a calculation
+  /// "07" would only be a slip.
+  bool get keepsLeadingZero => form == TaskForm.clock;
 
   /// U+2212 MINUS SIGN reads better than a hyphen at large font sizes. The
   /// multiplication dot and the colon are what German primary schools write.
