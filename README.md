@@ -113,6 +113,8 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   abziehen. Beide fragen zwei Zahlen ab — Stunden und Minuten, Euro und Cent —
   über dieselben zwei Felder wie „Geteilt mit Rest". Die Tastatur bleibt
   überall dieselbe, es gibt keine Komma-Taste.
+  Bei der Uhrzeit lassen sich die Felder auch **antippen** — um mit den
+  Minuten anzufangen oder eine vertippte Stunde zu verbessern.
 * **Uhrzeit mit 24 Stunden**: dieselbe gezeichnete Uhr, aber gefragt ist die
   Zählung bis 23. Unter dem Zifferblatt steht die Tageszeit — vormittags,
   mittags, nachmittags, abends —, denn die Zeiger sehen um 10 Uhr morgens

@@ -1,0 +1,5 @@
+Al introducir la hora, ahora se pueden tocar las casillas: empezar por los
+minutos o corregir directamente una hora mal escrita. La tecla de borrar se
+queda en la casilla elegida.
+
+También se han actualizado los componentes técnicos de la aplicación.

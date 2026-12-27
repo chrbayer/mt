@@ -1,0 +1,5 @@
+Pour saisir l’heure, on peut maintenant toucher les cases : commencer par les
+minutes ou corriger directement une heure mal tapée. La touche d’effacement
+reste dans la case choisie.
+
+Les composants techniques de l’application ont aussi été mis à jour.

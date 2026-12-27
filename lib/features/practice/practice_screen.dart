@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/clock_speech.dart';
@@ -539,6 +539,10 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                                   input: controller.input,
                                   secondInput: controller.secondInput,
                                   activeField: controller.activeField,
+                                  onSelectField: controller.canSelectField
+                                      ? (field) => _key(
+                                          () => controller.selectField(field))
+                                      : null,
                                   feedback: controller.feedback,
                                   arrangement: widget.lesson.arrangement,
                                   showCounts: widget.lesson.showCounts,

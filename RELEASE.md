@@ -137,8 +137,9 @@ hier muss nicht bei jeder Version nachgezogen werden.
 ## Sonderfälle
 
 * **Flutter aktualisieren:** `.flutter-version` auf die neue Fassung setzen,
-  prüfen, dann erst veröffentlichen. Das Skript verweigert ein Release mit
-  einer anderen Fassung. Hintergrund: CLAUDE.md, „Flutter stable, nicht beta".
+  prüfen **und einmal `flutter build apk --release` laufen lassen** (die Tests
+  merken eine zu alte Gradle-Fassung nicht), dann erst veröffentlichen. Das
+  Skript verweigert ein Release mit einer anderen Fassung. Hintergrund: CLAUDE.md, „Flutter stable, nicht beta".
 * **Ein Plugin mit nativem Code kommt dazu:** Beim ersten Release danach auf
   F-Droids Vergleich achten.
 * **Tablets mit einer älteren, debug-signierten Installation:** Android lässt

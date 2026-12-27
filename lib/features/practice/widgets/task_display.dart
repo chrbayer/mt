@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/clock_speech.dart';
 import '../../../domain/lesson.dart';
@@ -25,6 +25,10 @@ class TaskDisplay extends StatelessWidget {
   /// Which box the keypad is filling; the other one is drawn quietly.
   final AnswerField activeField;
 
+  /// Called when a box is tapped, null where the boxes only follow the green
+  /// key. The controller decides which tasks allow it.
+  final ValueChanged<AnswerField>? onSelectField;
+
   /// How a counting task lays out its pictures. A property of the lesson, so
   /// it is handed in rather than read off the task.
   final PictureArrangement arrangement;
@@ -46,11 +50,15 @@ class TaskDisplay extends StatelessWidget {
     required this.feedback,
     this.secondInput = '',
     this.activeField = AnswerField.primary,
+    this.onSelectField,
     this.arrangement = PictureArrangement.row,
     this.showCounts = false,
     this.clock24 = false,
     this.pieces = const [],
   });
+
+  VoidCallback? _select(AnswerField field) =>
+      onSelectField == null ? null : () => onSelectField!(field);
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +69,7 @@ class TaskDisplay extends StatelessWidget {
       feedback: feedback,
       // With one box there is nothing to point at, so it is never singled out.
       active: twoBoxes && activeField == AnswerField.primary,
+      onTap: twoBoxes ? _select(AnswerField.primary) : null,
       width: task.form == TaskForm.money || task.form == TaskForm.clock
           ? 200
           : 300,
@@ -267,6 +276,7 @@ class TaskDisplay extends StatelessWidget {
                   input: secondInput,
                   feedback: feedback,
                   active: activeField == AnswerField.second,
+                  onTap: _select(AnswerField.second),
                   width: task.form == TaskForm.remainder ? 190 : 200,
                 ),
                 if (taskSecondUnit(context.l10n, task).isNotEmpty) ...[
@@ -304,12 +314,14 @@ class TaskDisplay extends StatelessWidget {
           : clockPhraseLabels(context.l10n)[int.parse(input)],
       feedback: feedback,
       active: activeField == AnswerField.primary,
+      onTap: _select(AnswerField.primary),
       width: 400,
     );
     final hourBox = _AnswerBox(
       input: secondInput,
       feedback: feedback,
       active: activeField == AnswerField.second,
+      onTap: _select(AnswerField.second),
       width: 190,
     );
     return Row(
@@ -399,11 +411,15 @@ class _AnswerBox extends StatelessWidget {
   final bool active;
   final double width;
 
+  /// Makes this the box the keypad writes into, where that is allowed.
+  final VoidCallback? onTap;
+
   const _AnswerBox({
     required this.input,
     required this.feedback,
     this.active = false,
     this.width = 300,
+    this.onTap,
   });
 
   @override
@@ -426,7 +442,7 @@ class _AnswerBox extends StatelessWidget {
       ),
     };
 
-    return AnimatedContainer(
+    final box = AnimatedContainer(
       duration: const Duration(milliseconds: 140),
       width: width,
       height: 160,
@@ -449,6 +465,12 @@ class _AnswerBox extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (onTap == null) return box;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: box,
     );
   }
 }

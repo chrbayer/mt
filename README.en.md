@@ -111,6 +111,8 @@ no network.
   Both ask for two numbers — hours and minutes, euros and cents — using the same
   two fields as "Division with remainder." The keypad stays the same everywhere;
   there is no decimal-point key.
+  When telling the time, the boxes can also be **tapped** — to start with the
+  minutes, or to correct a mistyped hour.
 * **Time with 24 hours**: the same drawn clock, but the question asks for counting
   up to 23. Below the clock face is the time of day — morning, midday, afternoon,
   evening — because the hands look the same at 10 a.m. as at 10 p.m.

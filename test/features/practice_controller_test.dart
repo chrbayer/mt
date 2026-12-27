@@ -445,5 +445,60 @@ void main() {
       expect(time.pressDigit(0), isFalse);
       expect(time.secondInput, '45');
     });
+
+    test('a tapped box is filled next, and the first digit starts it over', () {
+      final time = at(4, 45);
+      time.pressDigit(3);
+      time.submit();
+      time.pressDigit(4);
+      time.pressDigit(5);
+      expect(time.selectField(AnswerField.second), isFalse);
+      expect(time.selectField(AnswerField.primary), isTrue);
+      expect(time.input, '3');
+      time.pressDigit(4);
+      expect(time.input, '4');
+      expect(time.secondInput, '45');
+      // Both boxes are full, so the green key judges from here.
+      expect(time.submit(), AnswerFeedback.correct);
+      expect(time.selectField(AnswerField.second), isFalse);
+    });
+
+    test('minutes first: the green key goes to the empty hour', () {
+      final time = at(4, 45);
+      expect(time.selectField(AnswerField.second), isTrue);
+      time.pressDigit(4);
+      time.pressDigit(5);
+      expect(time.submit(), AnswerFeedback.none);
+      expect(time.activeField, AnswerField.primary);
+      expect(time.wrongAttempts, 0);
+      time.pressDigit(4);
+      expect(time.submit(), AnswerFeedback.correct);
+    });
+
+    test('backspace stays in the minutes', () {
+      final time = at(4, 45);
+      time.pressDigit(4);
+      time.submit();
+      time.pressDigit(1);
+      expect(time.backspace(), isTrue);
+      expect(time.backspace(), isFalse);
+      expect(time.activeField, AnswerField.second);
+      expect(time.input, '4');
+    });
+
+    test('a remainder still follows the green key and backspace', () {
+      final division = PracticeController(
+        lesson: lessonCatalog.firstWhere((l) => l.form == TaskForm.remainder),
+        tasks: const [
+          Task(a: 17, b: 5, op: Operation.div, form: TaskForm.remainder),
+        ],
+        stopwatch: FakeStopwatch(),
+      );
+      expect(division.selectField(AnswerField.second), isFalse);
+      division.pressDigit(3);
+      division.submit();
+      expect(division.backspace(), isTrue);
+      expect(division.activeField, AnswerField.primary);
+    });
   });
 }

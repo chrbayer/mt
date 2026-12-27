@@ -1,5 +1,5 @@
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mathe_trainer/data/db/app_database.dart';
@@ -120,5 +120,32 @@ void main() {
 
     await answer(tester, task, task.a);
     expect(currentTask(tester), same(task));
+  });
+
+  testWidgets('tapping a box switches to it and to its pad', (tester) async {
+    await pump(tester, seedStartingAt(15));
+    final task = currentTask(tester);
+    // The two boxes are the only tap targets inside the display; the hour
+    // stands in front in French.
+    final boxes = find.descendant(
+      of: find.byType(TaskDisplay),
+      matching: find.byType(GestureDetector),
+    );
+    expect(boxes, findsNWidgets(2));
+
+    await tester.tap(boxes.last);
+    await tester.pump();
+    expect(find.byType(ChoiceKeypad), findsOneWidget);
+    await tap(tester, Key('choice-${task.expected}'));
+
+    await tester.tap(boxes.first);
+    await tester.pump();
+    expect(find.byType(BigKeypad), findsOneWidget);
+    for (final digit in '${task.a}'.split('')) {
+      await tap(tester, Key('digit-$digit'));
+    }
+    await tap(tester, const Key('submit'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(currentTask(tester), isNot(same(task)));
   });
 }

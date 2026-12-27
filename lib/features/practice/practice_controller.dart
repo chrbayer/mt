@@ -37,6 +37,11 @@ class PracticeController extends ChangeNotifier {
   String _input = '';
   String _secondInput = '';
   late AnswerField _field = _firstField;
+
+  /// Set by tapping a box that already holds something: the next digit starts
+  /// it over instead of being appended to a number that was wrong.
+  bool _replaceOnType = false;
+
   /// The coins and notes tapped so far, newest last. Only a
   /// [TaskForm.moneyCompose] task collects any.
   final List<int> _pieces = [];
@@ -83,6 +88,13 @@ class PracticeController extends ChangeNotifier {
 
   /// Which box the keypad currently fills.
   AnswerField get activeField => _field;
+
+  /// Whether the boxes can be tapped to choose which one to fill. Only for
+  /// the time: hour and minute are two separate readings of one clock face,
+  /// and a child may well see the minutes first.
+  bool get canSelectField =>
+      currentTask.form == TaskForm.clock ||
+      currentTask.form == TaskForm.clockPhrase;
 
   /// The coins and notes laid out so far, in the order they were tapped.
   List<int> get pieces => List.unmodifiable(_pieces);
@@ -136,6 +148,10 @@ class PracticeController extends ChangeNotifier {
     // Typing right after a mistake is allowed and clears the red state - the
     // child should not have to wait out an animation.
     if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
+    if (_replaceOnType) {
+      _replaceOnType = false;
+      _setActive('');
+    }
     // A bare 0 is a legitimate answer - "8 - 8", "17 : 4 Rest 1" - so it can
     // be typed. A following digit replaces it instead of producing "07" -
     // except on the clock, where "00" and "05" are how the minutes look.
@@ -149,6 +165,16 @@ class PracticeController extends ChangeNotifier {
     return true;
   }
 
+  /// Taps one of the boxes to fill it next, where [canSelectField] allows it.
+  bool selectField(AnswerField field) {
+    if (!_acceptsInput || !canSelectField || field == _field) return false;
+    if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
+    _field = field;
+    _replaceOnType = _active.isNotEmpty;
+    notifyListeners();
+    return true;
+  }
+
   /// Taps one of the spoken forms. It replaces whatever was chosen before -
   /// there is nothing to append to, so there is nothing to delete either.
   bool pressPhrase(int index) {
@@ -156,6 +182,7 @@ class PracticeController extends ChangeNotifier {
     if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
     // Choosing a word is the primary answer whichever box was active.
     _field = AnswerField.primary;
+    _replaceOnType = false;
     _input = '$index';
     notifyListeners();
     return true;
@@ -187,6 +214,7 @@ class PracticeController extends ChangeNotifier {
 
   bool backspace() {
     if (!_acceptsInput) return false;
+    _replaceOnType = false;
     final wasRed = _feedback == AnswerFeedback.wrong;
     if (wasRed) _feedback = AnswerFeedback.none;
     // A pile is taken apart piece by piece, not digit by digit: deleting a
@@ -202,8 +230,9 @@ class PracticeController extends ChangeNotifier {
     var changed = wasRed;
     if (_active.isEmpty) {
       // Backing out of the empty second box returns to the first, so a
-      // mistyped first number can still be corrected.
-      if (_field == _lastField) {
+      // mistyped first number can still be corrected. Not where the box can
+      // simply be tapped: there the key stays in the box it is clearing.
+      if (_field == _lastField && !canSelectField) {
         _field = _firstField;
         changed = true;
       }
@@ -220,10 +249,14 @@ class PracticeController extends ChangeNotifier {
   AnswerFeedback submit() {
     if (!_acceptsInput || _active.isEmpty) return AnswerFeedback.none;
 
-    // First of two boxes: move on rather than judge. The answer is only half
-    // given, and saying now which half is wrong would hand over the other.
-    if (hasSecondField && _field == _firstField) {
-      _field = _lastField;
+    _replaceOnType = false;
+
+    // One of two boxes still empty: move there rather than judge. The answer
+    // is only half given, and saying now which half is wrong would hand over
+    // the other. Usually that is the second box - but a tap may have filled
+    // that one first.
+    if (hasSecondField && (_input.isEmpty || _secondInput.isEmpty)) {
+      _field = _input.isEmpty ? AnswerField.primary : AnswerField.second;
       notifyListeners();
       return AnswerFeedback.none;
     }

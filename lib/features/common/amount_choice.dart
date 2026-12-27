@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../l10n/l10n.dart';
 
 /// Picks one number out of a few, with an optional "same as everyone".

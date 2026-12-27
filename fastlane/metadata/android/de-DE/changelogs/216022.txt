@@ -1,0 +1,5 @@
+Beim Eingeben der Uhrzeit lassen sich die Felder jetzt antippen: So kann man
+mit den Minuten anfangen oder eine vertippte Stunde direkt verbessern. Die
+Löschtaste bleibt dabei im gewählten Feld.
+
+Außerdem ist die Technik unter der App auf dem neuesten Stand.

@@ -199,8 +199,10 @@ void main() {
       controller.pressDigit(4);
       expect(controller.submit(), AnswerFeedback.none);
       expect(controller.activeField, AnswerField.primary);
-      // Backing out of the empty word box returns to the hour.
-      expect(controller.backspace(), isTrue);
+      // Tapping the hour box returns to it; backspace stays where it is.
+      expect(controller.backspace(), isFalse);
+      expect(controller.activeField, AnswerField.primary);
+      expect(controller.selectField(AnswerField.second), isTrue);
       expect(controller.activeField, AnswerField.second);
       controller.submit();
       controller.pressPhrase(at(3, 35).expected);

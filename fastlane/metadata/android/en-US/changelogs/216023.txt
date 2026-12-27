@@ -1,0 +1,4 @@
+When entering a time, you can now tap the boxes: start with the minutes, or
+correct a mistyped hour directly. The delete key stays in the box you chose.
+
+The technology underneath the app has been updated as well.

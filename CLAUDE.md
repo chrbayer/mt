@@ -443,6 +443,21 @@ Ergebnis zum Rest weiter, **ohne** das Ergebnis schon zu bewerten — sonst
 verriete die Rückmeldung die halbe Aufgabe. Rückschritt aus dem leeren
 Rest-Feld führt zurück ins Ergebnisfeld. Gewertet wird erst beides zusammen.
 
+**Bei der Uhrzeit sind die Felder antippbar** (`canSelectField`, für `clock`
+und `clockPhrase`; angeregt in #2). Stunde und Minuten sind zwei getrennte
+Ablesungen, die Reihenfolge ist dort kein Teil der Aufgabe. Daraus folgt:
+
+* Die Rücktaste **bleibt in ihrem Feld**. Der Sprung zurück war nur nötig,
+  solange es keinen anderen Weg zur vertippten Stunde gab; wer die Minuten
+  leeren wollte, landete mit einem Druck zu viel in der Stunde.
+* Der grüne Haken geht ins **noch leere** Feld und wertet erst, wenn beide
+  gefüllt sind. Wer mit den Minuten anfängt, darf nicht an einer leeren Stunde
+  scheitern.
+* Die erste Ziffer nach dem Antippen **ersetzt** den Inhalt
+  (`_replaceOnType`): man tippt ein gefülltes Feld an, weil es falsch ist.
+
+Geld und Rest folgen weiter nur dem Haken und der Rücktaste.
+
 ## Systemtastatur
 
 Der Profil-Editor ist die einzige Stelle mit Systemtastatur, und die App ist
@@ -1399,12 +1414,23 @@ dagegen von oben fest und lassen sich hier nicht bewegen:
 * `material_color_utilities` und `test_api` liefert das **Flutter-SDK** in
   genau der Version mit, gegen die es gebaut ist — sie ziehen erst mit einem
   Flutter-Update nach.
-* `cli_util` begrenzt **`drift_dev`**, auch in seiner neuesten Fassung.
+* `cross_file` begrenzen **`share_plus`** und **`file_selector`**, auch in
+  ihren neuesten Fassungen.
 
 Das ist kein Versäumnis und braucht keinen Versuch. Wer `flutter pub upgrade`
 laufen lässt: danach `dart run build_runner build`, `flutter analyze` und
 `flutter test` — und die Version anheben, denn ein anderer Build darf nicht
 denselben `versionCode` behaupten wie der vorige (siehe „Versionierung").
+
+## Material kommt aus einem Paket
+
+Seit Flutter 3.47 ist `package:flutter/material.dart` veraltet; die Widgets
+liegen in **`material_ui`**. Importiert wird nur noch
+`package:material_ui/material_ui.dart`, auch in Tests. Beide nebeneinander
+geht nicht gut: es sind **verschiedene Klassen** gleichen Namens, und ein
+`Theme.of` aus dem einen findet das `Theme` des anderen nicht.
+`flutter gen-l10n` erkennt das Paket in `pubspec.yaml` und holt die Delegates
+von selbst daraus.
 
 ## Flutter stable, nicht beta
 
@@ -1432,6 +1458,13 @@ Projekt auch den Bau bei F-Droid nach, ohne dass dort jemand etwas ändert.
 Beide Build-Skripte warnen, wenn das installierte Flutter nicht dazu passt:
 ein solcher Build ist nicht falsch, aber er ist nicht der, den F-Droid
 ausliefert. **Wer Flutter aktualisiert, hebt diese Datei mit an.**
+
+Und baut danach **einmal das APK**: `flutter analyze` und `flutter test`
+merken nichts davon, wenn Flutter ein neueres Android-Gradle-Plugin verlangt.
+Beim Umstieg auf 3.50.4 liefen alle Tests, und der Android-Build brach ab. Die
+passenden Fassungen (AGP und Kotlin in `android/settings.gradle.kts`, Gradle in
+`gradle-wrapper.properties`) nimmt man aus der Vorlage, die `flutter create`
+mit derselben Fassung schreibt.
 
 ## Veröffentlichen für F-Droid
 

@@ -1,5 +1,5 @@
 import '../support/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mathe_trainer/features/common/version_label.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';

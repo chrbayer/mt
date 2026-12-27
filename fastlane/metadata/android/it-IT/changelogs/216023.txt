@@ -1,0 +1,5 @@
+Quando si inserisce l’ora, ora si possono toccare le caselle: iniziare dai
+minuti o correggere subito un’ora sbagliata. Il tasto per cancellare resta
+nella casella scelta.
+
+Anche i componenti tecnici dell’app sono stati aggiornati.

@@ -22,7 +22,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # ausgerechnet, weil F-Droid ihn aus dieser Zeile liest und daran erkennt,
 # dass ein Tag eine neue Version ist. test/pubspec_version_test.dart hält die
 # beiden Zahlen zusammen.
-version: 2.16.1+21601
+version: 2.16.2+21602
 
 environment:
   # Untergrenze und nicht die gerade installierte Fassung: F-Droid baut mit
@@ -52,6 +52,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.3
+  # Flutter's Material widgets, moved out of the framework into a package of
+  # their own; `package:flutter/material.dart` is deprecated.
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
