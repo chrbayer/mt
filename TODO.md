@@ -503,3 +503,25 @@ Ab drei Bereichen steht darüber eine Sprungleiste.
 
 #74 erledigt (2.18.0) — Ergebnisbildschirm: die Serie schwebte mitten in der
 Kopfzeile. Sie steht jetzt rechts am Rand.
+
+---
+Paket 2.19.0.
+
+#75 erledigt (2.19.0) — Neuer Bereich „Runden und Überschlagen" mit sieben
+Lektionen: auf Zehner und Hunderter runden, Plus und Minus überschlagen.
+
+#76 erledigt (2.19.0) — „Mit Tausendern" bekam Plus und Minus mit Übergang bis
+10000.
+
+#77 erledigt (2.19.0) — Quadratzahlen bis 20 · 20 bei „Mal und Geteilt".
+
+#78 erledigt (2.19.0) — Zeitspannen bei „Uhrzeit und Geld": Minuten dazwischen,
+Dauer, Ende.
+
+#79 erledigt (2.19.0) — Neuer Bereich „Längen und Gewichte" mit sechs Lektionen
+zum Umrechnen.
+
+#80 erledigt (2.19.0) — Die Migration auf v15 trug den jeweils aktuellen Katalog
+als „bekannt" ein; neue Bereiche wären bei Updates von alten Versionen für jedes
+Kind an gewesen. Die Liste ist jetzt die von damals, auch beim Einspielen alter
+Sicherungen.

@@ -9,6 +9,7 @@ import '../practice/widgets/dice_face.dart';
 import '../practice/widgets/picture_group.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/task_texts.dart';
+import '../../l10n/formatters.dart';
 
 /// One sample task per lesson, cached because the catalogue never changes.
 final _examples = <String, Task>{};
@@ -28,6 +29,9 @@ Task exampleTaskFor(LessonSpec lesson) => _examples.putIfAbsent(lesson.id, () {
       bool representative(Task task) {
         // A clock, a price or a heap of pictures is whatever it is - there is
         // no trivial version to avoid.
+        // "1 h" or "1 m" reads like the trivial one.
+        if (task.form == TaskForm.spanEnd) return task.b ~/ 60 != 1;
+        if (task.form == TaskForm.convert) return task.a != 1 && task.b != 0;
         if (task.form != TaskForm.result &&
             task.form != TaskForm.gap &&
             task.form != TaskForm.partner) {
@@ -51,6 +55,9 @@ Task exampleTaskFor(LessonSpec lesson) => _examples.putIfAbsent(lesson.id, () {
       return candidates.firstWhere(representative,
           orElse: () => candidates.first);
     });
+
+String _fromTo(Task task) => '${formatDigitalTime(task.a)} → '
+    '${formatDigitalTime(task.spanEndMinute)}';
 
 String exampleFor(AppLocalizations l10n, LessonSpec lesson) =>
     taskExample(l10n, exampleTaskFor(lesson));
@@ -132,6 +139,41 @@ class LessonExample extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
+        ],
+      );
+    }
+    // The sample and, below it, what the box alone would not tell: which
+    // place is meant, or which units the answer has.
+    final below = switch (task.form) {
+      TaskForm.rounding ||
+      TaskForm.estimate =>
+        ('${task.prefix} ?', placeNote(context.l10n, task)),
+      TaskForm.spanMinutes => (_fromTo(task), '? min'),
+      TaskForm.spanHours => (_fromTo(task), '? h ? min'),
+      TaskForm.spanEnd => (
+          '${formatDigitalTime(task.a)} + ${formatSpan(context.l10n, task.b)}',
+          '?:?',
+        ),
+      _ => null,
+    };
+    if (below != null) {
+      Widget line(String text, double size) => FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: size,
+                color: ink,
+                fontWeight: FontWeight.w600,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          );
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          line(below.$1, fontSize),
+          line(below.$2, fontSize * 0.72),
         ],
       );
     }

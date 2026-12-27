@@ -18,6 +18,37 @@ List<String> hintLines(AppLocalizations l10n, Task task, TaskHint hint) =>
       StepHint(:final steps, :final money) => [
           for (final step in steps) _step(l10n, step, money),
         ],
+      RoundHint(:final number, :final low, :final high, :final halfway) => [
+          halfway
+              ? l10n.hintRoundHalfway(number, low, high)
+              : l10n.hintRoundBetween(number, low, high),
+        ],
+      SpanHint(:final lines) => [
+          for (final line in lines) _spanLine(l10n, line),
+        ],
+      ConvertHint(:final pair, :final steps) => [
+          '1 ${pair.big} = ${pair.factor} ${pair.small}',
+          for (final step in steps) _step(l10n, step, false),
+          if (steps.isEmpty)
+            l10n.hintConvertSplit(
+              '${pair.factor} ${pair.small}',
+              '${task.smallAmount} ${pair.small}',
+              pair.big,
+              pair.small,
+            ),
+        ],
+    };
+
+String _spanLine(AppLocalizations l10n, SpanLine line) => switch (line) {
+      BetweenLine(:final from, :final to, :final minutes) =>
+        '${formatDigitalTime(from)} → ${formatDigitalTime(to)}: '
+            '${minutes == null ? '?' : formatSpan(l10n, minutes)}',
+      MinutesLine(:final first, :final second, :final op) =>
+        '${formatSpan(l10n, first)} ${symbolOf(op)} '
+            '${formatSpan(l10n, second)} = ?',
+      AfterLine(:final from, :final minutes, :final end) =>
+        '${formatDigitalTime(from)} + ${formatSpan(l10n, minutes)} = '
+            '${end == null ? '?' : formatDigitalTime(end)}',
     };
 
 String _step(AppLocalizations l10n, HintStep step, bool money) {
@@ -55,8 +86,16 @@ String taskSolution(AppLocalizations l10n, Task task, ClockSpeech speech) =>
       TaskForm.result ||
       TaskForm.gap ||
       TaskForm.chain ||
-      TaskForm.partner =>
+      TaskForm.partner ||
+      TaskForm.rounding ||
+      TaskForm.estimate =>
         renderTask(l10n, task, '${task.expected}'),
+      TaskForm.spanMinutes ||
+      TaskForm.spanHours ||
+      TaskForm.spanEnd ||
+      TaskForm.convert =>
+        renderTask(l10n, task, '${task.expected}',
+            '${task.expectedSecond ?? ''}'),
       TaskForm.remainder =>
         renderTask(l10n, task, '${task.result}', '${task.remainder}'),
       TaskForm.money => renderTask(l10n, task, formatEuro(l10n, task.result)),
@@ -90,7 +129,13 @@ String taskWithSolution(
     TaskForm.partner ||
     TaskForm.remainder ||
     TaskForm.money ||
-    TaskForm.clock =>
+    TaskForm.clock ||
+    TaskForm.rounding ||
+    TaskForm.estimate ||
+    TaskForm.spanMinutes ||
+    TaskForm.spanHours ||
+    TaskForm.spanEnd ||
+    TaskForm.convert =>
       solution,
     TaskForm.clockPhrase =>
       '${l10n.taskRenderClock(task.a, '${task.b}'.padLeft(2, '0'))} → $solution',

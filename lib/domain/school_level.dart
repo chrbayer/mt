@@ -24,6 +24,9 @@ enum SchoolLevel { preschool, grade1, grade2, grade3, grade4, everything }
 /// * class 3 starts by repeating tables and division (also with remainder),
 ///   then up to 1000, money with a decimal comma, time spans.
 ///
+/// Rounding and estimating and the groups for lengths and weights belong to
+/// classes 3 and 4.
+///
 /// For class 4 no plan that is certainly from this series was found. The
 /// ranges up to 1000 and 10000 are the closest the catalogue has, while that
 /// school year goes up to a million.
@@ -51,19 +54,23 @@ Set<LessonGroup> visibleGroupsFor(SchoolLevel level) => switch (level) {
       SchoolLevel.grade3 => const {
           LessonGroup.upTo100,
           LessonGroup.upTo1000,
+          LessonGroup.rounding,
           LessonGroup.timesTables,
           LessonGroup.reverseTimesTables,
           LessonGroup.timesAndDivision,
           LessonGroup.everyday,
+          LessonGroup.measures,
         },
       // Keeps "up to 1000" from year three.
       SchoolLevel.grade4 => const {
           LessonGroup.upTo1000,
+          LessonGroup.rounding,
           LessonGroup.withThousands,
           LessonGroup.timesTables,
           LessonGroup.reverseTimesTables,
           LessonGroup.timesAndDivision,
           LessonGroup.everyday,
+          LessonGroup.measures,
         },
       SchoolLevel.everything => LessonGroup.values.toSet(),
     };

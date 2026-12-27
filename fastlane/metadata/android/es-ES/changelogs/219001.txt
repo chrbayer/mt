@@ -1,0 +1,3 @@
+Nuevo: Redondear y estimar, y Longitud y peso. Además, duraciones (cuánto dura, cuándo termina), cuadrados y sumas y restas con llevadas hasta 10000.
+
+Las áreas nuevas aparecen a los niños que ya tienen un área vecina. Se puede cambiar en la zona de padres.

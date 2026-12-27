@@ -2057,4 +2057,196 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get hintBiggestPiece =>
       'Fang mit dem größten Schein oder der größten Münze an, die noch passt.';
+
+  @override
+  String get groupRounding => 'Runden und Überschlagen';
+
+  @override
+  String get groupMeasures => 'Längen und Gewichte';
+
+  @override
+  String get lessonRoundToTensTitle => 'Auf Zehner runden';
+
+  @override
+  String get lessonRoundToTensDesc =>
+      'Beim Runden auf Zehner schaust du auf die Einer. Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf: 347 wird 350.';
+
+  @override
+  String get lessonRoundToHundredsTitle => 'Auf Hunderter runden';
+
+  @override
+  String get lessonRoundToHundredsDesc =>
+      'Beim Runden auf Hunderter schaust du nur auf die Zehner. Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf: 346 wird 300.';
+
+  @override
+  String get lessonRoundMixedTitle => 'Zehner oder Hunderter';
+
+  @override
+  String get lessonRoundMixedDesc =>
+      'Mal auf Zehner, mal auf Hunderter – lies genau! Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.';
+
+  @override
+  String get lessonEstimateAddTensTitle => 'Plus überschlagen: Zehner';
+
+  @override
+  String get lessonEstimateAddTensDesc =>
+      'Erst beide Zahlen auf Zehner runden, dann rechnen: 48 + 33 wird zu 50 + 30 = 80.';
+
+  @override
+  String get lessonEstimateSubTensTitle => 'Minus überschlagen: Zehner';
+
+  @override
+  String get lessonEstimateSubTensDesc =>
+      'Erst beide Zahlen auf Zehner runden, dann abziehen: 82 − 39 wird zu 80 − 40 = 40.';
+
+  @override
+  String get lessonEstimateAddHundredsTitle => 'Plus überschlagen: Hunderter';
+
+  @override
+  String get lessonEstimateAddHundredsDesc =>
+      'Erst beide Zahlen auf Hunderter runden, dann rechnen: 398 + 205 wird zu 400 + 200 = 600.';
+
+  @override
+  String get lessonEstimateSubHundredsTitle => 'Minus überschlagen: Hunderter';
+
+  @override
+  String get lessonEstimateSubHundredsDesc =>
+      'Erst beide Zahlen auf Hunderter runden, dann abziehen: 712 − 289 wird zu 700 − 300 = 400.';
+
+  @override
+  String get lessonAdd10000CarryDesc =>
+      '4738 + 2456: vierstellig rechnen mit Übergang. Fang bei den Einern an und vergiss den Übertrag nicht.';
+
+  @override
+  String get lessonSub10000BorrowDesc =>
+      '6325 − 2748: vierstellig abziehen mit Übergang. Reicht eine Stelle nicht, löst du die nächste auf.';
+
+  @override
+  String get lessonSquareNumbersTitle => 'Quadratzahlen';
+
+  @override
+  String get lessonSquareNumbersDesc =>
+      'Eine Zahl mal sich selbst: 2 · 2 bis 20 · 20. Alle kommen dran, bevor sich eine wiederholt.';
+
+  @override
+  String get lessonSpanMinutesTitle => 'Minuten dazwischen';
+
+  @override
+  String get lessonSpanMinutesDesc =>
+      'Wie viele Minuten liegen zwischen zwei Uhrzeiten? Rechne erst bis zur vollen Stunde, dann weiter.';
+
+  @override
+  String get lessonSpanHoursTitle => 'Wie lange dauert es?';
+
+  @override
+  String get lessonSpanHoursDesc =>
+      'Von einer Uhrzeit zur anderen: Gib Stunden und Minuten ein. Rechne über die volle Stunde.';
+
+  @override
+  String get lessonSpanEndTitle => 'Wann ist Schluss?';
+
+  @override
+  String get lessonSpanEndDesc =>
+      'Du kennst den Beginn und die Dauer. Wann ist es zu Ende? Erst die Stunden dazu, dann die Minuten.';
+
+  @override
+  String get lessonLengthMCmTitle => 'Meter und Zentimeter';
+
+  @override
+  String get lessonLengthMCmDesc =>
+      '1 m = 100 cm. Rechne in beide Richtungen um. Achtung: 3 m 5 cm sind 305 cm, nicht 35 cm.';
+
+  @override
+  String get lessonLengthCmMmTitle => 'Zentimeter und Millimeter';
+
+  @override
+  String get lessonLengthCmMmDesc =>
+      '1 cm = 10 mm. Rechne in beide Richtungen um: 4 cm 7 mm sind 47 mm.';
+
+  @override
+  String get lessonLengthKmMTitle => 'Kilometer und Meter';
+
+  @override
+  String get lessonLengthKmMDesc =>
+      '1 km = 1000 m. Rechne in beide Richtungen um. Achtung: 2 km 50 m sind 2050 m.';
+
+  @override
+  String get lessonLengthMixedTitle => 'Längen gemischt';
+
+  @override
+  String get lessonLengthMixedDesc =>
+      'mm, cm, m und km durcheinander. Überlege zuerst, wie viele kleine in eine große Einheit passen.';
+
+  @override
+  String get lessonWeightKgGTitle => 'Kilogramm und Gramm';
+
+  @override
+  String get lessonWeightKgGDesc =>
+      '1 kg = 1000 g. Rechne in beide Richtungen um. Achtung: 1 kg 8 g sind 1008 g.';
+
+  @override
+  String get lessonWeightTKgTitle => 'Tonnen und Kilogramm';
+
+  @override
+  String get lessonWeightTKgDesc =>
+      '1 t = 1000 kg. Rechne in beide Richtungen um: 3 t 40 kg sind 3040 kg.';
+
+  @override
+  String get taskQuestionRoundTens => 'Runde auf Zehner.';
+
+  @override
+  String get taskQuestionRoundHundreds => 'Runde auf Hunderter.';
+
+  @override
+  String get taskQuestionEstimateTens =>
+      'Runde beide Zahlen auf Zehner und rechne dann.';
+
+  @override
+  String get taskQuestionEstimateHundreds =>
+      'Runde beide Zahlen auf Hunderter und rechne dann.';
+
+  @override
+  String get taskNoteTens => 'auf Zehner';
+
+  @override
+  String get taskNoteHundreds => 'auf Hunderter';
+
+  @override
+  String get taskQuestionSpanMinutes => 'Wie viele Minuten?';
+
+  @override
+  String get taskQuestionSpanHours => 'Wie lange dauert das?';
+
+  @override
+  String get taskQuestionSpanEnd => 'Wann ist es zu Ende?';
+
+  @override
+  String taskSpanFromTo(String from, String to) {
+    return 'Von $from bis $to';
+  }
+
+  @override
+  String taskSpanStart(String from) {
+    return 'Beginn $from';
+  }
+
+  @override
+  String taskSpanDuration(String duration) {
+    return 'Dauer $duration';
+  }
+
+  @override
+  String hintRoundBetween(int number, int low, int high) {
+    return '$number liegt zwischen $low und $high. Welche Zahl ist näher?';
+  }
+
+  @override
+  String hintRoundHalfway(int number, int low, int high) {
+    return '$number liegt genau in der Mitte zwischen $low und $high. Dann wird aufgerundet.';
+  }
+
+  @override
+  String hintConvertSplit(String unit, String total, String big, String small) {
+    return 'Wie oft passen $unit ganz in $total? So viele $big sind es. Der Rest bleibt in $small.';
+  }
 }

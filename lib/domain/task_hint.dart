@@ -10,6 +10,7 @@ import 'dart:math';
 
 import 'lesson.dart';
 import 'task.dart';
+import 'units.dart';
 
 /// The hints that cannot be written as calculations and need words.
 enum HintAdvice {
@@ -71,6 +72,73 @@ class HintStep {
   String toString() => 'HintStep($operands, ${op.name}, $result)';
 }
 
+/// Which two neighbours a number to be rounded lies between. Naming both is
+/// the one place a hint mentions the answer: it is one of the two, and which
+/// one is the whole exercise.
+class RoundHint extends TaskHint {
+  final int number;
+  final int low;
+  final int high;
+
+  /// Exactly in the middle, where the rule says up.
+  final bool halfway;
+
+  const RoundHint(
+    this.number, {
+    required this.low,
+    required this.high,
+    required this.halfway,
+  });
+}
+
+/// One line of a hint about times, all in minutes since midnight.
+sealed class SpanLine {
+  const SpanLine();
+}
+
+/// "14:15 → 15:00: 45 min". A null [minutes] is for the child.
+class BetweenLine extends SpanLine {
+  final int from;
+  final int to;
+  final int? minutes;
+
+  const BetweenLine(this.from, this.to, [this.minutes]);
+}
+
+/// "14:15 + 1 h = 15:15". A null [end] is for the child.
+class AfterLine extends SpanLine {
+  final int from;
+  final int minutes;
+  final int? end;
+
+  const AfterLine(this.from, this.minutes, [this.end]);
+}
+
+/// Only the minutes, where nothing runs past the hour: "40 min + 5 min = ?".
+class MinutesLine extends SpanLine {
+  final int first;
+  final int second;
+  final Operation op;
+
+  const MinutesLine(this.first, this.op, this.second);
+}
+
+/// A way through a time span, piece by piece.
+class SpanHint extends TaskHint {
+  final List<SpanLine> lines;
+
+  const SpanHint(this.lines);
+}
+
+/// What one big unit is worth, and then the calculation. No [steps] where
+/// every step would already be one of the two answers: then words do it.
+class ConvertHint extends TaskHint {
+  final UnitPair pair;
+  final List<HintStep> steps;
+
+  const ConvertHint(this.pair, this.steps);
+}
+
 /// A hint as a chain of small calculations.
 class StepHint extends TaskHint {
   final List<HintStep> steps;
@@ -120,7 +188,94 @@ TaskHint hintFor(Task task, {bool clock24 = false}) {
       ),
     TaskForm.clockPhrase => const AdviceHint(HintAdvice.sayClock),
     TaskForm.moneyCompose => const AdviceHint(HintAdvice.biggestPiece),
+    TaskForm.rounding => _roundHint(a, b),
+    // The rounding done, the calculation open.
+    TaskForm.estimate => StepHint([
+        HintStep(
+          [roundHalfUp(a, task.c!), roundHalfUp(b, task.c!)],
+          task.op,
+        ),
+      ]),
+    TaskForm.spanMinutes => _spanMinutesHint(a, a + b),
+    TaskForm.spanHours => _spanHoursHint(a, a + b),
+    TaskForm.spanEnd => _spanEndHint(a, b),
+    TaskForm.convert => _convertHint(task),
   };
+}
+
+RoundHint _roundHint(int number, int place) {
+  final low = number - number % place;
+  return RoundHint(
+    number,
+    low: low,
+    high: low + place,
+    halfway: number % place == place ~/ 2,
+  );
+}
+
+/// The next full hour after [minute].
+int _nextHour(int minute) => (minute ~/ 60 + 1) * 60;
+
+TaskHint _spanMinutesHint(int start, int end) {
+  final next = _nextHour(start);
+  if (end > next) {
+    return SpanHint([
+      BetweenLine(start, next, next - start),
+      BetweenLine(next, end),
+    ]);
+  }
+  // Within one hour: the minutes subtracted.
+  return SpanHint([
+    MinutesLine(start % 60 + (end - start), Operation.sub, start % 60),
+  ]);
+}
+
+SpanHint _spanHoursHint(int start, int end) {
+  // Via the next full hour; from a full hour to the last one before the end.
+  final via = start % 60 != 0
+      ? _nextHour(start)
+      : (end % 60 == 0 ? start + 60 : end - end % 60);
+  return SpanHint([
+    BetweenLine(start, via, via - start),
+    BetweenLine(via, end),
+  ]);
+}
+
+TaskHint _spanEndHint(int start, int duration) {
+  SpanHint via(int minutes) => SpanHint([
+        AfterLine(start, minutes, start + minutes),
+        AfterLine(start + minutes, duration - minutes),
+      ]);
+
+  final rest = duration % 60;
+  if (duration >= 60) {
+    // Whole hours first, then the minutes.
+    if (rest > 0) return via(duration - rest);
+    // One hour exactly goes in two halves; adding it whole would be the
+    // answer.
+    return via(duration > 60 ? 60 : 30);
+  }
+  final next = _nextHour(start);
+  if (start + duration > next) return via(next - start);
+  return SpanHint([
+    MinutesLine(start % 60, Operation.add, duration),
+  ]);
+}
+
+ConvertHint _convertHint(Task task) {
+  final pair = task.unitPair;
+  final big = task.a * pair.factor;
+  if (task.op == Operation.mul) {
+    return ConvertHint(pair, [
+      HintStep([task.a, pair.factor], Operation.mul, task.b == 0 ? null : big),
+      if (task.b > 0) HintStep([big, task.b], Operation.add),
+    ]);
+  }
+  return ConvertHint(pair, [
+    // "? · 1000 = 4000"; with a rest, naming the product would name both
+    // answers.
+    if (task.b == 0) HintStep([null, pair.factor], Operation.mul, big),
+  ]);
 }
 
 /// The value of the highest place: 100 for 345, 10 for 47, 1 below ten.

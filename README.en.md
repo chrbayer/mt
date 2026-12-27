@@ -12,9 +12,10 @@ no network.
 
 ## What it can do
 
-* **83 lessons** in ten groups (First Steps / Up to 10 / Up to 20 /
-  Up to 100 / Up to 1000 / With Thousands / Times Tables / Times Tables Backwards /
-  Multiply and Divide / Time and Money).
+* **102 lessons** in twelve groups (First Steps / Up to 10 / Up to 20 /
+  Up to 100 / Up to 1000 / Rounding and Estimating / With Thousands / Times
+  Tables / Times Tables Backwards / Multiply and Divide / Time and Money /
+  Length and Weight).
   From 20 up, every group offers plus and minus with and without crossing ten
   (regrouping, above 20), two
   missing-number forms (`34 + ? = 71`), and a mixed lesson. Each lesson has its
@@ -106,6 +107,15 @@ no network.
   **settings for everyone**: the clock during practice, vibration, and the default
   for the length of a round. A child can change only the length of their own rounds
   in their own settings.
+* **Rounding and Estimating**: to the nearest ten and hundred (also mixed), and
+  estimating sums and differences. Estimating means **rounding both numbers
+  first, then calculating** — `340 + 340` to hundreds is 600, not 700.
+* **With Thousands** also has **plus and minus with regrouping** up to 10000,
+  and "Multiply and Divide" the **square numbers** up to 20 × 20.
+* **Time spans**: how many minutes between two times, how long something takes
+  (hours and minutes) and when it ends. Always written on the 24-hour clock.
+* **Length and Weight**: converting mm, cm, m, km and g, kg, t in both
+  directions (`3 m 5 cm = 305 cm`, `2050 m = 2 km 50 m`).
 * **Time and Money**: a drawn clock for reading the time (full and half hours,
   quarter hours, five-minute steps), plus adding and subtracting amounts of money.
   Both ask for two numbers — hours and minutes, euros and cents — using the same
@@ -232,7 +242,7 @@ no network.
   one button — for everyone or only for the selected child. Deleting costs stars,
   bolts, and leaderboard places, **but never the practice time**: otherwise the daily
   limit would have a delete button beside it.
-* **Hide finished lessons**: with 83 lessons the list is long, and most of what a
+* **Hide finished lessons**: with 102 lessons the list is long, and most of what a
   child scrolls past is long since mastered. The filter at the top of the catalog
   trims it in two steps — **at 3 stars**, whatever runs error-free disappears; **only
   at 3 stars and 3 bolts** is the stricter filter, and it keeps whatever is correct

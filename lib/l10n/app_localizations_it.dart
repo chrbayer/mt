@@ -2097,4 +2097,196 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get hintBiggestPiece =>
       'Comincia dalla banconota o dalla moneta più grande che ci sta ancora.';
+
+  @override
+  String get groupRounding => 'Arrotondare e stimare';
+
+  @override
+  String get groupMeasures => 'Lunghezze e pesi';
+
+  @override
+  String get lessonRoundToTensTitle => 'Arrotondare alle decine';
+
+  @override
+  String get lessonRoundToTensDesc =>
+      'Per arrotondare alle decine guarda le unità. Da 0 a 4 si arrotonda per difetto, da 5 a 9 per eccesso: 347 diventa 350.';
+
+  @override
+  String get lessonRoundToHundredsTitle => 'Arrotondare alle centinaia';
+
+  @override
+  String get lessonRoundToHundredsDesc =>
+      'Per arrotondare alle centinaia guarda solo le decine. Da 0 a 4 si arrotonda per difetto, da 5 a 9 per eccesso: 346 diventa 300.';
+
+  @override
+  String get lessonRoundMixedTitle => 'Decine o centinaia';
+
+  @override
+  String get lessonRoundMixedDesc =>
+      'A volte alle decine, a volte alle centinaia: leggi bene! Da 0 a 4 per difetto, da 5 a 9 per eccesso.';
+
+  @override
+  String get lessonEstimateAddTensTitle => 'Stimare somme: decine';
+
+  @override
+  String get lessonEstimateAddTensDesc =>
+      'Prima arrotonda i due numeri alle decine, poi calcola: 48 + 33 diventa 50 + 30 = 80.';
+
+  @override
+  String get lessonEstimateSubTensTitle => 'Stimare differenze: decine';
+
+  @override
+  String get lessonEstimateSubTensDesc =>
+      'Prima arrotonda i due numeri alle decine, poi sottrai: 82 − 39 diventa 80 − 40 = 40.';
+
+  @override
+  String get lessonEstimateAddHundredsTitle => 'Stimare somme: centinaia';
+
+  @override
+  String get lessonEstimateAddHundredsDesc =>
+      'Prima arrotonda i due numeri alle centinaia, poi calcola: 398 + 205 diventa 400 + 200 = 600.';
+
+  @override
+  String get lessonEstimateSubHundredsTitle => 'Stimare differenze: centinaia';
+
+  @override
+  String get lessonEstimateSubHundredsDesc =>
+      'Prima arrotonda i due numeri alle centinaia, poi sottrai: 712 − 289 diventa 700 − 300 = 400.';
+
+  @override
+  String get lessonAdd10000CarryDesc =>
+      '4738 + 2456: numeri di quattro cifre con il riporto. Comincia dalle unità e non dimenticare il riporto.';
+
+  @override
+  String get lessonSub10000BorrowDesc =>
+      '6325 − 2748: sottrazioni a quattro cifre con il cambio. Se un posto non basta, cambia quello accanto.';
+
+  @override
+  String get lessonSquareNumbersTitle => 'I quadrati';
+
+  @override
+  String get lessonSquareNumbersDesc =>
+      'Un numero per se stesso: da 2 × 2 a 20 × 20. Escono tutti prima che uno si ripeta.';
+
+  @override
+  String get lessonSpanMinutesTitle => 'I minuti in mezzo';
+
+  @override
+  String get lessonSpanMinutesDesc =>
+      'Quanti minuti ci sono tra due orari? Conta prima fino all’ora esatta, poi continua.';
+
+  @override
+  String get lessonSpanHoursTitle => 'Quanto dura?';
+
+  @override
+  String get lessonSpanHoursDesc =>
+      'Da un orario all’altro: scrivi le ore e i minuti. Passa dall’ora esatta.';
+
+  @override
+  String get lessonSpanEndTitle => 'Quando finisce?';
+
+  @override
+  String get lessonSpanEndDesc =>
+      'Conosci l’inizio e la durata. Quando finisce? Aggiungi prima le ore, poi i minuti.';
+
+  @override
+  String get lessonLengthMCmTitle => 'Metri e centimetri';
+
+  @override
+  String get lessonLengthMCmDesc =>
+      '1 m = 100 cm. Converti nei due sensi. Attenzione: 3 m 5 cm sono 305 cm, non 35 cm.';
+
+  @override
+  String get lessonLengthCmMmTitle => 'Centimetri e millimetri';
+
+  @override
+  String get lessonLengthCmMmDesc =>
+      '1 cm = 10 mm. Converti nei due sensi: 4 cm 7 mm sono 47 mm.';
+
+  @override
+  String get lessonLengthKmMTitle => 'Chilometri e metri';
+
+  @override
+  String get lessonLengthKmMDesc =>
+      '1 km = 1000 m. Converti nei due sensi. Attenzione: 2 km 50 m sono 2050 m.';
+
+  @override
+  String get lessonLengthMixedTitle => 'Lunghezze miste';
+
+  @override
+  String get lessonLengthMixedDesc =>
+      'mm, cm, m e km mescolati. Pensa prima a quante unità piccole fanno una grande.';
+
+  @override
+  String get lessonWeightKgGTitle => 'Chilogrammi e grammi';
+
+  @override
+  String get lessonWeightKgGDesc =>
+      '1 kg = 1000 g. Converti nei due sensi. Attenzione: 1 kg 8 g sono 1008 g.';
+
+  @override
+  String get lessonWeightTKgTitle => 'Tonnellate e chilogrammi';
+
+  @override
+  String get lessonWeightTKgDesc =>
+      '1 t = 1000 kg. Converti nei due sensi: 3 t 40 kg sono 3040 kg.';
+
+  @override
+  String get taskQuestionRoundTens => 'Arrotonda alle decine.';
+
+  @override
+  String get taskQuestionRoundHundreds => 'Arrotonda alle centinaia.';
+
+  @override
+  String get taskQuestionEstimateTens =>
+      'Arrotonda i due numeri alle decine, poi calcola.';
+
+  @override
+  String get taskQuestionEstimateHundreds =>
+      'Arrotonda i due numeri alle centinaia, poi calcola.';
+
+  @override
+  String get taskNoteTens => 'alle decine';
+
+  @override
+  String get taskNoteHundreds => 'alle centinaia';
+
+  @override
+  String get taskQuestionSpanMinutes => 'Quanti minuti?';
+
+  @override
+  String get taskQuestionSpanHours => 'Quanto dura?';
+
+  @override
+  String get taskQuestionSpanEnd => 'Quando finisce?';
+
+  @override
+  String taskSpanFromTo(String from, String to) {
+    return 'Dalle $from alle $to';
+  }
+
+  @override
+  String taskSpanStart(String from) {
+    return 'Inizio $from';
+  }
+
+  @override
+  String taskSpanDuration(String duration) {
+    return 'Durata $duration';
+  }
+
+  @override
+  String hintRoundBetween(int number, int low, int high) {
+    return '$number è tra $low e $high. Quale è più vicino?';
+  }
+
+  @override
+  String hintRoundHalfway(int number, int low, int high) {
+    return '$number è esattamente a metà tra $low e $high. Allora si arrotonda per eccesso.';
+  }
+
+  @override
+  String hintConvertSplit(String unit, String total, String big, String small) {
+    return 'Quante volte $unit sta in $total? Tanti sono i $big. Il resto rimane in $small.';
+  }
 }

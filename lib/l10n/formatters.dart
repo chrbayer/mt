@@ -15,6 +15,7 @@ import 'package:intl/intl.dart';
 
 import '../domain/assignment.dart';
 import '../domain/practice_limit.dart';
+import '../domain/units.dart';
 import 'l10n.dart';
 
 /// The decimal separator of the language: `,` in German, `.` in English.
@@ -94,6 +95,22 @@ String formatRemaining(AppLocalizations l10n, Duration left) =>
 String formatEuro(AppLocalizations l10n, int cents) => l10n.moneyAmount(
     '${cents ~/ 100}${_decimalSeparator(l10n)}'
     '${(cents % 100).toString().padLeft(2, '0')}');
+
+/// A minute of the day as `HH:mm`. Always 24 hours, in every language: the
+/// answer is typed this way, and "3:00 PM" would leave the hour open.
+String formatDigitalTime(int minuteOfDay) =>
+    '${'${minuteOfDay ~/ 60}'.padLeft(2, '0')}:'
+    '${'${minuteOfDay % 60}'.padLeft(2, '0')}';
+
+/// The length of a time span: `40 min`, `1 h 40 min`, `3 h`.
+String formatSpan(AppLocalizations l10n, int minutes) =>
+    minutes >= 60 && minutes % 60 == 0
+        ? '${minutes ~/ 60} h'
+        : formatTotalTime(l10n, minutes * 60000);
+
+/// An amount in one or two units: `4 km`, `3 m 45 cm`.
+String formatQuantity(UnitPair pair, int big, int small) =>
+    small == 0 ? '$big ${pair.big}' : '$big ${pair.big} $small ${pair.small}';
 
 /// A single coin or note, the way it is stamped on it: `50 ct`, `2 €`.
 String formatPiece(AppLocalizations l10n, int cents) => cents < 100

@@ -1,0 +1,3 @@
+Novità: Arrotondare e stimare, Lunghezze e pesi. Inoltre le durate (quanto dura, quando finisce), i quadrati e più e meno con il cambio fino a 10000.
+
+Le nuove aree compaiono ai bambini che hanno già un’area vicina. Si può cambiare nell’area genitori.

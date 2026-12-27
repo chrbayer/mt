@@ -5,6 +5,8 @@
 /// updates even if the catalog order changes.
 library;
 
+import 'units.dart';
+
 /// The section a lesson belongs to on the lesson screen.
 ///
 /// The first four are number ranges. The last two group by operation instead:
@@ -17,6 +19,9 @@ enum LessonGroup {
   upTo100,
   upTo1000,
 
+  /// Rounding to tens and hundreds, and estimating with the rounded numbers.
+  rounding,
+
   /// Working with thousands, but not with arbitrary four-digit numbers: whole
   /// thousands and whole hundreds, a placeholder among them, the places by
   /// name, and adding without crossing. Everything stays below 10000.
@@ -25,6 +30,9 @@ enum LessonGroup {
   reverseTimesTables,
   timesAndDivision,
   everyday,
+
+  /// Converting lengths and weights.
+  measures,
 }
 
 /// The arithmetic operation of a lesson. [mixed] means each generated task
@@ -121,6 +129,24 @@ enum TaskForm {
   /// read forwards, and the counts go past nine on purpose: twelve tens are
   /// a hundred and twenty, and that is the whole point of the exercise.
   placeValue,
+
+  /// `347 ≈ ?` - round a number to tens or hundreds.
+  rounding,
+
+  /// `398 + 205 ≈ ?` - round both numbers first, then calculate.
+  estimate,
+
+  /// "Von 14:15 bis 15:00" - how many minutes.
+  spanMinutes,
+
+  /// The same across hours: two answers, hours and minutes.
+  spanHours,
+
+  /// A start and a duration: when is it over.
+  spanEnd,
+
+  /// "3 m 45 cm = ? cm" and back again.
+  convert,
 }
 
 /// Immutable description of one lesson. Lessons are defined as compile-time
@@ -172,6 +198,21 @@ class LessonSpec {
   /// the lesson draws freely.
   final int roundTo;
 
+  /// The place a [TaskForm.rounding] or [TaskForm.estimate] lesson rounds
+  /// to: 10 or 100. Zero where every task names its own.
+  final int roundPlace;
+
+  /// Square numbers only: the pool is `2 · 2` to `20 · 20` and is drilled as
+  /// a whole, like the spoken times.
+  final bool squares;
+
+  /// The units a [TaskForm.convert] lesson drills. Null mixes the three
+  /// lengths.
+  final UnitPair? unitPair;
+
+  /// A target time the factors of [targetMsPerTask] cannot express.
+  final int? targetOverrideMs;
+
   /// Whether this lesson is measured and ranked.
   ///
   /// The first steps are not: no clock, no leaderboard, and the stars are for
@@ -192,6 +233,10 @@ class LessonSpec {
     this.scale = FactorScale.table,
     this.minuteStep = 0,
     this.clock24 = false,
+    this.roundPlace = 0,
+    this.squares = false,
+    this.unitPair,
+    this.targetOverrideMs,
     this.scored = true,
     this.arrangement = PictureArrangement.row,
     this.showCounts = false,
@@ -210,6 +255,8 @@ class LessonSpec {
   /// already include what a mistake costs.
   int get targetMsPerTask {
     if (!scored) return 0;
+    final fixed = targetOverrideMs;
+    if (fixed != null) return fixed;
 
     final base = switch (group) {
       // Not timed; handled by the guard above, listed for completeness.
@@ -218,6 +265,8 @@ class LessonSpec {
       LessonGroup.upTo20 => 4000,
       LessonGroup.upTo100 => 6000,
       LessonGroup.upTo1000 => 9000,
+      // One number to look at and one place to decide.
+      LessonGroup.rounding => 5000,
       // Four-digit numbers, but the lessons here lean on whole thousands and
       // hundreds rather than on hard column arithmetic.
       LessonGroup.withThousands => 11000,
@@ -230,6 +279,7 @@ class LessonSpec {
       LessonGroup.timesAndDivision => 7000,
       // Reading a dial or a price tag takes longer than reading two numbers.
       LessonGroup.everyday => 8000,
+      LessonGroup.measures => 8000,
     };
 
     final byForm = switch (form) {
@@ -249,6 +299,15 @@ class LessonSpec {
       // Up to four parts to put together, and the ones above nine have to be
       // carried over into the next place.
       TaskForm.placeValue => 1.2,
+      // Having to look up which place a task means costs a moment.
+      TaskForm.rounding => roundPlace == 0 ? 1.2 : 1.0,
+      // Two roundings and then the calculation; in tens there are more
+      // digits left over to calculate with.
+      TaskForm.estimate => roundPlace == 10 ? 2.0 : 1.6,
+      TaskForm.spanMinutes => 1.5,
+      TaskForm.spanHours || TaskForm.spanEnd => 2.0,
+      // Mixed lengths: first find out which factor applies.
+      TaskForm.convert => unitPair == null ? 1.25 : 1.0,
       _ => 1.0,
     };
 
@@ -523,6 +582,14 @@ const _timesAndDivisionLessons = [
     carry: CarryMode.any,
     form: TaskForm.chain,
   ),
+  LessonSpec(
+    id: 'square_numbers',
+    group: LessonGroup.timesAndDivision,
+    op: ArithmeticOp.mul,
+    carry: CarryMode.any,
+    form: TaskForm.result,
+    squares: true,
+  ),
 ];
 
 /// The gentlest group: counting, recognising dice patterns, comparing
@@ -711,6 +778,143 @@ const _everydayLessons = [
     carry: CarryMode.any,
     form: TaskForm.change,
   ),
+  // Time spans, all within one day.
+  LessonSpec(
+    id: 'span_minutes',
+    group: LessonGroup.everyday,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.spanMinutes,
+  ),
+  LessonSpec(
+    id: 'span_hours',
+    group: LessonGroup.everyday,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.spanHours,
+  ),
+  LessonSpec(
+    id: 'span_end',
+    group: LessonGroup.everyday,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.spanEnd,
+  ),
+];
+
+/// Rounding and estimating, with numbers below a thousand.
+///
+/// The ids `round_thousands`, `round_hundreds` and `round_gap` are older and
+/// mean something else: calculating with whole thousands and hundreds.
+const _roundingLessons = [
+  LessonSpec(
+    id: 'round_to_tens',
+    group: LessonGroup.rounding,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.rounding,
+    roundPlace: 10,
+  ),
+  LessonSpec(
+    id: 'round_to_hundreds',
+    group: LessonGroup.rounding,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.rounding,
+    roundPlace: 100,
+  ),
+  LessonSpec(
+    id: 'round_mixed',
+    group: LessonGroup.rounding,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.rounding,
+  ),
+  LessonSpec(
+    id: 'estimate_add_tens',
+    group: LessonGroup.rounding,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.estimate,
+    roundPlace: 10,
+  ),
+  LessonSpec(
+    id: 'estimate_sub_tens',
+    group: LessonGroup.rounding,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.any,
+    form: TaskForm.estimate,
+    roundPlace: 10,
+  ),
+  LessonSpec(
+    id: 'estimate_add_hundreds',
+    group: LessonGroup.rounding,
+    op: ArithmeticOp.add,
+    carry: CarryMode.any,
+    form: TaskForm.estimate,
+    roundPlace: 100,
+  ),
+  LessonSpec(
+    id: 'estimate_sub_hundreds',
+    group: LessonGroup.rounding,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.any,
+    form: TaskForm.estimate,
+    roundPlace: 100,
+  ),
+];
+
+/// Lengths and weights, converted in both directions. [ArithmeticOp.mulDiv]
+/// balances the two: multiplying goes to the small unit, dividing to the big
+/// one.
+const _measuresLessons = [
+  LessonSpec(
+    id: 'length_m_cm',
+    group: LessonGroup.measures,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPair: UnitPair.meterCentimeter,
+  ),
+  LessonSpec(
+    id: 'length_cm_mm',
+    group: LessonGroup.measures,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPair: UnitPair.centimeterMillimeter,
+  ),
+  LessonSpec(
+    id: 'length_km_m',
+    group: LessonGroup.measures,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPair: UnitPair.kilometerMeter,
+  ),
+  LessonSpec(
+    id: 'length_mixed',
+    group: LessonGroup.measures,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+  ),
+  LessonSpec(
+    id: 'weight_kg_g',
+    group: LessonGroup.measures,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPair: UnitPair.kilogramGram,
+  ),
+  LessonSpec(
+    id: 'weight_t_kg',
+    group: LessonGroup.measures,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPair: UnitPair.tonneKilogram,
+  ),
 ];
 
 /// Place value as a question, the small version: ones and tens only.
@@ -787,6 +991,23 @@ const _withThousandsLessons = [
     carry: CarryMode.none,
     form: TaskForm.result,
   ),
+  // Real column arithmetic: four digits and at least one crossing.
+  LessonSpec(
+    id: 'add_10000_carry',
+    group: LessonGroup.withThousands,
+    op: ArithmeticOp.add,
+    carry: CarryMode.required,
+    form: TaskForm.result,
+    targetOverrideMs: 15000,
+  ),
+  LessonSpec(
+    id: 'sub_10000_borrow',
+    group: LessonGroup.withThousands,
+    op: ArithmeticOp.sub,
+    carry: CarryMode.required,
+    form: TaskForm.result,
+    targetOverrideMs: 16000,
+  ),
 ];
 
 /// The full, fixed lesson catalog, ordered from the first steps up to 1000.
@@ -800,11 +1021,13 @@ final List<LessonSpec> lessonCatalog = List.unmodifiable([
   _placeValueTo100,
   ..._rangeGroup(LessonGroup.upTo1000, '1000'),
   _placeValueTo1000,
+  ..._roundingLessons,
   ..._withThousandsLessons,
   ..._timesTableLessons(),
   ..._reverseTimesTableLessons(),
   ..._timesAndDivisionLessons,
   ..._everydayLessons,
+  ..._measuresLessons,
 ]);
 
 /// Looks up a lesson by its stable id. Throws a [StateError] if unknown.

@@ -531,4 +531,83 @@ void main() {
     // Help costs nothing on top: the misses are counted as before.
     expect(controller.wrongAttempts, 4);
   });
+
+  group('time spans and conversions', () {
+    PracticeController run(String lesson, Task task) => PracticeController(
+          lesson: lessonById(lesson),
+          tasks: [task],
+          stopwatch: FakeStopwatch(),
+        );
+
+    void type(PracticeController controller, String digits) {
+      for (final digit in digits.split('')) {
+        controller.pressDigit(int.parse(digit));
+      }
+    }
+
+    test('an end time keeps its leading zero and takes two digits', () {
+      // 06:00 and five minutes: 06:05.
+      final controller = run(
+        'span_end',
+        const Task(a: 360, b: 5, op: Operation.add, form: TaskForm.spanEnd),
+      );
+      type(controller, '06');
+      expect(controller.input, '06');
+      expect(controller.pressDigit(1), isFalse);
+      controller.submit();
+      type(controller, '05');
+      expect(controller.secondInput, '05');
+      expect(controller.submit(), AnswerFeedback.correct);
+    });
+
+    test('the two boxes of an end time can be tapped', () {
+      final controller = run(
+        'span_end',
+        const Task(a: 855, b: 100, op: Operation.add, form: TaskForm.spanEnd),
+      );
+      expect(controller.canSelectField, isTrue);
+      controller.selectField(AnswerField.second);
+      type(controller, '55');
+      controller.submit();
+      type(controller, '15');
+      expect(controller.submit(), AnswerFeedback.correct);
+    });
+
+    test('no minutes left over is typed as 0', () {
+      final controller = run(
+        'span_hours',
+        const Task(a: 600, b: 180, op: Operation.add, form: TaskForm.spanHours),
+      );
+      type(controller, '3');
+      controller.submit();
+      type(controller, '0');
+      expect(controller.submit(), AnswerFeedback.correct);
+    });
+
+    test('a conversion into two units takes three digits behind', () {
+      final controller = run(
+        'length_km_m',
+        const Task(
+            a: 2, b: 350, c: 2, op: Operation.div, form: TaskForm.convert),
+      );
+      expect(controller.hasSecondField, isTrue);
+      type(controller, '2');
+      controller.submit();
+      type(controller, '350');
+      expect(controller.secondInput, '350');
+      expect(controller.submit(), AnswerFeedback.correct);
+    });
+
+    test('a conversion into the small unit takes four digits', () {
+      final controller = run(
+        'length_km_m',
+        const Task(
+            a: 2, b: 50, c: 2, op: Operation.mul, form: TaskForm.convert),
+      );
+      expect(controller.hasSecondField, isFalse);
+      type(controller, '2050');
+      expect(controller.input, '2050');
+      expect(controller.submit(), AnswerFeedback.correct);
+    });
+  });
 }

@@ -2098,4 +2098,196 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get hintBiggestPiece =>
       'Empieza por el billete o la moneda más grande que todavía quepa.';
+
+  @override
+  String get groupRounding => 'Redondear y estimar';
+
+  @override
+  String get groupMeasures => 'Longitud y peso';
+
+  @override
+  String get lessonRoundToTensTitle => 'Redondear a decenas';
+
+  @override
+  String get lessonRoundToTensDesc =>
+      'Para redondear a las decenas, mira las unidades. De 0 a 4 se redondea hacia abajo, de 5 a 9 hacia arriba: 347 pasa a ser 350.';
+
+  @override
+  String get lessonRoundToHundredsTitle => 'Redondear a centenas';
+
+  @override
+  String get lessonRoundToHundredsDesc =>
+      'Para redondear a las centenas, mira solo las decenas. De 0 a 4 se redondea hacia abajo, de 5 a 9 hacia arriba: 346 pasa a ser 300.';
+
+  @override
+  String get lessonRoundMixedTitle => 'Decenas o centenas';
+
+  @override
+  String get lessonRoundMixedDesc =>
+      'A veces a las decenas, a veces a las centenas: ¡lee bien! De 0 a 4 hacia abajo, de 5 a 9 hacia arriba.';
+
+  @override
+  String get lessonEstimateAddTensTitle => 'Estimar sumas: decenas';
+
+  @override
+  String get lessonEstimateAddTensDesc =>
+      'Primero redondea los dos números a las decenas y luego calcula: 48 + 33 pasa a ser 50 + 30 = 80.';
+
+  @override
+  String get lessonEstimateSubTensTitle => 'Estimar restas: decenas';
+
+  @override
+  String get lessonEstimateSubTensDesc =>
+      'Primero redondea los dos números a las decenas y luego resta: 82 − 39 pasa a ser 80 − 40 = 40.';
+
+  @override
+  String get lessonEstimateAddHundredsTitle => 'Estimar sumas: centenas';
+
+  @override
+  String get lessonEstimateAddHundredsDesc =>
+      'Primero redondea los dos números a las centenas y luego calcula: 398 + 205 pasa a ser 400 + 200 = 600.';
+
+  @override
+  String get lessonEstimateSubHundredsTitle => 'Estimar restas: centenas';
+
+  @override
+  String get lessonEstimateSubHundredsDesc =>
+      'Primero redondea los dos números a las centenas y luego resta: 712 − 289 pasa a ser 700 − 300 = 400.';
+
+  @override
+  String get lessonAdd10000CarryDesc =>
+      '4738 + 2456: números de cuatro cifras con llevadas. Empieza por las unidades y no olvides lo que llevas.';
+
+  @override
+  String get lessonSub10000BorrowDesc =>
+      '6325 − 2748: restar números de cuatro cifras con llevadas. Si una posición no alcanza, rompe la siguiente.';
+
+  @override
+  String get lessonSquareNumbersTitle => 'Cuadrados';
+
+  @override
+  String get lessonSquareNumbersDesc =>
+      'Un número multiplicado por sí mismo: de 2 · 2 a 20 · 20. Salen todos antes de que se repita alguno.';
+
+  @override
+  String get lessonSpanMinutesTitle => 'Minutos entre horas';
+
+  @override
+  String get lessonSpanMinutesDesc =>
+      '¿Cuántos minutos hay entre dos horas? Cuenta primero hasta la hora en punto y luego sigue.';
+
+  @override
+  String get lessonSpanHoursTitle => '¿Cuánto dura?';
+
+  @override
+  String get lessonSpanHoursDesc =>
+      'De una hora a otra: escribe las horas y los minutos. Pasa por la hora en punto.';
+
+  @override
+  String get lessonSpanEndTitle => '¿Cuándo termina?';
+
+  @override
+  String get lessonSpanEndDesc =>
+      'Sabes cuándo empieza y cuánto dura. ¿Cuándo termina? Suma primero las horas y luego los minutos.';
+
+  @override
+  String get lessonLengthMCmTitle => 'Metros y centímetros';
+
+  @override
+  String get lessonLengthMCmDesc =>
+      '1 m = 100 cm. Convierte en los dos sentidos. Cuidado: 3 m 5 cm son 305 cm, no 35 cm.';
+
+  @override
+  String get lessonLengthCmMmTitle => 'Centímetros y milímetros';
+
+  @override
+  String get lessonLengthCmMmDesc =>
+      '1 cm = 10 mm. Convierte en los dos sentidos: 4 cm 7 mm son 47 mm.';
+
+  @override
+  String get lessonLengthKmMTitle => 'Kilómetros y metros';
+
+  @override
+  String get lessonLengthKmMDesc =>
+      '1 km = 1000 m. Convierte en los dos sentidos. Cuidado: 2 km 50 m son 2050 m.';
+
+  @override
+  String get lessonLengthMixedTitle => 'Longitudes mezcladas';
+
+  @override
+  String get lessonLengthMixedDesc =>
+      'mm, cm, m y km mezclados. Piensa primero cuántas unidades pequeñas forman una grande.';
+
+  @override
+  String get lessonWeightKgGTitle => 'Kilogramos y gramos';
+
+  @override
+  String get lessonWeightKgGDesc =>
+      '1 kg = 1000 g. Convierte en los dos sentidos. Cuidado: 1 kg 8 g son 1008 g.';
+
+  @override
+  String get lessonWeightTKgTitle => 'Toneladas y kilogramos';
+
+  @override
+  String get lessonWeightTKgDesc =>
+      '1 t = 1000 kg. Convierte en los dos sentidos: 3 t 40 kg son 3040 kg.';
+
+  @override
+  String get taskQuestionRoundTens => 'Redondea a las decenas.';
+
+  @override
+  String get taskQuestionRoundHundreds => 'Redondea a las centenas.';
+
+  @override
+  String get taskQuestionEstimateTens =>
+      'Redondea los dos números a las decenas y luego calcula.';
+
+  @override
+  String get taskQuestionEstimateHundreds =>
+      'Redondea los dos números a las centenas y luego calcula.';
+
+  @override
+  String get taskNoteTens => 'a decenas';
+
+  @override
+  String get taskNoteHundreds => 'a centenas';
+
+  @override
+  String get taskQuestionSpanMinutes => '¿Cuántos minutos?';
+
+  @override
+  String get taskQuestionSpanHours => '¿Cuánto dura?';
+
+  @override
+  String get taskQuestionSpanEnd => '¿Cuándo termina?';
+
+  @override
+  String taskSpanFromTo(String from, String to) {
+    return 'De $from a $to';
+  }
+
+  @override
+  String taskSpanStart(String from) {
+    return 'Empieza $from';
+  }
+
+  @override
+  String taskSpanDuration(String duration) {
+    return 'Dura $duration';
+  }
+
+  @override
+  String hintRoundBetween(int number, int low, int high) {
+    return '$number está entre $low y $high. ¿Cuál está más cerca?';
+  }
+
+  @override
+  String hintRoundHalfway(int number, int low, int high) {
+    return '$number está justo en la mitad entre $low y $high. Entonces se redondea hacia arriba.';
+  }
+
+  @override
+  String hintConvertSplit(String unit, String total, String big, String small) {
+    return '¿Cuántas veces cabe $unit en $total? Esos son los $big. Lo que sobra queda en $small.';
+  }
 }

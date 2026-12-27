@@ -87,3 +87,14 @@ List<LessonSpec> assignableLessons({
         if (visible.contains(lesson.group) || alreadyChosen.contains(lesson.id))
           lesson
     ];
+
+/// The groups there were before rounding and measures were added, written the
+/// way `users.known_groups` stores them.
+///
+/// Literal and **never extended**: it stands for the catalogue a setting from
+/// that time was decided against. Writing the current [allGroupNames] for
+/// such a setting would mark every later group as known, and so switch it on
+/// for every child coming from an old version.
+const String groupNamesBeforeRounding =
+    'firstSteps,upTo10,upTo20,upTo100,upTo1000,withThousands,timesTables,'
+    'reverseTimesTables,timesAndDivision,everyday';

@@ -1,0 +1,3 @@
+New: Rounding and Estimating, and Length and Weight. Also time spans (how long, when it ends), square numbers, and plus and minus with regrouping up to 10000.
+
+The new areas appear for children who already have a neighbouring area. You can change this in the parent area.

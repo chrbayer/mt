@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../../domain/group_visibility.dart';
 import '../db/app_database.dart';
 
 /// Marker so an unrelated JSON file cannot be fed in by accident.
@@ -224,8 +225,10 @@ class BackupRepository {
                 // Missing in a backup from before the column existed. Empty
                 // reads as "every group is known", which is what that
                 // backup meant - restoring one must never hide a group the
-                // child could see when it was made.
-                knownGroups: Value(user['knownGroups'] as String? ?? ''),
+                // child could see when it was made. Those are the groups
+                // of that time, so later ones still count as new.
+                knownGroups: Value(user['knownGroups'] as String? ??
+                    groupNamesBeforeRounding),
                 reviewHardTasks:
                     Value(user['reviewHardTasks'] as bool? ?? true),
                 defaultTaskCount: Value(user['defaultTaskCount'] as int?),

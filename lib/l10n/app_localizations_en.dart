@@ -2094,4 +2094,196 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hintBiggestPiece =>
       'Start with the biggest note or coin that still fits.';
+
+  @override
+  String get groupRounding => 'Rounding and Estimating';
+
+  @override
+  String get groupMeasures => 'Length and Weight';
+
+  @override
+  String get lessonRoundToTensTitle => 'Nearest ten';
+
+  @override
+  String get lessonRoundToTensDesc =>
+      'To round to the nearest ten, look at the ones. 0 to 4 rounds down, 5 to 9 rounds up: 347 becomes 350.';
+
+  @override
+  String get lessonRoundToHundredsTitle => 'Nearest hundred';
+
+  @override
+  String get lessonRoundToHundredsDesc =>
+      'To round to the nearest hundred, look only at the tens. 0 to 4 rounds down, 5 to 9 rounds up: 346 becomes 300.';
+
+  @override
+  String get lessonRoundMixedTitle => 'Tens or hundreds';
+
+  @override
+  String get lessonRoundMixedDesc =>
+      'Sometimes to the nearest ten, sometimes to the nearest hundred – read carefully! 0 to 4 rounds down, 5 to 9 rounds up.';
+
+  @override
+  String get lessonEstimateAddTensTitle => 'Estimate sums: tens';
+
+  @override
+  String get lessonEstimateAddTensDesc =>
+      'First round both numbers to the nearest ten, then calculate: 48 + 33 becomes 50 + 30 = 80.';
+
+  @override
+  String get lessonEstimateSubTensTitle => 'Estimate differences: tens';
+
+  @override
+  String get lessonEstimateSubTensDesc =>
+      'First round both numbers to the nearest ten, then subtract: 82 − 39 becomes 80 − 40 = 40.';
+
+  @override
+  String get lessonEstimateAddHundredsTitle => 'Estimate sums: hundreds';
+
+  @override
+  String get lessonEstimateAddHundredsDesc =>
+      'First round both numbers to the nearest hundred, then calculate: 398 + 205 becomes 400 + 200 = 600.';
+
+  @override
+  String get lessonEstimateSubHundredsTitle => 'Estimate differences: hundreds';
+
+  @override
+  String get lessonEstimateSubHundredsDesc =>
+      'First round both numbers to the nearest hundred, then subtract: 712 − 289 becomes 700 − 300 = 400.';
+
+  @override
+  String get lessonAdd10000CarryDesc =>
+      '4738 + 2456: four-digit numbers with regrouping. Start with the ones and do not forget what you carry.';
+
+  @override
+  String get lessonSub10000BorrowDesc =>
+      '6325 − 2748: four-digit subtraction with regrouping. When a place is not enough, break up the next one.';
+
+  @override
+  String get lessonSquareNumbersTitle => 'Square numbers';
+
+  @override
+  String get lessonSquareNumbersDesc =>
+      'A number times itself: 2 × 2 up to 20 × 20. Every one comes up before any comes again.';
+
+  @override
+  String get lessonSpanMinutesTitle => 'Minutes between';
+
+  @override
+  String get lessonSpanMinutesDesc =>
+      'How many minutes are there between two times? First count up to the full hour, then go on.';
+
+  @override
+  String get lessonSpanHoursTitle => 'How long is it?';
+
+  @override
+  String get lessonSpanHoursDesc =>
+      'From one time to another: enter hours and minutes. Go by way of the full hour.';
+
+  @override
+  String get lessonSpanEndTitle => 'When does it end?';
+
+  @override
+  String get lessonSpanEndDesc =>
+      'You know the start and how long it takes. When is it over? Add the hours first, then the minutes.';
+
+  @override
+  String get lessonLengthMCmTitle => 'Metres and centimetres';
+
+  @override
+  String get lessonLengthMCmDesc =>
+      '1 m = 100 cm. Convert both ways. Careful: 3 m 5 cm is 305 cm, not 35 cm.';
+
+  @override
+  String get lessonLengthCmMmTitle => 'Centimetres and millimetres';
+
+  @override
+  String get lessonLengthCmMmDesc =>
+      '1 cm = 10 mm. Convert both ways: 4 cm 7 mm is 47 mm.';
+
+  @override
+  String get lessonLengthKmMTitle => 'Kilometres and metres';
+
+  @override
+  String get lessonLengthKmMDesc =>
+      '1 km = 1000 m. Convert both ways. Careful: 2 km 50 m is 2050 m.';
+
+  @override
+  String get lessonLengthMixedTitle => 'Mixed lengths';
+
+  @override
+  String get lessonLengthMixedDesc =>
+      'mm, cm, m and km all mixed up. First think how many small units make one big one.';
+
+  @override
+  String get lessonWeightKgGTitle => 'Kilograms and grams';
+
+  @override
+  String get lessonWeightKgGDesc =>
+      '1 kg = 1000 g. Convert both ways. Careful: 1 kg 8 g is 1008 g.';
+
+  @override
+  String get lessonWeightTKgTitle => 'Tonnes and kilograms';
+
+  @override
+  String get lessonWeightTKgDesc =>
+      '1 t = 1000 kg. Convert both ways: 3 t 40 kg is 3040 kg.';
+
+  @override
+  String get taskQuestionRoundTens => 'Round to the nearest ten.';
+
+  @override
+  String get taskQuestionRoundHundreds => 'Round to the nearest hundred.';
+
+  @override
+  String get taskQuestionEstimateTens =>
+      'Round both numbers to the nearest ten, then calculate.';
+
+  @override
+  String get taskQuestionEstimateHundreds =>
+      'Round both numbers to the nearest hundred, then calculate.';
+
+  @override
+  String get taskNoteTens => 'to tens';
+
+  @override
+  String get taskNoteHundreds => 'to hundreds';
+
+  @override
+  String get taskQuestionSpanMinutes => 'How many minutes?';
+
+  @override
+  String get taskQuestionSpanHours => 'How long does that take?';
+
+  @override
+  String get taskQuestionSpanEnd => 'When is it over?';
+
+  @override
+  String taskSpanFromTo(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String taskSpanStart(String from) {
+    return 'Start $from';
+  }
+
+  @override
+  String taskSpanDuration(String duration) {
+    return 'Takes $duration';
+  }
+
+  @override
+  String hintRoundBetween(int number, int low, int high) {
+    return '$number is between $low and $high. Which one is closer?';
+  }
+
+  @override
+  String hintRoundHalfway(int number, int low, int high) {
+    return '$number is exactly halfway between $low and $high. Then you round up.';
+  }
+
+  @override
+  String hintConvertSplit(String unit, String total, String big, String small) {
+    return 'How many times does $unit fit into $total? That many $big. What is left stays in $small.';
+  }
 }

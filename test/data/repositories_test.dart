@@ -137,8 +137,10 @@ void main() {
         LessonGroup.upTo10,
         LessonGroup.upTo20,
         LessonGroup.upTo100,
+        LessonGroup.rounding,
         LessonGroup.withThousands,
         LessonGroup.reverseTimesTables,
+        LessonGroup.measures,
       ]);
       expect(reloaded.shows(LessonGroup.timesTables), isFalse);
       // The setting belongs to one child only.
@@ -263,6 +265,11 @@ void main() {
       if (version < 15) {
         await before
             .customStatement('ALTER TABLE users DROP COLUMN known_groups');
+      } else {
+        // What a database of that time actually held: the ten groups there
+        // were.
+        await before.customStatement(
+            "UPDATE users SET known_groups = '$groupNamesBeforeRounding'");
       }
       if (version < 14) {
         // v13 hung an hour of day and a weekday on every assignment.
@@ -345,6 +352,25 @@ void main() {
       return file;
     }
 
+    test('a child at the beginning is not handed the new areas', () async {
+      // From before known_groups existed, with only the two first areas on.
+      final file = await databaseAtVersion(14);
+      final raw = AppDatabase(NativeDatabase(file));
+      final young = (await UserRepository(raw).allUsers()).single;
+      expect(young.visibleGroups, LessonGroup.values);
+      await (raw.update(raw.users)..where((u) => u.id.equals(young.id))).write(
+        UsersCompanion(
+          hiddenGroups: Value(groupNames(
+              groupsByName(groupNamesBeforeRounding).difference(
+                  {LessonGroup.firstSteps, LessonGroup.upTo10}))),
+        ),
+      );
+      final user = (await UserRepository(raw).allUsers()).single;
+      expect(user.visibleGroups,
+          [LessonGroup.firstSteps, LessonGroup.upTo10]);
+      await raw.close();
+    });
+
     for (final from in [
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     ]) {
@@ -370,10 +396,9 @@ void main() {
         expect(user.dailyLimitMinutes, isNull);
         // Nothing was ever filtered away, so nothing is.
         expect(user.filter, LessonFilter.all);
-        // Every group this version has was decided against the catalogue as
-        // it stands, so none of it counts as new - a migration must not
-        // change what a child is offered.
-        expect(user.known, LessonGroup.values.toSet());
+        // The setting was decided against the ten groups of its time; those
+        // added since still count as new, and follow the neighbour rule.
+        expect(user.known, groupsByName(groupNamesBeforeRounding));
         // The daily cap on scored runs is new too: nobody decided about it,
         // so this profile follows the app-wide setting.
         expect(user.scoredRunsPerLesson, isNull);

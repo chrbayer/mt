@@ -9,6 +9,7 @@ import 'package:mathe_trainer/data/repositories/session_repository.dart';
 import 'package:mathe_trainer/data/repositories/settings_repository.dart';
 import 'package:mathe_trainer/data/repositories/user_repository.dart';
 import 'package:mathe_trainer/domain/assignment.dart';
+import 'package:mathe_trainer/domain/group_visibility.dart';
 import 'package:mathe_trainer/domain/lesson.dart';
 import 'package:mathe_trainer/domain/task.dart';
 
@@ -239,9 +240,10 @@ void main() {
     // card until its deadline is the safe reading of that.
     expect(user.hideDoneAssignments, isFalse);
     // Nothing was recorded about which groups that backup's version knew, so
-    // it knew all of them: restoring an old backup must never take a group
-    // away from a child who could see it when the backup was made.
-    expect(user.known, isEmpty);
+    // it knew the ten there were: restoring an old backup must never take a
+    // group away from a child who could see it when the backup was made, and
+    // the areas added since follow the neighbour rule.
+    expect(user.known, groupsByName(groupNamesBeforeRounding));
     expect(user.visibleGroups, LessonGroup.values);
 
     // Those tasks really had only two operands, and that must survive an

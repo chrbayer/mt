@@ -3376,6 +3376,324 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Fang mit dem größten Schein oder der größten Münze an, die noch passt.'**
   String get hintBiggestPiece;
+
+  /// No description provided for @groupRounding.
+  ///
+  /// In de, this message translates to:
+  /// **'Runden und Überschlagen'**
+  String get groupRounding;
+
+  /// No description provided for @groupMeasures.
+  ///
+  /// In de, this message translates to:
+  /// **'Längen und Gewichte'**
+  String get groupMeasures;
+
+  /// No description provided for @lessonRoundToTensTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Zehner runden'**
+  String get lessonRoundToTensTitle;
+
+  /// No description provided for @lessonRoundToTensDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Runden auf Zehner schaust du auf die Einer. Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf: 347 wird 350.'**
+  String get lessonRoundToTensDesc;
+
+  /// No description provided for @lessonRoundToHundredsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Hunderter runden'**
+  String get lessonRoundToHundredsTitle;
+
+  /// No description provided for @lessonRoundToHundredsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Runden auf Hunderter schaust du nur auf die Zehner. Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf: 346 wird 300.'**
+  String get lessonRoundToHundredsDesc;
+
+  /// No description provided for @lessonRoundMixedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehner oder Hunderter'**
+  String get lessonRoundMixedTitle;
+
+  /// No description provided for @lessonRoundMixedDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Mal auf Zehner, mal auf Hunderter – lies genau! Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.'**
+  String get lessonRoundMixedDesc;
+
+  /// No description provided for @lessonEstimateAddTensTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus überschlagen: Zehner'**
+  String get lessonEstimateAddTensTitle;
+
+  /// No description provided for @lessonEstimateAddTensDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst beide Zahlen auf Zehner runden, dann rechnen: 48 + 33 wird zu 50 + 30 = 80.'**
+  String get lessonEstimateAddTensDesc;
+
+  /// No description provided for @lessonEstimateSubTensTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minus überschlagen: Zehner'**
+  String get lessonEstimateSubTensTitle;
+
+  /// No description provided for @lessonEstimateSubTensDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst beide Zahlen auf Zehner runden, dann abziehen: 82 − 39 wird zu 80 − 40 = 40.'**
+  String get lessonEstimateSubTensDesc;
+
+  /// No description provided for @lessonEstimateAddHundredsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus überschlagen: Hunderter'**
+  String get lessonEstimateAddHundredsTitle;
+
+  /// No description provided for @lessonEstimateAddHundredsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst beide Zahlen auf Hunderter runden, dann rechnen: 398 + 205 wird zu 400 + 200 = 600.'**
+  String get lessonEstimateAddHundredsDesc;
+
+  /// No description provided for @lessonEstimateSubHundredsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minus überschlagen: Hunderter'**
+  String get lessonEstimateSubHundredsTitle;
+
+  /// No description provided for @lessonEstimateSubHundredsDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst beide Zahlen auf Hunderter runden, dann abziehen: 712 − 289 wird zu 700 − 300 = 400.'**
+  String get lessonEstimateSubHundredsDesc;
+
+  /// No description provided for @lessonAdd10000CarryDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'4738 + 2456: vierstellig rechnen mit Übergang. Fang bei den Einern an und vergiss den Übertrag nicht.'**
+  String get lessonAdd10000CarryDesc;
+
+  /// No description provided for @lessonSub10000BorrowDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'6325 − 2748: vierstellig abziehen mit Übergang. Reicht eine Stelle nicht, löst du die nächste auf.'**
+  String get lessonSub10000BorrowDesc;
+
+  /// No description provided for @lessonSquareNumbersTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Quadratzahlen'**
+  String get lessonSquareNumbersTitle;
+
+  /// No description provided for @lessonSquareNumbersDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Zahl mal sich selbst: 2 · 2 bis 20 · 20. Alle kommen dran, bevor sich eine wiederholt.'**
+  String get lessonSquareNumbersDesc;
+
+  /// No description provided for @lessonSpanMinutesTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minuten dazwischen'**
+  String get lessonSpanMinutesTitle;
+
+  /// No description provided for @lessonSpanMinutesDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Minuten liegen zwischen zwei Uhrzeiten? Rechne erst bis zur vollen Stunde, dann weiter.'**
+  String get lessonSpanMinutesDesc;
+
+  /// No description provided for @lessonSpanHoursTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie lange dauert es?'**
+  String get lessonSpanHoursTitle;
+
+  /// No description provided for @lessonSpanHoursDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Von einer Uhrzeit zur anderen: Gib Stunden und Minuten ein. Rechne über die volle Stunde.'**
+  String get lessonSpanHoursDesc;
+
+  /// No description provided for @lessonSpanEndTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wann ist Schluss?'**
+  String get lessonSpanEndTitle;
+
+  /// No description provided for @lessonSpanEndDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Du kennst den Beginn und die Dauer. Wann ist es zu Ende? Erst die Stunden dazu, dann die Minuten.'**
+  String get lessonSpanEndDesc;
+
+  /// No description provided for @lessonLengthMCmTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Meter und Zentimeter'**
+  String get lessonLengthMCmTitle;
+
+  /// No description provided for @lessonLengthMCmDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'1 m = 100 cm. Rechne in beide Richtungen um. Achtung: 3 m 5 cm sind 305 cm, nicht 35 cm.'**
+  String get lessonLengthMCmDesc;
+
+  /// No description provided for @lessonLengthCmMmTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zentimeter und Millimeter'**
+  String get lessonLengthCmMmTitle;
+
+  /// No description provided for @lessonLengthCmMmDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'1 cm = 10 mm. Rechne in beide Richtungen um: 4 cm 7 mm sind 47 mm.'**
+  String get lessonLengthCmMmDesc;
+
+  /// No description provided for @lessonLengthKmMTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kilometer und Meter'**
+  String get lessonLengthKmMTitle;
+
+  /// No description provided for @lessonLengthKmMDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'1 km = 1000 m. Rechne in beide Richtungen um. Achtung: 2 km 50 m sind 2050 m.'**
+  String get lessonLengthKmMDesc;
+
+  /// No description provided for @lessonLengthMixedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Längen gemischt'**
+  String get lessonLengthMixedTitle;
+
+  /// No description provided for @lessonLengthMixedDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'mm, cm, m und km durcheinander. Überlege zuerst, wie viele kleine in eine große Einheit passen.'**
+  String get lessonLengthMixedDesc;
+
+  /// No description provided for @lessonWeightKgGTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kilogramm und Gramm'**
+  String get lessonWeightKgGTitle;
+
+  /// No description provided for @lessonWeightKgGDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'1 kg = 1000 g. Rechne in beide Richtungen um. Achtung: 1 kg 8 g sind 1008 g.'**
+  String get lessonWeightKgGDesc;
+
+  /// No description provided for @lessonWeightTKgTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tonnen und Kilogramm'**
+  String get lessonWeightTKgTitle;
+
+  /// No description provided for @lessonWeightTKgDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'1 t = 1000 kg. Rechne in beide Richtungen um: 3 t 40 kg sind 3040 kg.'**
+  String get lessonWeightTKgDesc;
+
+  /// No description provided for @taskQuestionRoundTens.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde auf Zehner.'**
+  String get taskQuestionRoundTens;
+
+  /// No description provided for @taskQuestionRoundHundreds.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde auf Hunderter.'**
+  String get taskQuestionRoundHundreds;
+
+  /// No description provided for @taskQuestionEstimateTens.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde beide Zahlen auf Zehner und rechne dann.'**
+  String get taskQuestionEstimateTens;
+
+  /// No description provided for @taskQuestionEstimateHundreds.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde beide Zahlen auf Hunderter und rechne dann.'**
+  String get taskQuestionEstimateHundreds;
+
+  /// No description provided for @taskNoteTens.
+  ///
+  /// In de, this message translates to:
+  /// **'auf Zehner'**
+  String get taskNoteTens;
+
+  /// No description provided for @taskNoteHundreds.
+  ///
+  /// In de, this message translates to:
+  /// **'auf Hunderter'**
+  String get taskNoteHundreds;
+
+  /// No description provided for @taskQuestionSpanMinutes.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele Minuten?'**
+  String get taskQuestionSpanMinutes;
+
+  /// No description provided for @taskQuestionSpanHours.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie lange dauert das?'**
+  String get taskQuestionSpanHours;
+
+  /// No description provided for @taskQuestionSpanEnd.
+  ///
+  /// In de, this message translates to:
+  /// **'Wann ist es zu Ende?'**
+  String get taskQuestionSpanEnd;
+
+  /// Two times of day, always 24-hour HH:mm in every language (never AM/PM): the answer is typed that way.
+  ///
+  /// In de, this message translates to:
+  /// **'Von {from} bis {to}'**
+  String taskSpanFromTo(String from, String to);
+
+  /// Start time of an activity, 24-hour HH:mm in every language (never AM/PM).
+  ///
+  /// In de, this message translates to:
+  /// **'Beginn {from}'**
+  String taskSpanStart(String from);
+
+  /// How long an activity takes, e.g. "1 h 40 min". Shown under the start time (24-hour, never AM/PM).
+  ///
+  /// In de, this message translates to:
+  /// **'Dauer {duration}'**
+  String taskSpanDuration(String duration);
+
+  /// Tip for rounding a number: the two neighbouring tens or hundreds.
+  ///
+  /// In de, this message translates to:
+  /// **'{number} liegt zwischen {low} und {high}. Welche Zahl ist näher?'**
+  String hintRoundBetween(int number, int low, int high);
+
+  /// Tip for rounding when the number is exactly in the middle.
+  ///
+  /// In de, this message translates to:
+  /// **'{number} liegt genau in der Mitte zwischen {low} und {high}. Dann wird aufgerundet.'**
+  String hintRoundHalfway(int number, int low, int high);
+
+  /// Tip for converting into two units; unit is e.g. "100 cm", total "345 cm", big "m", small "cm". Must not give away the answer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie oft passen {unit} ganz in {total}? So viele {big} sind es. Der Rest bleibt in {small}.'**
+  String hintConvertSplit(String unit, String total, String big, String small);
 }
 
 class _AppLocalizationsDelegate

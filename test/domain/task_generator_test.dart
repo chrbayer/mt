@@ -19,6 +19,9 @@ bool tensCarry(Task t) => (t.a ~/ 10) % 10 + (t.b ~/ 10) % 10 >= 10;
 bool onesBorrow(Task t) => t.a % 10 < t.b % 10;
 bool tensBorrow(Task t) => (t.a ~/ 10) % 10 < (t.b ~/ 10) % 10;
 
+bool hundredsCarry(Task t) => (t.a ~/ 100) % 10 + (t.b ~/ 100) % 10 >= 10;
+bool hundredsBorrow(Task t) => (t.a ~/ 100) % 10 < (t.b ~/ 100) % 10;
+
 /// How many different calculations a lesson can actually produce.
 ///
 /// Some pools are tiny by nature, and no amount of shuffling can space out
@@ -67,6 +70,10 @@ void main() {
                     LessonGroup.timesAndDivision => 999,
                     // Money is held in cents, so the numbers are the biggest of all.
                     LessonGroup.everyday => 2000,
+                    // A number of up to 999 may round up to a thousand.
+                    LessonGroup.rounding => 1000,
+                    // Converted amounts have four digits at most.
+                    LessonGroup.measures => 9999,
                   };
             // A pair lesson asks in both directions and a clock reads minute
             // zero, so those allow 0. Everywhere else 1 is the smallest.
@@ -78,7 +85,9 @@ void main() {
                     // An amount to lay out has no second operand at all.
                     lesson.form == TaskForm.moneyCompose ||
                     // A place that is not named is a count of zero.
-                    lesson.form == TaskForm.placeValue
+                    lesson.form == TaskForm.placeValue ||
+                    // "4 km" has no metres behind it.
+                    lesson.form == TaskForm.convert
                 ? 0
                 : 1;
             for (final task in tasks) {
@@ -95,13 +104,20 @@ void main() {
 
       test('${lesson.id} respects its carry rule', () {
         if (lesson.carry == CarryMode.any) return;
-        final upTo1000 = lesson.group == LessonGroup.upTo1000;
+        final upTo1000 = lesson.group == LessonGroup.upTo1000 ||
+            lesson.group == LessonGroup.withThousands;
+        // Below ten thousand the hundreds can cross as well.
+        final upTo10000 = lesson.group == LessonGroup.withThousands;
         for (final seed in seeds) {
           final tasks = generateTasks(lesson: lesson, count: 50, seed: seed);
           for (final task in tasks) {
             final crosses = task.op == Operation.add
-                ? onesCarry(task) || (upTo1000 && tensCarry(task))
-                : onesBorrow(task) || (upTo1000 && tensBorrow(task));
+                ? onesCarry(task) ||
+                    (upTo1000 && tensCarry(task)) ||
+                    (upTo10000 && hundredsCarry(task))
+                : onesBorrow(task) ||
+                    (upTo1000 && tensBorrow(task)) ||
+                    (upTo10000 && hundredsBorrow(task));
             expect(
               crosses,
               lesson.carry == CarryMode.required,
@@ -172,6 +188,10 @@ void main() {
         // would leave it without tasks - the same exception the production
         // rule makes.
         if (lesson.roundTo > 0) return;
+        // A number to be rounded or converted is what it is: whether it is
+        // round says nothing about a shortcut.
+        if (lesson.group == LessonGroup.rounding) return;
+        if (lesson.group == LessonGroup.measures) return;
         // Round tens and the operand 1 are allowed, but a fifth of the run at
         // most - otherwise a small number range turns into a plus-one drill.
         for (final seed in seeds) {
@@ -1192,14 +1212,17 @@ void main() {
   });
 
   group('lesson catalog', () {
-    test('has 83 lessons in ten groups with unique ids', () {
-      expect(lessonCatalog, hasLength(83));
+    test('has 102 lessons in twelve groups with unique ids', () {
+      expect(lessonCatalog, hasLength(102));
+      expect(LessonGroup.values, hasLength(12));
+      expect(lessonsInGroup(LessonGroup.rounding), hasLength(7));
+      expect(lessonsInGroup(LessonGroup.measures), hasLength(6));
       expect(lessonsInGroup(LessonGroup.firstSteps), hasLength(12));
-      expect(lessonsInGroup(LessonGroup.everyday), hasLength(9));
+      expect(lessonsInGroup(LessonGroup.everyday), hasLength(12));
       // Nine rows of the times table plus a mixed one.
       expect(lessonsInGroup(LessonGroup.timesTables), hasLength(10));
       // The seven it always had, plus Punkt vor Strich.
-      expect(lessonsInGroup(LessonGroup.timesAndDivision), hasLength(8));
+      expect(lessonsInGroup(LessonGroup.timesAndDivision), hasLength(9));
       // Nine rows read backwards plus all of them mixed.
       expect(lessonsInGroup(LessonGroup.reverseTimesTables), hasLength(10));
       // Up to 10 nothing can cross the ten, so that group is shorter: the
@@ -1209,10 +1232,10 @@ void main() {
       expect(lessonsInGroup(LessonGroup.upTo100), hasLength(8));
       expect(lessonsInGroup(LessonGroup.upTo1000), hasLength(8));
       // Whole thousands, whole hundreds, a placeholder, the places by name,
-      // and adding without crossing.
-      expect(lessonsInGroup(LessonGroup.withThousands), hasLength(5));
+      // adding without crossing, and plus and minus with it.
+      expect(lessonsInGroup(LessonGroup.withThousands), hasLength(7));
       expect(lessonCatalog.first.id, 'count_pictures');
-      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(83));
+      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(102));
     });
 
     // The rule the numerals follow: a number belongs where an amount is meant

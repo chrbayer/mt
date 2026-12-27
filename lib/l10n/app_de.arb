@@ -1854,5 +1854,130 @@
   "hintReadClock": "Der kurze Zeiger zeigt die Stunde, der lange die Minuten. Jede Zahl sind fünf Minuten.",
   "hintReadClock24": "Kurzer Zeiger: Stunde. Langer Zeiger: Minuten, jede Zahl sind fünf. Nach 12 Uhr zählst du weiter: 13, 14, 15 …",
   "hintSayClock": "Beim langen Zeiger ist jede Zahl fünf Minuten. Überlege dann, welche Stunde man dabei nennt.",
-  "hintBiggestPiece": "Fang mit dem größten Schein oder der größten Münze an, die noch passt."
+  "hintBiggestPiece": "Fang mit dem größten Schein oder der größten Münze an, die noch passt.",
+  "groupRounding": "Runden und Überschlagen",
+  "groupMeasures": "Längen und Gewichte",
+  "lessonRoundToTensTitle": "Auf Zehner runden",
+  "lessonRoundToTensDesc": "Beim Runden auf Zehner schaust du auf die Einer. Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf: 347 wird 350.",
+  "lessonRoundToHundredsTitle": "Auf Hunderter runden",
+  "lessonRoundToHundredsDesc": "Beim Runden auf Hunderter schaust du nur auf die Zehner. Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf: 346 wird 300.",
+  "lessonRoundMixedTitle": "Zehner oder Hunderter",
+  "lessonRoundMixedDesc": "Mal auf Zehner, mal auf Hunderter – lies genau! Bei 0 bis 4 rundest du ab, bei 5 bis 9 auf.",
+  "lessonEstimateAddTensTitle": "Plus überschlagen: Zehner",
+  "lessonEstimateAddTensDesc": "Erst beide Zahlen auf Zehner runden, dann rechnen: 48 + 33 wird zu 50 + 30 = 80.",
+  "lessonEstimateSubTensTitle": "Minus überschlagen: Zehner",
+  "lessonEstimateSubTensDesc": "Erst beide Zahlen auf Zehner runden, dann abziehen: 82 − 39 wird zu 80 − 40 = 40.",
+  "lessonEstimateAddHundredsTitle": "Plus überschlagen: Hunderter",
+  "lessonEstimateAddHundredsDesc": "Erst beide Zahlen auf Hunderter runden, dann rechnen: 398 + 205 wird zu 400 + 200 = 600.",
+  "lessonEstimateSubHundredsTitle": "Minus überschlagen: Hunderter",
+  "lessonEstimateSubHundredsDesc": "Erst beide Zahlen auf Hunderter runden, dann abziehen: 712 − 289 wird zu 700 − 300 = 400.",
+  "lessonAdd10000CarryDesc": "4738 + 2456: vierstellig rechnen mit Übergang. Fang bei den Einern an und vergiss den Übertrag nicht.",
+  "lessonSub10000BorrowDesc": "6325 − 2748: vierstellig abziehen mit Übergang. Reicht eine Stelle nicht, löst du die nächste auf.",
+  "lessonSquareNumbersTitle": "Quadratzahlen",
+  "lessonSquareNumbersDesc": "Eine Zahl mal sich selbst: 2 · 2 bis 20 · 20. Alle kommen dran, bevor sich eine wiederholt.",
+  "lessonSpanMinutesTitle": "Minuten dazwischen",
+  "lessonSpanMinutesDesc": "Wie viele Minuten liegen zwischen zwei Uhrzeiten? Rechne erst bis zur vollen Stunde, dann weiter.",
+  "lessonSpanHoursTitle": "Wie lange dauert es?",
+  "lessonSpanHoursDesc": "Von einer Uhrzeit zur anderen: Gib Stunden und Minuten ein. Rechne über die volle Stunde.",
+  "lessonSpanEndTitle": "Wann ist Schluss?",
+  "lessonSpanEndDesc": "Du kennst den Beginn und die Dauer. Wann ist es zu Ende? Erst die Stunden dazu, dann die Minuten.",
+  "lessonLengthMCmTitle": "Meter und Zentimeter",
+  "lessonLengthMCmDesc": "1 m = 100 cm. Rechne in beide Richtungen um. Achtung: 3 m 5 cm sind 305 cm, nicht 35 cm.",
+  "lessonLengthCmMmTitle": "Zentimeter und Millimeter",
+  "lessonLengthCmMmDesc": "1 cm = 10 mm. Rechne in beide Richtungen um: 4 cm 7 mm sind 47 mm.",
+  "lessonLengthKmMTitle": "Kilometer und Meter",
+  "lessonLengthKmMDesc": "1 km = 1000 m. Rechne in beide Richtungen um. Achtung: 2 km 50 m sind 2050 m.",
+  "lessonLengthMixedTitle": "Längen gemischt",
+  "lessonLengthMixedDesc": "mm, cm, m und km durcheinander. Überlege zuerst, wie viele kleine in eine große Einheit passen.",
+  "lessonWeightKgGTitle": "Kilogramm und Gramm",
+  "lessonWeightKgGDesc": "1 kg = 1000 g. Rechne in beide Richtungen um. Achtung: 1 kg 8 g sind 1008 g.",
+  "lessonWeightTKgTitle": "Tonnen und Kilogramm",
+  "lessonWeightTKgDesc": "1 t = 1000 kg. Rechne in beide Richtungen um: 3 t 40 kg sind 3040 kg.",
+  "taskQuestionRoundTens": "Runde auf Zehner.",
+  "taskQuestionRoundHundreds": "Runde auf Hunderter.",
+  "taskQuestionEstimateTens": "Runde beide Zahlen auf Zehner und rechne dann.",
+  "taskQuestionEstimateHundreds": "Runde beide Zahlen auf Hunderter und rechne dann.",
+  "taskNoteTens": "auf Zehner",
+  "taskNoteHundreds": "auf Hunderter",
+  "taskQuestionSpanMinutes": "Wie viele Minuten?",
+  "taskQuestionSpanHours": "Wie lange dauert das?",
+  "taskQuestionSpanEnd": "Wann ist es zu Ende?",
+  "taskSpanFromTo": "Von {from} bis {to}",
+  "@taskSpanFromTo": {
+    "description": "Two times of day, always 24-hour HH:mm in every language (never AM/PM): the answer is typed that way.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "taskSpanStart": "Beginn {from}",
+  "@taskSpanStart": {
+    "description": "Start time of an activity, 24-hour HH:mm in every language (never AM/PM).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "taskSpanDuration": "Dauer {duration}",
+  "@taskSpanDuration": {
+    "description": "How long an activity takes, e.g. \"1 h 40 min\". Shown under the start time (24-hour, never AM/PM).",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "hintRoundBetween": "{number} liegt zwischen {low} und {high}. Welche Zahl ist näher?",
+  "@hintRoundBetween": {
+    "description": "Tip for rounding a number: the two neighbouring tens or hundreds.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "hintRoundHalfway": "{number} liegt genau in der Mitte zwischen {low} und {high}. Dann wird aufgerundet.",
+  "@hintRoundHalfway": {
+    "description": "Tip for rounding when the number is exactly in the middle.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "hintConvertSplit": "Wie oft passen {unit} ganz in {total}? So viele {big} sind es. Der Rest bleibt in {small}.",
+  "@hintConvertSplit": {
+    "description": "Tip for converting into two units; unit is e.g. \"100 cm\", total \"345 cm\", big \"m\", small \"cm\". Must not give away the answer.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "big": {
+        "type": "String"
+      },
+      "small": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -64,15 +64,19 @@ class TaskDisplay extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.displayLarge!;
     final twoBoxes = task.expectedSecond != null;
+    final statement = taskStatement(context.l10n, task);
+    // Short answers, or two of them side by side: the narrow box.
+    final narrow = task.form == TaskForm.money ||
+        task.form == TaskForm.clock ||
+        statement != null ||
+        (task.form == TaskForm.convert && twoBoxes);
     final box = _AnswerBox(
       input: input,
       feedback: feedback,
       // With one box there is nothing to point at, so it is never singled out.
       active: twoBoxes && activeField == AnswerField.primary,
       onTap: twoBoxes ? _select(AnswerField.primary) : null,
-      width: task.form == TaskForm.money || task.form == TaskForm.clock
-          ? 200
-          : 300,
+      width: narrow ? 200 : 300,
     );
 
     // The gentlest forms draw a picture and put the box beside it. Nothing is
@@ -254,12 +258,13 @@ class TaskDisplay extends StatelessWidget {
                       Text(part, style: style.copyWith(fontSize: 54)),
                   ],
                 )
-              else
+              else if (statement == null)
                 Text(taskPrefix(context.l10n, task), style: style),
               // The box is the next number in the row, so it stands at the
               // same distance as the numbers before it - a tighter gap made
               // it look stuck to the last one.
-              SizedBox(width: task.form == TaskForm.sequence ? 40 : 20),
+              if (statement == null)
+                SizedBox(width: task.form == TaskForm.sequence ? 40 : 20),
               box,
               if (task.suffix.isNotEmpty) ...[
                 const SizedBox(width: 20),
@@ -296,7 +301,20 @@ class TaskDisplay extends StatelessWidget {
     final question = clock24 && task.form == TaskForm.clock
         ? context.l10n.taskClock24Question
         : taskQuestion(context.l10n, task);
-    return _WithQuestion(question: question, child: row);
+    // A time span is told first and answered underneath.
+    final child = statement == null
+        ? row
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(statement,
+                  textAlign: TextAlign.center,
+                  style: style.copyWith(fontSize: 72)),
+              const SizedBox(height: 28),
+              row,
+            ],
+          );
+    return _WithQuestion(question: question, child: child);
   }
 
   /// The clock and the two boxes of a spoken time. The word box holds the

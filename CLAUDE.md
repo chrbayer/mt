@@ -132,6 +132,9 @@ diese eine Konstante anfassen.
 
 ## Lektionen
 
+Gruppen und Aufgabenformen, die 2.19.0 dazukamen, stehen weiter unten
+(„Runden und Überschlagen", „Zeitspannen", „Längen und Gewichte").
+
 Gespeicherte Durchgänge überleben den Katalog. Wo eine **gespeicherte** ID
 angezeigt wird — Übungsverlauf, Bestenlisten-Übersicht — gehört
 `lessonByIdOrNull` hin, nicht `lessonById`: eine Sicherung aus einer neueren
@@ -343,10 +346,13 @@ heißt „alles bekannt" — das ist es, was ein vor dieser Regel geschriebenes
 Profil sagt, und die einzig sichere Lesart: „nichts bekannt" hieße bei einer
 alten Sicherung, dem Kind den ganzen Katalog wegzunehmen.
 
-Die Migration auf v15 trägt bei allen vorhandenen Profilen den heutigen
-Katalog ein. Dadurch gilt heute keine Gruppe als neu, und **kein Kind sieht
-nach dem Update etwas anderes als vorher**; die Regel greift erst für das, was
-danach dazukommt.
+Die Migration auf v15 trägt bei allen vorhandenen Profilen die **zehn Gruppen
+von damals** ein (`groupNamesBeforeRounding`, wörtlich und nie erweitert), nicht
+den jeweils aktuellen Katalog. Mit dem aktuellen gälten später ergänzte Gruppen
+als entschieden und wären bei jedem eingeschaltet, der von einer alten Version
+kommt. Dieselbe Liste setzt das Einspielen einer Sicherung ein, die noch kein
+`knownGroups` kennt. So gilt 2.19.0 für „Runden und Überschlagen" und „Längen
+und Gewichte" die Nachbarregel.
 
 ## Welche Klasse?
 
@@ -1875,6 +1881,72 @@ Aussage.
 Die Zielzeit bekommt einen Abschlag: glatte Tausender sind das kleine
 Einmaleins mit drei Nullen dahinter, und ohne `byRound` würden sie gemessen
 wie echtes vierstelliges Rechnen.
+
+## Runden und Überschlagen
+
+Gerundet wird kaufmännisch (`roundHalfUp`). **Überschlagen heißt erst beide
+Zahlen runden, dann rechnen** — `340 + 340` auf Hunderter ist 600, nicht 700.
+Weil die Antwort an der Stelle hängt, muss sie **an der Aufgabe ablesbar**
+sein, auch dort, wo die Frage nicht steht: `renderTask` hängt „(auf Zehner)"
+an, die Kachel schreibt es darunter. Gespeichert: beim Runden die Zahl in `a`,
+die Stelle in `b`; beim Überschlagen die Stelle in `c`.
+
+Die Zahl ist nie schon ein Vielfaches der Stelle, und rund 40 % sind
+**Grenzfälle**: Einer 4 oder 5, bzw. 45 bis 51 hinter den Hundertern — darunter
+346 oder 448, die nur falsch rundet, wer zweimal rundet. Für Hunderter gibt es
+davon nur etwa siebzig Zahlen; ein langer Durchgang weist mehr davon als
+Wiederholung zurück, deshalb zielt der Generator dort etwas höher.
+
+Der Tipp beim Runden nennt **beide Nachbarn** und damit auch die Antwort —
+die eine Ausnahme von „kein Tipp enthält das Ergebnis": welcher der beiden es
+ist, ist die ganze Aufgabe.
+
+Die IDs `round_thousands`, `round_hundreds` und `round_gap` sind älter und
+meinen etwas anderes (Rechnen mit glatten Zahlen); die neuen heißen
+`round_to_tens`, `round_to_hundreds`, `round_mixed`.
+
+`add_10000_carry` und `sub_10000_borrow` behalten die vierstellige Zahl vorn
+(kein Tausch, wenn der zweite Operand dreistellig ist).
+
+## Quadratzahlen
+
+`LessonSpec.squares`: 2 · 2 bis 20 · 20 als **Vorrat** wie die Sprechweisen —
+erst alle neunzehn, dann wieder. Über die Naht zweier Blöcke hält derselbe
+Abstand wie sonst.
+
+## Zeitspannen
+
+Drei Formen (`spanMinutes`, `spanHours`, `spanEnd`), gespeichert als Beginn in
+Minuten seit Mitternacht (`a`) und Dauer in Minuten (`b`), alles zwischen 6 und
+22 Uhr in Fünf-Minuten-Schritten, die Hälfte über die volle Stunde. Uhrzeiten
+stehen **in jeder Sprache als HH:mm mit 24 Stunden**: die Antwort wird so
+getippt, und „3:00 PM" ließe die Stunde offen. Auf dem Bildschirm steht die
+Frage klein oben, Zeiten und Dauer groß darunter, darunter die Kästen. Das Ende
+wird wie eine Uhr eingegeben (führende Null, antippbare Felder). Der Tipp geht
+über die nächste volle Stunde und schließt nie den letzten Schritt
+(`SpanHint`); eine ganze Stunde wird dafür halbiert.
+
+## Längen und Gewichte
+
+`TaskForm.convert`: große Einheiten in `a`, kleine in `b`, das Paar als
+`UnitPair.code` in `c` — **Codes nie umnummerieren** (`domain/units.dart`).
+Die Richtung ist die Operation: `mul` fragt die kleine Einheit (ein Feld),
+`div` die große (zwei Felder, sobald etwas übrig bleibt, sonst eines). Die
+Lektionen sind `ArithmeticOp.mulDiv`, so dass beide Richtungen ausgewogen
+kommen. Die **Null in der Mitte** (3 m 5 cm = 305 cm) wird mit rund 40 % viel
+öfter gezogen als zufällig. Einheiten sind Zeichen und in allen Sprachen
+gleich, deshalb stehen sie in der Domäne und nicht in den ARB-Dateien.
+
+Beim Weg zurück mit Rest nennt der Tipp nur das Verhältnis und fragt, wie oft
+es hineinpasst: jeder Rechenschritt wäre schon eine der beiden Antworten.
+
+## Zielzeiten der Lektionen aus 2.19.0
+
+Runden 5 s (gemischt 6), Überschlagen Hunderter 8 und Zehner 10, Plus/Minus
+mit Übergang bis 10000 15/16 (`targetOverrideMs`, als Faktor nicht sinnvoll
+auszudrücken), Quadratzahlen 7, Minuten 12, Stunden und Ende 16, Umrechnen 8,
+gemischt 10. `target_time_test.dart` nagelt **jede** Lektion fest, die alten auf
+ihren Wert von vorher.
 
 ## Stellenwerte
 

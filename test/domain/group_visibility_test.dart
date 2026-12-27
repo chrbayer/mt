@@ -104,6 +104,41 @@ void main() {
   });
 
 
+  group('rounding and measures arriving', () {
+    final ten = groupsByName(groupNamesBeforeRounding);
+
+    test('the frozen list is the ten groups of that time', () {
+      expect(ten, hasLength(10));
+      expect(ten, isNot(contains(LessonGroup.rounding)));
+      expect(ten, isNot(contains(LessonGroup.measures)));
+    });
+
+    test('a child working up to 1000 gets rounding', () {
+      final visible = visibleGroups(
+        hidden: ten.difference({LessonGroup.upTo1000}),
+        known: ten,
+      );
+      expect(visible, contains(LessonGroup.rounding));
+      expect(visible, isNot(contains(LessonGroup.measures)));
+    });
+
+    test('a child at the beginning gets neither', () {
+      final visible = visibleGroups(
+        hidden: ten.difference({LessonGroup.firstSteps, LessonGroup.upTo10}),
+        known: ten,
+      );
+      expect(visible, [LessonGroup.firstSteps, LessonGroup.upTo10]);
+    });
+
+    test('measures come along with time and money', () {
+      final visible = visibleGroups(
+        hidden: ten.difference({LessonGroup.everyday}),
+        known: ten,
+      );
+      expect(visible, [LessonGroup.everyday, LessonGroup.measures]);
+    });
+  });
+
   group('lessons a parent can assign', () {
     test('only come from areas the child actually has', () {
       final offered = assignableLessons(

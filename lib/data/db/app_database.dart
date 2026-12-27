@@ -399,11 +399,14 @@ class AppDatabase extends _$AppDatabase {
           // a parent left switched on. Everything already here was decided
           // against the catalogue as it stands, so that is what it knows -
           // nobody's catalogue changes because of this migration.
+          // The list is the one of that time, frozen: today's catalogue
+          // would count the groups added since as decided, and switch them on
+          // for everybody.
           if (from < 15) {
             // Only where the v6 rebuild above did not already bring it along.
             if (from >= 6) await m.addColumn(users, users.knownGroups);
             await m.database.customStatement(
-              "UPDATE users SET known_groups = '$allGroupNames'",
+              "UPDATE users SET known_groups = '$groupNamesBeforeRounding'",
             );
           }
           // v18 lets a profile hide a met assignment card before its

@@ -1,0 +1,3 @@
+Nouveau : Arrondir et estimer, Longueurs et masses. Aussi les durées (combien de temps, quand ça finit), les carrés et les opérations avec retenue jusqu’à 10000.
+
+Les nouveaux domaines apparaissent chez les enfants qui ont déjà un domaine voisin. L’espace parents permet de le changer.

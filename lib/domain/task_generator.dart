@@ -6,6 +6,7 @@ import 'dart:math';
 import 'clock_speech.dart';
 import 'lesson.dart';
 import 'task.dart';
+import 'units.dart';
 
 /// Maximum share of tasks that may contain an "easy" operand - a multiple of
 /// ten, or a 1. Neither is excluded: `40 + 30` and `7 + 1` are real tasks, and
@@ -30,6 +31,8 @@ bool _isEasy(LessonSpec lesson, Task task) {
     case LessonGroup.timesAndDivision:
     case LessonGroup.everyday:
     case LessonGroup.firstSteps:
+    case LessonGroup.rounding:
+    case LessonGroup.measures:
       return false;
     case LessonGroup.upTo20:
     case LessonGroup.upTo100:
@@ -83,6 +86,9 @@ List<Task> generateTasks({
   }
   if (lesson.form == TaskForm.clockPhrase) {
     return _generateClockPhraseTasks(count, random, review);
+  }
+  if (lesson.squares) {
+    return _generateSquareTasks(count, random, review);
   }
 
   final operations = _operationSequence(lesson, count, random);
@@ -276,6 +282,44 @@ List<Task> _generateClockPhraseTasks(
   return List.unmodifiable(tasks.sublist(0, count));
 }
 
+/// Drill for the square numbers: `2 · 2` to `20 · 20` in shuffled blocks, so
+/// nothing comes a second time before all nineteen have been asked.
+List<Task> _generateSquareTasks(
+  int count,
+  Random random,
+  List<Task> review,
+) {
+  final hard = {
+    for (final task in review)
+      if (task.op == Operation.mul && task.a == task.b) task.a,
+  };
+
+  final tasks = <Task>[];
+  while (tasks.length < count) {
+    final block = [for (var n = 2; n <= 20; n++) n]..shuffle(random);
+    if (tasks.isEmpty && hard.isNotEmpty) {
+      _hardestFirst(block, hard.contains);
+    }
+    // Across the seam between two blocks, keep what was just asked out of
+    // the first places of the next one - the usual spacing of repeats.
+    for (var i = 0; i < _repeatWindow && tasks.isNotEmpty; i++) {
+      final recent = {
+        for (final task in tasks.skip(max(0, tasks.length - _repeatWindow + i)))
+          task.a,
+      };
+      final free = block.indexWhere((n) => !recent.contains(n), i);
+      final other = block[i];
+      block[i] = block[free];
+      block[free] = other;
+    }
+    for (final n in block) {
+      tasks.add(Task(a: n, b: n, op: Operation.mul, form: TaskForm.result));
+    }
+  }
+
+  return List.unmodifiable(tasks.sublist(0, count));
+}
+
 /// Moves everything [isHard] matches to the front of [block], keeping the
 /// shuffled order inside each half.
 ///
@@ -400,6 +444,24 @@ Task? _sample(LessonSpec lesson, Operation op, Random random) {
       // `op` here is whichever of mul/div the balanced sequence picked for
       // this task - _sampleChain decides where it sits in the term.
       return _sampleChain(op, random);
+    case TaskForm.rounding:
+      final place = lesson.roundPlace != 0
+          ? lesson.roundPlace
+          : (random.nextBool() ? 10 : 100);
+      return Task(
+        a: _numberToRound(random, place, smallest: place == 10 ? 11 : 50),
+        b: place,
+        op: Operation.add,
+        form: TaskForm.rounding,
+      );
+    case TaskForm.estimate:
+      return _sampleEstimate(lesson, op, random);
+    case TaskForm.spanMinutes:
+    case TaskForm.spanHours:
+    case TaskForm.spanEnd:
+      return _sampleSpan(lesson.form, random);
+    case TaskForm.convert:
+      return _sampleConversion(lesson, op, random);
     case TaskForm.result:
     case TaskForm.gap:
     case TaskForm.partner:
@@ -412,6 +474,124 @@ Task? _sample(LessonSpec lesson, Operation op, Random random) {
     Operation.div => _sampleQuotient(lesson, random),
     Operation.add || Operation.sub => _sampleSum(lesson, op, random),
   };
+}
+
+/// Share of the numbers to round that sit where the rule is put to the test.
+const double _borderShare = 0.4;
+
+/// A number to be rounded to [place], between [smallest] and [largest] and
+/// never already a multiple of the place.
+///
+/// The border cases: for tens a ones digit of 4 or 5; for hundreds 45 to 51
+/// behind the hundreds - the half itself and its neighbours, plus the numbers
+/// like 346 or 448 that only somebody rounding twice gets wrong.
+int _numberToRound(
+  Random random,
+  int place, {
+  required int smallest,
+  int largest = 999,
+}) {
+  bool isBorder(int tail) =>
+      place == 10 ? tail == 4 || tail == 5 : tail >= 45 && tail <= 51;
+
+  // Only some seventy numbers are border cases for hundreds, so a long run
+  // turns more of them away as repeats; aim a little higher to end up at the
+  // same share.
+  final border = random.nextDouble() <
+      (place == 10 ? _borderShare : _borderShare + 0.04);
+  while (true) {
+    final tail = _between(random, 1, place - 1);
+    if (isBorder(tail) != border) continue;
+    final n = place * _between(random, 0, largest ~/ place) + tail;
+    if (n >= smallest && n <= largest) return n;
+  }
+}
+
+/// Two numbers to round and then add or subtract.
+Task? _sampleEstimate(LessonSpec lesson, Operation op, Random random) {
+  final place = lesson.roundPlace;
+  int operand() => place == 10
+      ? _numberToRound(random, place, smallest: 11, largest: 899)
+      : _numberToRound(random, place, smallest: 101, largest: 949);
+
+  final a = operand();
+  final b = operand();
+  final (ra, rb) = (roundHalfUp(a, place), roundHalfUp(b, place));
+  if (op == Operation.add && ra + rb > 1000) return null;
+  if (op == Operation.sub && (a <= b || ra <= rb)) return null;
+  return Task(a: a, b: b, op: op, c: place, form: TaskForm.estimate);
+}
+
+/// The day the time spans stay within.
+const int _firstMinute = 6 * 60;
+const int _lastMinute = 22 * 60;
+
+/// A start and a duration in five-minute steps. In half of the tasks the
+/// minutes run past the full hour.
+Task? _sampleSpan(TaskForm form, Random random) {
+  final (shortest, longest) = switch (form) {
+    TaskForm.spanMinutes => (5, 55),
+    TaskForm.spanHours => (65, 355),
+    _ => (5, 235),
+  };
+  final cross = random.nextBool();
+  int duration;
+  // To cross, the duration needs at least ten minutes beyond whole hours.
+  do {
+    duration = 5 * _between(random, shortest ~/ 5, longest ~/ 5);
+  } while (cross && duration % 60 < 10);
+
+  final rest = duration % 60;
+  // Under an hour, a start on the full hour gives the answer away: "from
+  // 6:00 to 6:45" only has to be read.
+  final fromFullHour = duration > 60;
+  final minute = cross
+      ? 5 * _between(random, (60 - rest) ~/ 5 + 1, 11)
+      : 5 * _between(random, fromFullHour ? 0 : 1, min(11, (60 - rest) ~/ 5));
+  final start = 60 * _between(random, _firstMinute ~/ 60, 21) + minute;
+  if (start + duration > _lastMinute) return null;
+  return Task(a: start, b: duration, op: Operation.add, form: form);
+}
+
+/// A length or weight to convert. [op] is the direction.
+///
+/// The trap is a zero in the middle of the amount - "3 m 5 cm" is 305 cm, not
+/// 35 - so it is drawn far more often than chance would.
+Task _sampleConversion(LessonSpec lesson, Operation op, Random random) {
+  const lengths = [
+    UnitPair.meterCentimeter,
+    UnitPair.centimeterMillimeter,
+    UnitPair.kilometerMeter,
+  ];
+  final pair = lesson.unitPair ?? lengths[random.nextInt(lengths.length)];
+  final roll = random.nextDouble();
+  final pure = roll < 0.15;
+  final trap = !pure && roll < 0.55;
+
+  final int big;
+  final int small;
+  if (pair.factor == 10) {
+    // Millimetres have one digit; the zero in the middle comes from whole
+    // tens of centimetres: 30 cm 5 mm = 305 mm.
+    var n = trap ? 10 * _between(random, 1, 3) : _between(random, 1, 30);
+    if (!trap && !pure && n % 10 == 0) n--;
+    big = n;
+    small = pure ? 0 : _between(random, 1, 9);
+  } else {
+    big = _between(random, 1, 9);
+    small = pure
+        ? 0
+        : trap
+            ? _between(random, 1, pair.factor ~/ 10 - 1)
+            : _between(random, pair.factor ~/ 10, pair.factor - 1);
+  }
+  return Task(
+    a: big,
+    b: small,
+    op: op,
+    c: pair.code,
+    form: TaskForm.convert,
+  );
 }
 
 /// A time on the clock face. Hours run 1..12 as they are read aloud, minutes
@@ -741,6 +921,8 @@ Task? _sampleSum(LessonSpec lesson, Operation op, Random random) {
     case (LessonGroup.reverseTimesTables, _):
     case (LessonGroup.timesAndDivision, _):
     case (LessonGroup.everyday, _):
+    case (LessonGroup.rounding, _):
+    case (LessonGroup.measures, _):
       // Unreachable: those groups only ever ask for products and quotients,
       // and _sample dispatches those elsewhere.
       return null;
@@ -770,6 +952,13 @@ Task? _sampleSum(LessonSpec lesson, Operation op, Random random) {
       if (!crosses) return null;
     case CarryMode.any:
       break;
+  }
+
+  // Column arithmetic up to 10000 keeps the four-digit number in front.
+  if (lesson.group == LessonGroup.withThousands &&
+      lesson.carry == CarryMode.required &&
+      b < 1000) {
+    return Task(a: a, b: b, op: op, form: lesson.form);
   }
 
   // The ranges above draw the first operand from the wide end and the second

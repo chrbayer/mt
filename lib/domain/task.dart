@@ -3,6 +3,7 @@ library;
 
 import 'clock_speech.dart';
 import 'lesson.dart';
+import 'units.dart';
 
 /// The concrete operation of a generated task ([ArithmeticOp.mixed] is
 /// resolved to one of these when the task is created).
@@ -53,11 +54,25 @@ DayPart dayPartOf(int hour) => switch (hour) {
       _ => DayPart.evening,
     };
 
+/// [n] rounded to [place], a half going up - the rule taught in school.
+int roundHalfUp(int n, int place) => (n + place ~/ 2) ~/ place * place;
+
 /// One generated exercise.
 ///
 /// [a] and [b] are always the operands of the underlying calculation
 /// `a op b = result`, independent of how the task is presented. For
 /// [TaskForm.gap] the child sees `a op ? = result` and has to supply [b].
+///
+/// The newer forms keep their facts in the same fields, because those are
+/// all that is stored:
+///
+/// * [TaskForm.rounding]: [a] the number, [b] the place (10 or 100).
+/// * [TaskForm.estimate]: [a] [op] [b], [c] the place.
+/// * the time spans: [a] the start in minutes since midnight, [b] the
+///   duration in minutes.
+/// * [TaskForm.convert]: [a] big units and [b] small ones, [c] the
+///   [UnitPair.code]; [Operation.mul] asks for the small unit,
+///   [Operation.div] for the big one.
 class Task {
   final int a;
   final int b;
@@ -101,9 +116,27 @@ class Task {
         TaskForm.compare ||
         TaskForm.sequence ||
         TaskForm.quantityAdd ||
-        TaskForm.placeValue =>
+        TaskForm.placeValue ||
+        TaskForm.rounding ||
+        TaskForm.estimate ||
+        TaskForm.spanMinutes ||
+        TaskForm.spanHours ||
+        TaskForm.spanEnd ||
+        TaskForm.convert =>
           false,
       };
+
+  /// The units of a [TaskForm.convert] task.
+  UnitPair get unitPair => UnitPair.byCode(c!);
+
+  /// The whole amount of a [TaskForm.convert] task in its small unit.
+  int get smallAmount => a * unitPair.factor + b;
+
+  /// The place a rounding or estimating task rounds to.
+  int get place => form == TaskForm.estimate ? c! : b;
+
+  /// End of a time span, in minutes since midnight.
+  int get spanEndMinute => a + b;
 
   /// The four place-value counts, smallest first: ones, tens, hundreds,
   /// thousands. Zero means the place is not named at all.
@@ -185,6 +218,15 @@ class Task {
             10 * places[1] +
             100 * places[2] +
             1000 * places[3],
+        TaskForm.rounding => roundHalfUp(a, b),
+        // Always the rounded numbers: rounding the exact result instead can
+        // end up somewhere else.
+        TaskForm.estimate =>
+          _apply(op, roundHalfUp(a, c!), roundHalfUp(b, c!)),
+        TaskForm.spanMinutes => b,
+        TaskForm.spanHours => b ~/ 60,
+        TaskForm.spanEnd => spanEndMinute ~/ 60,
+        TaskForm.convert => op == Operation.mul ? smallAmount : a,
       };
 
   /// The second number to enter, for the forms that ask for two. Null for the
@@ -204,6 +246,13 @@ class Task {
         // German; the language decides.
         TaskForm.clockPhrase => namedHourIn(speech),
         TaskForm.moneyCompose => null,
+        TaskForm.spanHours => b % 60,
+        TaskForm.spanEnd => spanEndMinute % 60,
+        // Back to the big unit, something may be left in the small one.
+        TaskForm.convert => op == Operation.div && b > 0 ? b : null,
+        TaskForm.rounding ||
+        TaskForm.estimate ||
+        TaskForm.spanMinutes ||
         TaskForm.result ||
         TaskForm.gap ||
         TaskForm.partner ||
@@ -224,14 +273,23 @@ class Task {
   /// thousand, four for the lessons that work with thousands - and two for
   /// the time, because no hour and no minute has more.
   int get maxAnswerDigits => switch (form) {
-        TaskForm.clock || TaskForm.clockPhrase => 2,
+        TaskForm.clock ||
+        TaskForm.clockPhrase ||
+        TaskForm.spanMinutes ||
+        TaskForm.spanHours ||
+        TaskForm.spanEnd =>
+          2,
+        // Fixed, so the box does not tell whether the answer reaches 1000.
+        TaskForm.rounding || TaskForm.estimate => 4,
+        TaskForm.convert => op == Operation.mul ? 4 : 3,
         _ => expected > 999 ? 4 : 3,
       };
 
   /// Whether a leading zero stays in the box. A digital clock shows 14:05 and
   /// 15:00, so a child may type the time exactly like that; in a calculation
   /// "07" would only be a slip.
-  bool get keepsLeadingZero => form == TaskForm.clock;
+  bool get keepsLeadingZero =>
+      form == TaskForm.clock || form == TaskForm.spanEnd;
 
   /// U+2212 MINUS SIGN reads better than a hyphen at large font sizes. The
   /// multiplication dot and the colon are what German primary schools write.
@@ -251,6 +309,8 @@ class Task {
         // else says which one binds first, so the term has to stand there
         // and speak for itself.
         TaskForm.chain => '$a $opSymbol $b ${symbolOf(op2!)} $c =',
+        TaskForm.rounding => '$a ≈',
+        TaskForm.estimate => '$a $opSymbol $b ≈',
         // Amounts and place-value parts are written with words and a money
         // format, which belong to the language: see `taskPrefix` in l10n.
         // These all draw their own picture; there is nothing to write.
@@ -263,13 +323,24 @@ class Task {
         TaskForm.quantity ||
         TaskForm.dice ||
         TaskForm.compare ||
-        TaskForm.quantityAdd =>
+        TaskForm.quantityAdd ||
+        TaskForm.spanMinutes ||
+        TaskForm.spanHours ||
+        TaskForm.spanEnd ||
+        TaskForm.convert =>
           '',
       };
 
   /// Text shown right of the input box, empty when the box comes last. The
   /// remainder form has its own second box instead, drawn by the display.
-  String get suffix => form == TaskForm.gap ? '= $result' : '';
+  String get suffix => switch (form) {
+        TaskForm.gap => '= $result',
+        TaskForm.spanMinutes => 'min',
+        // With two answers the units stand between and behind the boxes.
+        TaskForm.convert when expectedSecond == null =>
+          op == Operation.mul ? unitPair.small : unitPair.big,
+        _ => '',
+      };
 
   /// The picture a counting or comparing task shows.
   ///
@@ -292,6 +363,17 @@ class Task {
     // Two tasks that name the same counts are the same task; c holds two of
     // the four, so it has to be part of the key.
     if (form == TaskForm.placeValue) return '$a:$b:$c:places';
+    if (form == TaskForm.rounding) return '$a:$b:round';
+    if (form == TaskForm.estimate) {
+      final (low, high) = op == Operation.add && a > b ? (b, a) : (a, b);
+      return '$low:$high:${op.name}:$c:estimate';
+    }
+    if (form == TaskForm.convert) return '$a:$b:$c:${op.name}:convert';
+    if (form == TaskForm.spanMinutes ||
+        form == TaskForm.spanHours ||
+        form == TaskForm.spanEnd) {
+      return '$a:$b:${form.name}';
+    }
     // Unlike `result`, the order here is exactly what is being drilled: `3 ·
     // 6 + 40` and `40 − 3 · 6` are different facts, not the same one shown
     // two ways.

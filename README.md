@@ -11,9 +11,10 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
 
 ## Was sie kann
 
-* **83 Lektionen** in zehn Gruppen (Erste Schritte / Bis 10 / Bis 20 /
-  Bis 100 / Bis 1000 / Mit Tausendern / Einmaleins / Einmaleins rückwärts /
-  Mal und Geteilt / Uhrzeit und Geld).
+* **102 Lektionen** in zwölf Gruppen (Erste Schritte / Bis 10 / Bis 20 /
+  Bis 100 / Bis 1000 / Runden und Überschlagen / Mit Tausendern / Einmaleins /
+  Einmaleins rückwärts / Mal und Geteilt / Uhrzeit und Geld / Längen und
+  Gewichte).
   Ab 20 bietet jede Gruppe Plus und Minus mit und ohne Zehnerübergang, zwei
   Platzhalterformen (`34 + ? = 71`) und eine gemischte Lektion; jede Lektion
   hat ihre eigene Bestenliste.
@@ -108,6 +109,17 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   alle**: Uhr während der Übung, Vibration und die Vorgabe für die Länge eines
   Durchgangs. Ein Kind kann in seinen eigenen Einstellungen nur die Länge
   seiner eigenen Durchgänge ändern.
+* **Runden und Überschlagen**: auf Zehner und Hunderter runden (auch gemischt)
+  und Plus und Minus überschlagen. Überschlagen heißt: **erst beide Zahlen
+  runden, dann rechnen** — `340 + 340` auf Hunderter sind 600, nicht 700.
+* **Mit Tausendern** hat neben den glatten Zahlen auch **Plus und Minus mit
+  Übergang** bis 10000, und „Mal und Geteilt" die **Quadratzahlen** bis
+  20 · 20.
+* **Zeitspannen**: wie viele Minuten zwischen zwei Uhrzeiten liegen, wie lange
+  etwas dauert (Stunden und Minuten) und wann es zu Ende ist. Immer mit der
+  24-Stunden-Schreibweise.
+* **Längen und Gewichte**: mm, cm, m, km sowie g, kg, t umrechnen, in beide
+  Richtungen (`3 m 5 cm = 305 cm`, `2050 m = 2 km 50 m`).
 * **Uhrzeit und Geld**: eine gezeichnete Uhr zum Ablesen (volle und halbe
   Stunden, Viertelstunden, Fünf-Minuten-Schritte) sowie Beträge addieren und
   abziehen. Beide fragen zwei Zahlen ab — Stunden und Minuten, Euro und Cent —
@@ -241,7 +253,7 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   einem Knopf aus dem Verlauf räumen — für alle oder nur für das gewählte
   Kind. Löschen kostet Sterne, Blitze und Bestenlistenplätze, **aber nie die
   geübte Zeit**: sonst hätte die Tagesgrenze einen Löschknopf daneben.
-* **Fertige Lektionen ausblenden**: bei 83 Lektionen ist die Liste lang, und
+* **Fertige Lektionen ausblenden**: bei 102 Lektionen ist die Liste lang, und
   das meiste, woran ein Kind vorbeiscrollt, sitzt längst. Der Filter oben im
   Katalog kürzt sie in zwei Stufen — **mit 3 Sternen** verschwindet, was
   fehlerfrei läuft; **erst mit 3 Sternen und 3 Blitzen** ist strenger und

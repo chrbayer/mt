@@ -32,22 +32,54 @@ String? taskQuestion(AppLocalizations l10n, Task task) => switch (task.form) {
       TaskForm.sequence => l10n.taskQuestionSequence,
       TaskForm.quantityAdd => l10n.taskQuestionQuantityAdd,
       TaskForm.placeValue => l10n.taskQuestionPlaceValue,
+      TaskForm.rounding => task.place == 10
+          ? l10n.taskQuestionRoundTens
+          : l10n.taskQuestionRoundHundreds,
+      TaskForm.estimate => task.place == 10
+          ? l10n.taskQuestionEstimateTens
+          : l10n.taskQuestionEstimateHundreds,
+      TaskForm.spanMinutes => l10n.taskQuestionSpanMinutes,
+      TaskForm.spanHours => l10n.taskQuestionSpanHours,
+      TaskForm.spanEnd => l10n.taskQuestionSpanEnd,
       _ => null,
     };
+
+/// What a time-span task says, written large between the question and the
+/// boxes. Null for every other form.
+String? taskStatement(AppLocalizations l10n, Task task) => switch (task.form) {
+      TaskForm.spanMinutes || TaskForm.spanHours => l10n.taskSpanFromTo(
+          formatDigitalTime(task.a),
+          formatDigitalTime(task.spanEndMinute),
+        ),
+      TaskForm.spanEnd =>
+        '${l10n.taskSpanStart(formatDigitalTime(task.a))}\n'
+            '${l10n.taskSpanDuration(formatSpan(l10n, task.b))}',
+      _ => null,
+    };
+
+/// Which place a rounding or estimating task means, for the places where its
+/// question is not to be seen - the answer depends on it.
+String placeNote(AppLocalizations l10n, Task task) =>
+    task.place == 10 ? l10n.taskNoteTens : l10n.taskNoteHundreds;
 
 /// Label between the two boxes, for the forms that have two.
 String taskSecondLabel(AppLocalizations l10n, Task task) => switch (task.form) {
       TaskForm.remainder => l10n.taskLabelRemainder,
       TaskForm.money || TaskForm.change => l10n.taskLabelEuro,
-      TaskForm.clock => l10n.taskLabelClock,
+      TaskForm.clock || TaskForm.spanEnd => l10n.taskLabelClock,
+      // Unit symbols, the same in every language.
+      TaskForm.spanHours => 'h',
+      TaskForm.convert => task.unitPair.big,
       _ => '',
     };
 
 /// Unit after the second box, where there is one.
-String taskSecondUnit(AppLocalizations l10n, Task task) =>
-    task.form == TaskForm.money || task.form == TaskForm.change
-        ? l10n.taskUnitCents
-        : '';
+String taskSecondUnit(AppLocalizations l10n, Task task) => switch (task.form) {
+      TaskForm.money || TaskForm.change => l10n.taskUnitCents,
+      TaskForm.spanHours => 'min',
+      TaskForm.convert => task.unitPair.small,
+      _ => '',
+    };
 
 /// The named places as text, smallest first: "5 Einer", "12 Zehner", …
 ///
@@ -75,6 +107,9 @@ String taskPrefix(AppLocalizations l10n, Task task) => switch (task.form) {
             '${formatEuro(l10n, task.b)} =',
       // The parts themselves, smallest first, as they were dictated.
       TaskForm.placeValue => placeParts(l10n, task).join(', '),
+      TaskForm.convert => task.op == Operation.mul
+          ? '${formatQuantity(task.unitPair, task.a, task.b)} ='
+          : '${task.smallAmount} ${task.unitPair.small} =',
       // The domain writes the German dot; how a multiplication is written
       // belongs to the language (French schools write a cross).
       _ => task.prefix
@@ -149,8 +184,24 @@ String renderTask(AppLocalizations l10n, Task task, String answer,
     TaskForm.sequence => '${task.sequenceNumbers.join(' ')} ?',
     TaskForm.quantityAdd => '${task.picture * a} + ${task.picture * b}',
     TaskForm.chain => '$prefix $answer',
+    TaskForm.rounding ||
+    TaskForm.estimate =>
+      '$prefix $answer (${placeNote(l10n, task)})',
+    TaskForm.spanMinutes => '${_fromTo(task)} = $answer min',
+    TaskForm.spanHours =>
+      '${_fromTo(task)} = $answer h $secondAnswer min',
+    TaskForm.spanEnd =>
+      '${formatDigitalTime(task.a)} + ${formatSpan(l10n, task.b)} = '
+          '$answer:${secondAnswer.padLeft(secondAnswer == '?' ? 1 : 2, '0')}',
+    TaskForm.convert => task.expectedSecond == null
+        ? '$prefix $answer ${task.suffix}'
+        : '$prefix $answer ${task.unitPair.big} '
+            '$secondAnswer ${task.unitPair.small}',
   };
 }
+
+String _fromTo(Task task) =>
+    '${formatDigitalTime(task.a)} → ${formatDigitalTime(task.spanEndMinute)}';
 
 /// What a task looks like with nothing entered yet - the way a lesson tile
 /// and the start dialog show an example.

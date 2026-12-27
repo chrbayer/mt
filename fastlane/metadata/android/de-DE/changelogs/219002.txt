@@ -1,0 +1,3 @@
+Neu: Runden und Überschlagen sowie Längen und Gewichte. Dazu Zeitspannen (wie lange, wann zu Ende), Quadratzahlen und Plus und Minus mit Übergang bis 10000.
+
+Die neuen Bereiche erscheinen bei Kindern, die schon einen benachbarten Bereich haben. Im Elternbereich lässt sich das ändern.

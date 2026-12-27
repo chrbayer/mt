@@ -41,7 +41,11 @@ class HelpCard extends StatelessWidget {
           ]
         : hintLines(l10n, task, hintFor(task, clock24: clock24));
     // Calculations read larger than sentences.
-    final words = !solution && hintFor(task, clock24: clock24) is AdviceHint;
+    final hint = hintFor(task, clock24: clock24);
+    final words = !solution &&
+        (hint is AdviceHint ||
+            hint is RoundHint ||
+            (hint is ConvertHint && hint.steps.isEmpty));
 
     return Container(
       width: double.infinity,

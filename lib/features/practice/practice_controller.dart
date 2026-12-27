@@ -25,14 +25,6 @@ const int solutionAfterWrongAttempts = 3;
 /// Deliberately free of any widget code so the rules - especially "the clock
 /// keeps running through wrong answers" - can be tested directly.
 class PracticeController extends ChangeNotifier {
-  /// How long an answer may get, for the forms that ask for a plain number.
-  ///
-  /// The box refuses one digit too many instead of silently swallowing it.
-  /// Most lessons stop at three (100 in the small range, 999 in the large
-  /// one); a place-value task adds up to four places, so the limit comes from
-  /// the task rather than from here.
-  static const int maxInputDigits = 3;
-
   final LessonSpec lesson;
   final List<Task> tasks;
   final Stopwatch _stopwatch;
@@ -101,10 +93,12 @@ class PracticeController extends ChangeNotifier {
 
   /// Whether the boxes can be tapped to choose which one to fill. Only for
   /// the time: hour and minute are two separate readings of one clock face,
-  /// and a child may well see the minutes first.
+  /// and a child may well see the minutes first. The end of a time span is
+  /// entered like a clock.
   bool get canSelectField =>
       currentTask.form == TaskForm.clock ||
-      currentTask.form == TaskForm.clockPhrase;
+      currentTask.form == TaskForm.clockPhrase ||
+      currentTask.form == TaskForm.spanEnd;
 
   /// The coins and notes laid out so far, in the order they were tapped.
   List<int> get pieces => List.unmodifiable(_pieces);

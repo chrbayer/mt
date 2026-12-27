@@ -2105,4 +2105,196 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get hintBiggestPiece =>
       'Commence par le plus gros billet ou la plus grosse pièce qui convient encore.';
+
+  @override
+  String get groupRounding => 'Arrondir et estimer';
+
+  @override
+  String get groupMeasures => 'Longueurs et masses';
+
+  @override
+  String get lessonRoundToTensTitle => 'Arrondir à la dizaine';
+
+  @override
+  String get lessonRoundToTensDesc =>
+      'Pour arrondir à la dizaine, regarde les unités. De 0 à 4, on arrondit vers le bas, de 5 à 9 vers le haut : 347 devient 350.';
+
+  @override
+  String get lessonRoundToHundredsTitle => 'Arrondir à la centaine';
+
+  @override
+  String get lessonRoundToHundredsDesc =>
+      'Pour arrondir à la centaine, regarde seulement les dizaines. De 0 à 4, on arrondit vers le bas, de 5 à 9 vers le haut : 346 devient 300.';
+
+  @override
+  String get lessonRoundMixedTitle => 'Dizaine ou centaine';
+
+  @override
+  String get lessonRoundMixedDesc =>
+      'Parfois à la dizaine, parfois à la centaine – lis bien ! De 0 à 4, vers le bas ; de 5 à 9, vers le haut.';
+
+  @override
+  String get lessonEstimateAddTensTitle => 'Estimer une somme : dizaines';
+
+  @override
+  String get lessonEstimateAddTensDesc =>
+      'D’abord arrondir les deux nombres à la dizaine, puis calculer : 48 + 33 devient 50 + 30 = 80.';
+
+  @override
+  String get lessonEstimateSubTensTitle => 'Estimer un écart : dizaines';
+
+  @override
+  String get lessonEstimateSubTensDesc =>
+      'D’abord arrondir les deux nombres à la dizaine, puis soustraire : 82 − 39 devient 80 − 40 = 40.';
+
+  @override
+  String get lessonEstimateAddHundredsTitle => 'Estimer une somme : centaines';
+
+  @override
+  String get lessonEstimateAddHundredsDesc =>
+      'D’abord arrondir les deux nombres à la centaine, puis calculer : 398 + 205 devient 400 + 200 = 600.';
+
+  @override
+  String get lessonEstimateSubHundredsTitle => 'Estimer un écart : centaines';
+
+  @override
+  String get lessonEstimateSubHundredsDesc =>
+      'D’abord arrondir les deux nombres à la centaine, puis soustraire : 712 − 289 devient 700 − 300 = 400.';
+
+  @override
+  String get lessonAdd10000CarryDesc =>
+      '4738 + 2456 : des nombres à quatre chiffres avec retenue. Commence par les unités et n’oublie pas la retenue.';
+
+  @override
+  String get lessonSub10000BorrowDesc =>
+      '6325 − 2748 : soustraire des nombres à quatre chiffres avec retenue. Si une colonne ne suffit pas, casse la suivante.';
+
+  @override
+  String get lessonSquareNumbersTitle => 'Les carrés';
+
+  @override
+  String get lessonSquareNumbersDesc =>
+      'Un nombre multiplié par lui-même : de 2 × 2 à 20 × 20. Chacun passe avant qu’un autre revienne.';
+
+  @override
+  String get lessonSpanMinutesTitle => 'Les minutes entre';
+
+  @override
+  String get lessonSpanMinutesDesc =>
+      'Combien de minutes entre deux heures ? Compte d’abord jusqu’à l’heure pile, puis continue.';
+
+  @override
+  String get lessonSpanHoursTitle => 'Combien de temps ?';
+
+  @override
+  String get lessonSpanHoursDesc =>
+      'D’une heure à l’autre : saisis les heures et les minutes. Passe par l’heure pile.';
+
+  @override
+  String get lessonSpanEndTitle => 'Ça finit quand ?';
+
+  @override
+  String get lessonSpanEndDesc =>
+      'Tu connais le début et la durée. Quand est-ce fini ? Ajoute d’abord les heures, puis les minutes.';
+
+  @override
+  String get lessonLengthMCmTitle => 'Mètres et centimètres';
+
+  @override
+  String get lessonLengthMCmDesc =>
+      '1 m = 100 cm. Convertis dans les deux sens. Attention : 3 m 5 cm font 305 cm, pas 35 cm.';
+
+  @override
+  String get lessonLengthCmMmTitle => 'Centimètres et millimètres';
+
+  @override
+  String get lessonLengthCmMmDesc =>
+      '1 cm = 10 mm. Convertis dans les deux sens : 4 cm 7 mm font 47 mm.';
+
+  @override
+  String get lessonLengthKmMTitle => 'Kilomètres et mètres';
+
+  @override
+  String get lessonLengthKmMDesc =>
+      '1 km = 1000 m. Convertis dans les deux sens. Attention : 2 km 50 m font 2050 m.';
+
+  @override
+  String get lessonLengthMixedTitle => 'Longueurs mélangées';
+
+  @override
+  String get lessonLengthMixedDesc =>
+      'mm, cm, m et km mélangés. Demande-toi d’abord combien de petites unités font une grande.';
+
+  @override
+  String get lessonWeightKgGTitle => 'Kilogrammes et grammes';
+
+  @override
+  String get lessonWeightKgGDesc =>
+      '1 kg = 1000 g. Convertis dans les deux sens. Attention : 1 kg 8 g font 1008 g.';
+
+  @override
+  String get lessonWeightTKgTitle => 'Tonnes et kilogrammes';
+
+  @override
+  String get lessonWeightTKgDesc =>
+      '1 t = 1000 kg. Convertis dans les deux sens : 3 t 40 kg font 3040 kg.';
+
+  @override
+  String get taskQuestionRoundTens => 'Arrondis à la dizaine.';
+
+  @override
+  String get taskQuestionRoundHundreds => 'Arrondis à la centaine.';
+
+  @override
+  String get taskQuestionEstimateTens =>
+      'Arrondis les deux nombres à la dizaine, puis calcule.';
+
+  @override
+  String get taskQuestionEstimateHundreds =>
+      'Arrondis les deux nombres à la centaine, puis calcule.';
+
+  @override
+  String get taskNoteTens => 'à la dizaine';
+
+  @override
+  String get taskNoteHundreds => 'à la centaine';
+
+  @override
+  String get taskQuestionSpanMinutes => 'Combien de minutes ?';
+
+  @override
+  String get taskQuestionSpanHours => 'Combien de temps cela dure-t-il ?';
+
+  @override
+  String get taskQuestionSpanEnd => 'Quand est-ce fini ?';
+
+  @override
+  String taskSpanFromTo(String from, String to) {
+    return 'De $from à $to';
+  }
+
+  @override
+  String taskSpanStart(String from) {
+    return 'Début $from';
+  }
+
+  @override
+  String taskSpanDuration(String duration) {
+    return 'Durée $duration';
+  }
+
+  @override
+  String hintRoundBetween(int number, int low, int high) {
+    return '$number est entre $low et $high. Lequel est le plus proche ?';
+  }
+
+  @override
+  String hintRoundHalfway(int number, int low, int high) {
+    return '$number est exactement au milieu entre $low et $high. Alors on arrondit vers le haut.';
+  }
+
+  @override
+  String hintConvertSplit(String unit, String total, String big, String small) {
+    return 'Combien de fois $unit entre-t-il dans $total ? Cela fait autant de $big. Le reste reste en $small.';
+  }
 }

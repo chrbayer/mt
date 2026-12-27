@@ -3,6 +3,7 @@ import 'package:mathe_trainer/domain/lesson.dart';
 import 'package:mathe_trainer/domain/task.dart';
 import 'package:mathe_trainer/domain/task_generator.dart';
 import 'package:mathe_trainer/domain/task_hint.dart';
+import 'package:mathe_trainer/domain/units.dart';
 
 int _apply(Operation op, int x, int y) => switch (op) {
       Operation.add => x + y,
@@ -55,7 +56,29 @@ int _solve(StepHint hint) {
 void _check(Task task, {bool clock24 = false}) {
   final hint = hintFor(task, clock24: clock24);
   final label = '$task c=${task.c} op2=${task.op2}';
-  if (hint is! StepHint) return;
+  switch (hint) {
+    case RoundHint():
+      // The one exception to "never the answer": both neighbours are named,
+      // and the answer is one of the two. It is named nowhere else.
+      expect(hint.number, task.a, reason: label);
+      expect(hint.high - hint.low, task.b, reason: label);
+      expect(hint.number, greaterThan(hint.low), reason: label);
+      expect(hint.number, lessThan(hint.high), reason: label);
+      expect([hint.low, hint.high], contains(task.expected), reason: label);
+      expect(hint.halfway, hint.number - hint.low == hint.high - hint.number,
+          reason: label);
+      return;
+    case SpanHint():
+      _checkSpan(task, hint);
+      return;
+    case ConvertHint():
+      _checkConvert(task, hint);
+      return;
+    case AdviceHint():
+      return;
+    case StepHint():
+      break;
+  }
 
   expect(hint.steps, isNotEmpty, reason: label);
   expect(_solve(hint), _goal(task), reason: '$label ${hint.steps}');
@@ -74,7 +97,112 @@ void _check(Task task, {bool clock24 = false}) {
   }
 }
 
+void _checkSpan(Task task, SpanHint hint) {
+  final label = '$task';
+  final end = task.a + task.b;
+  expect(hint.lines, isNotEmpty, reason: label);
+  // Whatever is closed is true, and only the last line is left open.
+  for (final (index, line) in hint.lines.indexed) {
+    final last = index == hint.lines.length - 1;
+    switch (line) {
+      case BetweenLine(:final from, :final to, :final minutes):
+        expect(minutes == null, last, reason: label);
+        if (minutes != null) {
+          expect(minutes, to - from, reason: label);
+          // No part that is the whole answer.
+          expect(minutes, isNot(task.b), reason: label);
+        }
+        if (last) expect(to, end, reason: label);
+      case AfterLine(:final from, :final minutes, end: final closed):
+        expect(closed == null, last, reason: label);
+        if (closed != null) {
+          expect(closed, from + minutes, reason: label);
+          expect(closed, isNot(end), reason: label);
+        }
+        if (last) expect(from + minutes, end, reason: label);
+      case MinutesLine(:final first, :final second, :final op):
+        expect(last, isTrue, reason: label);
+        expect(_apply(op, first, second),
+            task.form == TaskForm.spanMinutes ? task.b : task.a % 60 + task.b,
+            reason: label);
+    }
+  }
+  // The lines connect: each one starts where the one before stopped.
+  if (hint.lines.length == 2) {
+    final (first, second) = (hint.lines[0], hint.lines[1]);
+    if (first is BetweenLine && second is BetweenLine) {
+      expect(first.from, task.a, reason: label);
+      expect(second.from, first.to, reason: label);
+    }
+    if (first is AfterLine && second is AfterLine) {
+      expect(first.from, task.a, reason: label);
+      expect(second.from, first.end, reason: label);
+    }
+  }
+}
+
+void _checkConvert(Task task, ConvertHint hint) {
+  final label = '$task c=${task.c}';
+  expect(hint.pair, task.unitPair, reason: label);
+  if (task.op == Operation.mul) {
+    expect(_solve(StepHint(hint.steps)), task.expected, reason: label);
+    expect(hint.steps.last.result, isNull, reason: label);
+    for (final step in hint.steps) {
+      expect(step.result, isNot(task.expected), reason: label);
+    }
+  } else if (task.b == 0) {
+    expect(_solve(StepHint(hint.steps)), task.expected, reason: label);
+  } else {
+    // Either of the two answers would be in any step, so there is none.
+    expect(hint.steps, isEmpty, reason: label);
+  }
+}
+
 void main() {
+  test('every span and every conversion gets a true hint', () {
+    for (var start = 6 * 60; start <= 20 * 60; start += 5) {
+      for (var duration = 5; duration <= 355; duration += 5) {
+        for (final form in [
+          if (duration <= 55) TaskForm.spanMinutes,
+          if (duration >= 65) TaskForm.spanHours,
+          TaskForm.spanEnd,
+        ]) {
+          _check(Task(a: start, b: duration, op: Operation.add, form: form));
+        }
+      }
+    }
+    for (final pair in UnitPair.values) {
+      for (var a = 1; a <= 12; a++) {
+        for (var b = 0; b < pair.factor; b += 1) {
+          for (final op in [Operation.mul, Operation.div]) {
+            _check(Task(
+                a: a, b: b, op: op, c: pair.code, form: TaskForm.convert));
+          }
+        }
+      }
+    }
+  });
+
+  test('the examples of the new hints', () {
+    final round = hintFor(
+            const Task(a: 350, b: 100, op: Operation.add, form: TaskForm.rounding))
+        as RoundHint;
+    expect((round.low, round.high, round.halfway), (300, 400, true));
+    final estimate = hintFor(const Task(
+        a: 398,
+        b: 205,
+        c: 100,
+        op: Operation.add,
+        form: TaskForm.estimate)) as StepHint;
+    expect('${estimate.steps.single}', 'HintStep([400, 200], add, null)');
+    final span = hintFor(const Task(
+        a: 14 * 60 + 15,
+        b: 60,
+        op: Operation.add,
+        form: TaskForm.spanEnd)) as SpanHint;
+    expect(span.lines, hasLength(2));
+  });
+
   test('every task of the whole catalogue gets a true hint', () {
     for (final lesson in lessonCatalog) {
       for (var seed = 0; seed < 40; seed++) {
