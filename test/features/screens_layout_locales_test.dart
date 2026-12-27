@@ -20,6 +20,7 @@ import 'package:mathe_trainer/providers.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';
 
 import '../support/layout_screens.dart';
+import '../support/open_area.dart';
 import '../support/real_font.dart';
 import 'screens_layout_test.dart' show tabletSizes;
 
@@ -203,12 +204,8 @@ void _suite(Locale locale) {
     testWidgets('start dialog fits on ${size.key}', (tester) async {
       await pumpScreen(tester, const LessonHomeScreen(), size.value);
       final lesson = find.text(lessonTitle(l10n, lessonById('add_20_carry')));
-      for (var i = 0; i < 15 && lesson.evaluate().isEmpty; i++) {
-        await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
-        await tester.pumpAndSettle();
-      }
-      await tester.ensureVisible(lesson.first);
-      await tester.pumpAndSettle();
+      await openArea(tester, LessonGroup.upTo20);
+      await scrollTo(tester, lesson, scrollKey: 'area');
       await tester.tap(lesson.first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -270,7 +267,10 @@ void _suite(Locale locale) {
     expect(find.text(l10n.lessonsSwitchLabel), findsNothing);
     expect(find.byTooltip(l10n.lessonsStatsLabel), findsOneWidget);
     expect(find.byTooltip(l10n.lessonsSwitchLabel), findsOneWidget);
-    expect(find.byType(StarTotal), findsNWidgets(2));
+    expect(
+        find.descendant(
+            of: find.byType(AppBar), matching: find.byType(StarTotal)),
+        findsNWidgets(2));
   });
 
   testWidgets('a wide device keeps the words', (tester) async {

@@ -10,7 +10,9 @@ import 'package:mathe_trainer/features/admin/global_settings_tab.dart';
 import 'package:mathe_trainer/features/admin/profile_settings_screen.dart';
 import 'package:mathe_trainer/features/admin/reset_stars_dialog.dart';
 import 'package:mathe_trainer/features/common/star_row.dart';
+import 'package:mathe_trainer/features/lessons/area_screen.dart';
 import 'package:mathe_trainer/features/lessons/lesson_home_screen.dart';
+import 'package:mathe_trainer/features/lessons/lesson_tile.dart';
 import 'package:mathe_trainer/features/lessons/start_lesson_sheet.dart';
 import 'package:mathe_trainer/features/profiles/profile_select_screen.dart';
 import 'package:mathe_trainer/features/settings/settings_screen.dart';
@@ -19,6 +21,7 @@ import 'package:mathe_trainer/providers.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';
 
 import '../support/layout_screens.dart';
+import '../support/open_area.dart';
 import '../support/real_font.dart';
 import 'package:mathe_trainer/l10n/lesson_texts.dart';
 
@@ -275,15 +278,9 @@ void main() {
     // own check instead of riding along with the screen behind it.
     testWidgets('08-startdialog passt auf ${size.key}', (tester) async {
       await pumpScreen(tester, const LessonHomeScreen(), size.value);
-      // Two groups and a recommendation card sit above it, and off-screen
-      // slivers are not built - so it has to be scrolled into existence.
+      await openArea(tester, LessonGroup.upTo20);
       final all = find.text('Plus mit Zehnerübergang');
-      for (var i = 0; i < 15 && all.evaluate().isEmpty; i++) {
-        await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
-        await tester.pumpAndSettle();
-      }
-      await tester.ensureVisible(all.first);
-      await tester.pumpAndSettle();
+      await scrollTo(tester, all, scrollKey: 'area');
       await tester.tap(all.first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -394,13 +391,9 @@ void main() {
           (await users.findUser(mia.id))!,
         );
 
-    await pumpScreen(tester, const LessonHomeScreen(), const Size(960, 600));
-    // Swallowed on purpose, and it is **not** the tiles. The square test
-    // font makes every label about twice as wide as a real one, so the app
-    // bar overflows here while on a device it has room to spare at this
-    // width - measured with real glyph metrics, it only runs short below
-    // about 900 dp, and the compact bar takes over at 950.
-    tester.takeException();
+    await pumpScreen(tester, const AreaScreen(group: LessonGroup.upTo100),
+        const Size(960, 600));
+    await tester.pumpAndSettle();
 
     // The footer of the one lesson that has been practised.
     final time = find.textContaining(RegExp(r'^\d+,\d s$'));
@@ -424,7 +417,10 @@ void main() {
     expect(find.byTooltip('Statistik'), findsOneWidget);
     expect(find.byTooltip('Wechseln'), findsOneWidget);
     // And the two running totals are still where a child looks for them.
-    expect(find.byType(StarTotal), findsNWidgets(2));
+    expect(
+        find.descendant(
+            of: find.byType(AppBar), matching: find.byType(StarTotal)),
+        findsNWidgets(2));
   });
 
   testWidgets('breit genug behält sie die Beschriftungen', (tester) async {

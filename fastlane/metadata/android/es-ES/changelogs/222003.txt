@@ -1,0 +1,3 @@
+Nuevo: la pantalla inicial muestra las zonas como tarjetas grandes con un ejemplo y las estrellas, y arriba «Lo último». Un toque abre las lecciones de una zona. Las tablas, hacia delante y al revés, van ahora una al lado de la otra.
+
+Se conservan todos los resultados, estrellas y tiempos.

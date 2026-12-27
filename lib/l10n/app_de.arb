@@ -751,6 +751,10 @@
   },
   "lessonsAssignmentsHeading": "Deine Aufgaben",
   "lessonsAssignmentsAllDone": "Alles erledigt! Die fertigen Aufgaben sind ausgeblendet.",
+  "lessonsAreasHeading": "Bereiche",
+  "lessonsRecentHeading": "Zuletzt geübt",
+  "areaNothingLeftText": "Was du hier kannst, ist gerade ausgeblendet. Über den Filter oben kommen die Lektionen zurück.",
+  "areaUnavailable": "Diesen Bereich gibt es hier gerade nicht.",
   "lessonsNotPractised": "noch nicht geübt",
   "lessonsPractisedTimes": "{count}× geübt",
   "@lessonsPractisedTimes": {

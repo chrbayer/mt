@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/repositories/stats_repository.dart';
 import '../../data/repositories/user_repository.dart';
 import '../../domain/assignment.dart';
+import '../../domain/catalogue_area.dart';
 import '../../domain/lesson.dart';
-import '../../domain/lesson_filter.dart';
 import '../../domain/practice_limit.dart';
-import '../../domain/scoring.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../common/star_row.dart';
@@ -15,15 +13,19 @@ import '../practice/practice_screen.dart';
 import '../profiles/profile_badge.dart';
 import '../settings/settings_screen.dart';
 import '../stats/stats_screen.dart';
+import 'area_card.dart';
+import 'area_screen.dart';
 import 'assignment_tile.dart';
+import 'catalogue_filter_menu.dart';
+import 'catalogue_progress.dart';
 import 'lesson_example.dart';
+import 'lesson_tile.dart';
+import 'nothing_left.dart';
 import 'pause_notice.dart';
+import 'recent_lessons_row.dart';
 import 'recommendation.dart';
-import 'start_lesson_sheet.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/lesson_texts.dart';
-import '../../l10n/formatters.dart';
-import '../../l10n/choice_texts.dart';
 
 /// Below this width the two labelled buttons in the app bar give up their
 /// labels. "Statistik" and "Wechseln" cost about 180 dp of text between
@@ -34,37 +36,11 @@ import '../../l10n/choice_texts.dart';
 /// This is the phone held sideways.
 const double _compactBarWidth = 950;
 
-/// Sentinel value for the one non-[LessonFilter] entry in the app bar's
-/// popup menu, so `onSelected` can tell the two kinds of item apart.
-enum _MenuToggle { hideDoneAssignments }
-
-class LessonHomeScreen extends ConsumerStatefulWidget {
+class LessonHomeScreen extends ConsumerWidget {
   const LessonHomeScreen({super.key});
 
   @override
-  ConsumerState<LessonHomeScreen> createState() => _LessonHomeScreenState();
-}
-
-class _LessonHomeScreenState extends ConsumerState<LessonHomeScreen> {
-  /// Where each group starts, for the jump bar.
-  final _groupKeys = {
-    for (final group in LessonGroup.values) group: GlobalKey(),
-  };
-
-  /// Scrolls until the group's heading is at the top, or as close to it as
-  /// the end of the list allows.
-  void _jumpTo(LessonGroup group) {
-    final target = _groupKeys[group]!.currentContext;
-    if (target == null) return;
-    Scrollable.ensureVisible(
-      target,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(activeUserProvider);
     if (user == null) return const Scaffold();
 
@@ -87,132 +63,83 @@ class _LessonHomeScreenState extends ConsumerState<LessonHomeScreen> {
     };
     final compactBar = MediaQuery.sizeOf(context).width < _compactBarWidth;
 
-    /// The lessons of a group after the child's filter has had its say.
-    List<LessonSpec> offered(LessonGroup group) => [
-          for (final lesson in lessonsInGroup(group))
-            if (!hiddenByFilter(
-              user.filter,
-              lesson: lesson,
-              stars: stats[lesson.id]?.bestStars ?? 0,
-              bolts: stats[lesson.id]?.bestBolts ?? 0,
-            ))
-              lesson,
-        ];
+    /// The lessons of a set after the child's filter has had its say.
+    List<LessonSpec> offered(List<LessonSpec> lessons) =>
+        offeredLessons(user, lessons, stats);
 
-    final offeredGroups = [
-      for (final group in user.visibleGroups)
-        if (offered(group).isNotEmpty) group,
+    final offeredAll = offered([
+      for (final group in user.visibleGroups) ...lessonsInGroup(group),
+    ]);
+    final areas = [
+      for (final area in catalogueAreas(user.visibleGroups))
+        if (offered(area.lessons).isNotEmpty) area,
     ];
+    final allLessons = [
+      for (final group in user.visibleGroups) ...lessonsInGroup(group),
+    ];
+
+    // A lesson the child has filtered away, or that already has a card above,
+    // must not be suggested a line later.
+    final recommendation = recommendLesson(
+      candidates: [
+        for (final lesson in offeredAll)
+          if (!assignedLessonIds.contains(lesson.id)) lesson,
+      ],
+      stats: stats,
+    );
+
+    // For "Zuletzt geübt" only the cards that are actually above count: a
+    // single assignment whose day is over stays open in the database, and
+    // would otherwise keep its lesson out of the row for good. A card hidden
+    // as done still counts, as for the recommendation.
+    final now = ref.watch(clockProvider)();
+    final onCards = {
+      for (final a in assignments)
+        if (stillShown(a, now,
+            met:
+                ref.watch(assignmentStatsProvider(a)).value?.settled ?? false))
+          ...a.lessonIds,
+    };
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: [
-            ProfileBadge(user: user, size: 28),
-            const SizedBox(width: 24),
-            // The running totals, right where the child looks anyway.
-            //
-            // Asymmetric on purpose: the stars carry the maximum, the bolts
-            // only their count. That says which of the two is the goal -
-            // care has a target to reach, speed is the extra on top. It also
-            // happens to be what fits on a 10" tablet.
-            StarTotal(
-              earned: _earnedStars(user.visibleGroups, stats),
-              possible: _possibleStars(user.visibleGroups),
-              size: 24,
-            ),
-            const SizedBox(width: 18),
-            StarTotal(
-              earned: _earnedBolts(user.visibleGroups, stats),
-              size: 24,
-              bolts: true,
-            ),
-          ],
+        // Shrinks as a whole rather than overflow: a long name and totals in
+        // the hundreds leave no room to spare on a 960 dp tablet.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ProfileBadge(user: user, size: 28),
+              const SizedBox(width: 24),
+              // The running totals, right where the child looks anyway.
+              //
+              // Asymmetric on purpose: the stars carry the maximum, the bolts
+              // only their count. That says which of the two is the goal -
+              // care has a target to reach, speed is the extra on top. It also
+              // happens to be what fits on a 10" tablet.
+              StarTotal(
+                earned: earnedStars(allLessons, stats),
+                possible: possibleStars(allLessons),
+                size: 24,
+              ),
+              const SizedBox(width: 18),
+              StarTotal(
+                earned: earnedBolts(allLessons, stats),
+                size: 24,
+                bolts: true,
+              ),
+            ],
+          ),
         ),
         actions: [
-          // The filter belongs here rather than in the settings: it changes
-          // what is on this screen, and a child should be able to put the
-          // catalogue back without going looking for a switch.
-          //
-          // Typed on `Object` rather than `LessonFilter`: the menu now also
-          // carries the assignment toggle below, and `onSelected` tells the
-          // two apart by type.
-          PopupMenuButton<Object>(
-            tooltip: context.l10n.lessonsFilterTooltip,
-            icon: Icon(
-              user.filter == LessonFilter.all && !user.hideDoneAssignments
-                  ? Icons.filter_list_off
-                  : Icons.filter_list,
-              size: 28,
-              color:
-                  user.filter == LessonFilter.all && !user.hideDoneAssignments
-                      ? AppColors.textMuted
-                      : AppColors.primary,
-            ),
-            onSelected: (value) {
-              final repository = ref.read(userRepositoryProvider);
-              if (value is LessonFilter) {
-                repository.setLessonFilter(user.id, value);
-              } else if (value == _MenuToggle.hideDoneAssignments) {
-                repository.setHideDoneAssignments(
-                  user.id,
-                  !user.hideDoneAssignments,
-                );
-              }
-            },
-            itemBuilder: (context) => [
-              for (final filter in LessonFilter.values)
-                PopupMenuItem<Object>(
-                  value: filter,
-                  child: Row(
-                    children: [
-                      Icon(
-                        filter == user.filter
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_unchecked,
-                        size: 22,
-                        color: filter == user.filter
-                            ? AppColors.primary
-                            : AppColors.textMuted,
-                      ),
-                      const SizedBox(width: 12),
-                      // Wraps rather than overflows: the longest label is a
-                      // whole sentence, and the menu is only as wide as the
-                      // button it hangs under.
-                      Flexible(
-                        child: Text(lessonFilterTitle(context.l10n, filter),
-                            style: const TextStyle(fontSize: 19)),
-                      ),
-                    ],
-                  ),
-                ),
-              // Only where there is something to hide: with no assignment at
-              // all, this switch would have nothing to do.
-              if (assignments.isNotEmpty) ...[
-                const PopupMenuDivider(),
-                PopupMenuItem<Object>(
-                  value: _MenuToggle.hideDoneAssignments,
-                  child: Row(
-                    children: [
-                      Icon(
-                        user.hideDoneAssignments
-                            ? Icons.check_box
-                            : Icons.check_box_outline_blank,
-                        size: 22,
-                        color: user.hideDoneAssignments
-                            ? AppColors.primary
-                            : AppColors.textMuted,
-                      ),
-                      const SizedBox(width: 12),
-                      Flexible(
-                        child: Text(context.l10n.lessonsHideDoneAssignments,
-                            style: const TextStyle(fontSize: 19)),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
+          CatalogueFilterMenu(
+            user: user,
+            onStartScreen: true,
+            // Only where there is something to hide: with no assignment at
+            // all, that switch would have nothing to do.
+            assignmentToggle: assignments.isNotEmpty,
           ),
           const SizedBox(width: 4),
           // The label is what gives way when the bar runs short, not the
@@ -277,203 +204,94 @@ class _LessonHomeScreenState extends ConsumerState<LessonHomeScreen> {
                 ),
               ),
             )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // With two groups there is nothing to jump over.
-                if (offeredGroups.length >= 3)
-                  _JumpBar(groups: offeredGroups, onJump: _jumpTo),
-                Expanded(
-                  // Not a ListView: that one builds only what is near the
-                  // screen, so a group further down has no context yet and
-                  // there would be nothing to scroll to. Built whole, the
-                  // first tap lands on the right heading, the last group
-                  // included - and a catalogue of this size is cheap.
-                  child: SingleChildScrollView(
-                    key: const Key('catalogue'),
-                    padding: const EdgeInsets.fromLTRB(32, 8, 32, 32),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // Above the recommendation and above the break notice: an
-                        // assignment answers "what now?" better than either, and a
-                        // finished card is the reward for finishing it.
-                        //
-                        // No `if (assignments.isNotEmpty)` guard here any more: once
-                        // a single assignment's day is over unless carried over, the
-                        // group itself can end up with nothing to show even though
-                        // the list is not empty, and it already decides that case on
-                        // its own (see below) - including its own bottom padding, so
-                        // there is nothing left to wrap here.
-                        _AssignmentGroup(
-                          assignments: assignments,
-                          hideDone: user.hideDoneAssignments,
-                        ),
-                        if (!allowance.allowed)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
-                            child: PauseNotice(allowance: allowance, compact: true),
-                          ),
-                        _RecommendationCard(
-                          // A lesson the child has filtered away, or that already
-                          // has a card above, must not be suggested a line later.
-                          recommendation: recommendLesson(
-                            candidates: [
-                              for (final group in user.visibleGroups)
-                                for (final lesson in offered(group))
-                                  if (!assignedLessonIds.contains(lesson.id)) lesson,
-                            ],
-                            stats: stats,
-                          ),
-                          userId: user.id,
-                        ),
-                        for (final group in offeredGroups)
-                            Padding(
-                              key: _groupKeys[group],
-                              padding: const EdgeInsets.only(bottom: 28),
-                              child: _LessonGroup(
-                                title: groupTitle(context.l10n, group),
-                                lessons: offered(group),
-                                stats: stats,
-                              ),
-                            ),
-                        if (offeredGroups.isEmpty) const _NothingLeft(),
-                      ],
+          : SingleChildScrollView(
+              key: const Key('catalogue'),
+              padding: const EdgeInsets.fromLTRB(32, 8, 32, 32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Above the recommendation and above the break notice: an
+                  // assignment answers "what now?" better than either, and a
+                  // finished card is the reward for finishing it.
+                  //
+                  // No `if (assignments.isNotEmpty)` guard here any more: once
+                  // a single assignment's day is over unless carried over, the
+                  // group itself can end up with nothing to show even though
+                  // the list is not empty, and it already decides that case on
+                  // its own (see below) - including its own bottom padding, so
+                  // there is nothing left to wrap here.
+                  _AssignmentGroup(
+                    assignments: assignments,
+                    hideDone: user.hideDoneAssignments,
+                  ),
+                  if (!allowance.allowed)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: PauseNotice(allowance: allowance, compact: true),
                     ),
+                  _RecommendationCard(
+                    recommendation: recommendation,
+                    userId: user.id,
                   ),
-                ),
-              ],
-            ),
-    );
-  }
-}
-
-/// One chip per group on offer, fixed above the catalogue.
-class _JumpBar extends StatelessWidget {
-  final List<LessonGroup> groups;
-  final void Function(LessonGroup) onJump;
-
-  const _JumpBar({required this.groups, required this.onJump});
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(32, 4, 32, 4),
-      child: Row(
-        children: [
-          for (final group in groups)
-            Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: Material(
-                key: Key('jump-${group.name}'),
-                color: AppColors.groupTint(group.index),
-                shape: StadiumBorder(
-                  side: BorderSide(
-                    color: AppColors.groupEdge(group.index),
-                    width: 1.5,
-                  ),
-                ),
-                child: InkWell(
-                  customBorder: const StadiumBorder(),
-                  onTap: () => onJump(group),
-                  child: Container(
-                    height: 48,
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    child: Center(
-                      widthFactor: 1,
-                      child: Text(
-                        groupTitle(context.l10n, group),
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.text,
-                        ),
+                  LayoutBuilder(
+                    builder: (context, constraints) => RecentLessonsRow(
+                      columns: tileColumns(constraints.maxWidth),
+                      stats: stats,
+                      lessons: recentLessons(
+                        candidates: offeredAll,
+                        lastPlayed: {
+                          for (final entry in stats.entries)
+                            entry.key: entry.value.lastPlayed,
+                        },
+                        excluded: {
+                          ...onCards,
+                          ?recommendation?.lesson.id,
+                        },
+                        limit: tileColumns(constraints.maxWidth),
                       ),
                     ),
                   ),
-                ),
+                  if (areas.isEmpty)
+                    NothingLeft(text: context.l10n.lessonsNothingLeftText)
+                  else ...[
+                    Text(context.l10n.lessonsAreasHeading,
+                        style: Theme.of(context).textTheme.headlineMedium),
+                    const SizedBox(height: 10),
+                    LayoutBuilder(
+                      builder: (context, constraints) => GridView(
+                        gridDelegate:
+                            SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: tileColumns(constraints.maxWidth),
+                          mainAxisExtent: AreaCard.height,
+                          mainAxisSpacing: 16,
+                          crossAxisSpacing: 16,
+                        ),
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [
+                          for (final area in areas)
+                            AreaCard(
+                              key: Key('area-${area.first.name}'),
+                              area: area,
+                              earned: earnedStars(area.lessons, stats),
+                              possible: possibleStars(area.lessons),
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) =>
+                                      AreaScreen(group: area.first),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-        ],
-      ),
     );
   }
-}
-
-/// What is left when the filter has taken everything away.
-///
-/// Not an empty screen: a child who has just finished the last lesson should
-/// read that they finished it, and find the way back in the same breath.
-class _NothingLeft extends StatelessWidget {
-  const _NothingLeft();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(32),
-        decoration: BoxDecoration(
-          color: AppColors.correctSoft,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.correct, width: 2),
-        ),
-        child: Column(
-          children: [
-            const Icon(Icons.emoji_events_outlined,
-                size: 64, color: AppColors.correct),
-            const SizedBox(height: 12),
-            Text(
-              context.l10n.lessonsNothingLeftTitle,
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium
-                  ?.copyWith(color: AppColors.correct),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              context.l10n.lessonsNothingLeftText,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 19, color: AppColors.text),
-            ),
-          ],
-        ),
-      );
-}
-
-/// Bolts a child has collected, counted like the stars: over every lesson of
-/// every group they can see, best run once.
-int _earnedBolts(List<LessonGroup> groups, Map<String, LessonStat> stats) {
-  var total = 0;
-  for (final group in groups) {
-    for (final lesson in lessonsInGroup(group)) {
-      total += stats[lesson.id]?.bestBolts ?? 0;
-    }
-  }
-  return total;
-}
-
-/// Stars a child has collected in the groups they can see - each lesson's
-/// best run counted once.
-///
-/// Deliberately over `lessonsInGroup` rather than over what the filter leaves
-/// standing: hiding a finished lesson is a way of tidying the list, not of
-/// giving its stars back. Only a parent unlocking or locking a group changes
-/// what there is to collect.
-int _earnedStars(List<LessonGroup> groups, Map<String, LessonStat> stats) {
-  var total = 0;
-  for (final group in groups) {
-    for (final lesson in lessonsInGroup(group)) {
-      total += stats[lesson.id]?.bestStars ?? 0;
-    }
-  }
-  return total;
-}
-
-int _possibleStars(List<LessonGroup> groups) {
-  var lessons = 0;
-  for (final group in groups) {
-    lessons += lessonsInGroup(group).length;
-  }
-  return lessons * maxStars;
 }
 
 /// One suggestion above the catalogue: with that many lessons on offer, "what
@@ -589,7 +407,7 @@ class _RecommendationCard extends ConsumerWidget {
   }
 }
 
-/// "Deine Aufgaben": the same grid the catalogue groups use, sorted by
+/// "Deine Aufgaben": the same grid the lesson tiles of an area use, sorted by
 /// deadline - the soonest first, and a met one sunk to the end regardless of
 /// its own deadline, since "what's next?" is not what a finished card
 /// answers any more.
@@ -703,157 +521,6 @@ class _AssignmentGroup extends ConsumerWidget {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-/// How many tiles fit side by side before the footer starts losing text.
-///
-/// A practised tile's footer carries six symbols - three stars and three
-/// bolts at 24 dp each - and the time has to fit beside them. Of everything
-/// in that row only the time sits in an `Expanded`, so it is the only part
-/// that gives way, and below roughly 260 dp of tile width it gives way to
-/// nothing: measured at 960 dp with four columns, "125,0 s" was left with
-/// 19 dp and "noch nicht geübt" with 95.
-///
-/// Four columns used to be hard-coded. No test saw it, because the layout
-/// tests render at devicePixelRatio 1 on a 1280 dp screen - the generous
-/// case. A 10" tablet with 1920x1200 pixels reports 960 dp, and that is an
-/// ordinary tablet, not a corner.
-///
-/// The thresholds come out of that 260 dp: with the list's 32 dp of padding
-/// on each side and 16 dp between tiles, n columns need
-/// `276 * n + 48` of width.
-int tileColumns(double width) {
-  if (width >= 1160) return 4;
-  if (width >= 880) return 3;
-  return 2;
-}
-
-class _LessonGroup extends StatelessWidget {
-  final String title;
-  final List<LessonSpec> lessons;
-  final Map<String, LessonStat> stats;
-
-  const _LessonGroup({
-    required this.title,
-    required this.lessons,
-    required this.stats,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.headlineLarge),
-        const SizedBox(height: 12),
-        LayoutBuilder(
-          builder: (context, constraints) => GridView.count(
-            crossAxisCount: tileColumns(constraints.maxWidth),
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 16,
-            crossAxisSpacing: 16,
-            childAspectRatio: 1.4,
-            children: [
-              for (final lesson in lessons)
-                _LessonTile(lesson: lesson, stat: stats[lesson.id]),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _LessonTile extends StatelessWidget {
-  final LessonSpec lesson;
-  final LessonStat? stat;
-
-  const _LessonTile({required this.lesson, required this.stat});
-
-  @override
-  Widget build(BuildContext context) {
-    // Each group in its own pastel, so the catalogue falls into blocks and
-    // the seam between two groups is visible before a heading is read.
-    return Material(
-      color: AppColors.groupTint(lesson.group.index),
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () => StartLessonSheet.show(context, lesson),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: AppColors.groupEdge(lesson.group.index),
-              width: 1.5,
-            ),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                lessonTitle(context.l10n, lesson),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.text,
-                ),
-              ),
-              // The example scales down on a 10" tablet rather than clipping;
-              // three-digit tasks are noticeably wider than two-digit ones.
-              Expanded(
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: LessonExample(lesson: lesson),
-                  ),
-                ),
-              ),
-              Row(
-                children: [
-                  // Three stars on every tile - the empty ones show at a
-                  // glance what is still untouched.
-                  StarRow(
-                    earned: stat?.bestStars ?? 0,
-                    faded: stat == null,
-                    size: 24,
-                  ),
-                  // Bolts only where time is measured, and only once there
-                  // is a time: on an untouched lesson three grey bolts say
-                  // nothing the three grey stars have not already said, and
-                  // six icons crowd out "noch nicht geübt".
-                  if (stat != null && lesson.targetMsPerTask > 0) ...[
-                    const SizedBox(width: 4),
-                    BoltRow(earned: stat!.bestBolts, size: 24),
-                  ],
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      stat == null
-                          ? context.l10n.lessonsNotPractised
-                          : lesson.scored
-                              ? formatPerTask(context.l10n, stat!.bestScoreMs)
-                              : context.l10n.lessonsPractisedTimes(stat!.runs),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        color: AppColors.textMuted,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

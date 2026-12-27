@@ -552,3 +552,20 @@ in allen anderen Sprachen mit Euro.
 
 #86 erledigt (2.21.0) — Neun neue Geldlektionen: Zählen (drei), ganze Euro,
 Umwandeln, Ergänzen, Überschlagen, Einkaufen auf dem Basar (zwei).
+
+---
+Paket 2.22.0.
+
+#87 erledigt (2.22.0) — Der Startbildschirm zeigt die Bereiche als Karten mit
+Beispiel und Sternenstand; ein Tipp öffnet die Lektionen eines Bereichs.
+
+#88 erledigt (2.22.0) — „Zuletzt geübt“: eine Reihe mit den jüngsten Lektionen
+unter der Empfehlung.
+
+#89 erledigt (2.22.0) — Einmaleins vorwärts und rückwärts in einem Bereich, die
+beiden Lektionen einer Reihe nebeneinander.
+
+#90 erledigt (2.22.0) — Die Sprungleiste ist mit dem langen Katalog weggefallen.
+
+#91 erledigt (2.22.0) — Die Kopfzeile lief bei 960 dp über, sobald Sterne und
+Blitze zweistellig waren und eine breite Schrift lief; sie schrumpft jetzt.

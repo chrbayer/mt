@@ -1,0 +1,3 @@
+Neu: Der Startbildschirm zeigt die Bereiche als große Karten mit Beispiel und Sternenstand, darüber „Zuletzt geübt“. Ein Tipp öffnet die Lektionen eines Bereichs. Einmaleins vorwärts und rückwärts stehen jetzt nebeneinander.
+
+Alle Ergebnisse, Sterne und Zeiten bleiben erhalten.

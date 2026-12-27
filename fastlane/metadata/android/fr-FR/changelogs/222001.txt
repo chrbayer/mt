@@ -1,0 +1,3 @@
+Nouveau : l’écran d’accueil montre les domaines en grandes cartes avec un exemple et les étoiles, et au-dessus « Fait récemment ». Un appui ouvre les leçons d’un domaine. Les tables, à l’endroit et à l’envers, sont côte à côte.
+
+Tous les résultats, étoiles et temps restent.

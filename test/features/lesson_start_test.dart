@@ -15,6 +15,8 @@ import 'package:mathe_trainer/providers.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';
 import 'package:mathe_trainer/l10n/lesson_texts.dart';
 
+import '../support/open_area.dart';
+
 /// The path from the lesson tile through the start sheet into a run. This was
 /// broken once: the sheet looked up its Navigator *after* popping itself, so
 /// both buttons did nothing at all.
@@ -54,34 +56,25 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Off-screen slivers are not built at all, so a tile further down has to
-  /// be scrolled into existence before it can be found, let alone tapped.
-  ///
-  /// The check runs on the unfiltered finder: `.first` on an empty one throws
-  /// rather than reporting emptiness.
-  Future<Finder> scrollToText(WidgetTester tester, String text) async {
-    final all = find.text(text);
-    for (var i = 0; i < 15 && all.evaluate().isEmpty; i++) {
-      await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
-      await tester.pumpAndSettle();
-    }
-    final target = all.first;
-    await tester.ensureVisible(target);
-    await tester.pumpAndSettle();
-    return target;
+  /// Opens the area of [group] and scrolls to [text] among its lessons.
+  Future<Finder> lessonInArea(
+      WidgetTester tester, LessonGroup group, String text) async {
+    await openArea(tester, group);
+    final target = find.text(text);
+    await scrollTo(tester, target, scrollKey: 'area');
+    return target.first;
   }
 
   Future<void> openSheet(WidgetTester tester) async {
-    await tester.tap(await scrollToText(tester, 'Plus mit Zehnerübergang'));
+    await tester.tap(await lessonInArea(
+        tester, LessonGroup.upTo20, 'Plus mit Zehnerübergang'));
     await tester.pumpAndSettle();
     expect(find.text('Wie viele Aufgaben?'), findsOneWidget);
   }
 
-  /// A group heading in the catalogue - its name is on a jump chip too.
-  Finder headingText(String text) => find.descendant(
-        of: find.byKey(const Key('catalogue')),
-        matching: find.text(text),
-      );
+  /// The title of an area card on the start screen.
+  Finder cardTitle(LessonGroup group, String text) =>
+      find.descendant(of: areaCard(group), matching: find.text(text));
 
   testWidgets('the explanation is hidden until the help icon is tapped',
       (tester) async {
@@ -147,24 +140,28 @@ void main() {
       (tester) async {
     await pumpHome(tester);
 
-    // Off-screen slivers are not built, so each heading only exists once it
-    // has been scrolled to.
-    expect(headingText('Erste Schritte'), findsOneWidget);
-    for (final heading in [
-      'Bis 10',
-      'Bis 20',
-      'Bis 100',
-      'Bis 1000',
-      'Einmaleins',
-      'Mal und Geteilt',
-      'Uhrzeit und Zeitspannen',
-      'Geld',
-    ]) {
-      for (var i = 0; i < 12 && find.text(heading).evaluate().isEmpty; i++) {
-        await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
-        await tester.pumpAndSettle();
-      }
-      expect(headingText(heading), findsOneWidget, reason: heading);
+    const titles = {
+      LessonGroup.firstSteps: 'Erste Schritte',
+      LessonGroup.upTo10: 'Bis 10',
+      LessonGroup.upTo20: 'Bis 20',
+      LessonGroup.upTo100: 'Bis 100',
+      LessonGroup.upTo1000: 'Bis 1000',
+      LessonGroup.timesTables: 'Einmaleins',
+      LessonGroup.timesAndDivision: 'Mal und Geteilt',
+      LessonGroup.everyday: 'Uhrzeit und Zeitspannen',
+      LessonGroup.money: 'Geld',
+    };
+    for (final entry in titles.entries) {
+      expect(cardTitle(entry.key, entry.value), findsOneWidget,
+          reason: entry.value);
+    }
+    // Smallest first, reading the grid line by line.
+    var last = const Offset(-1, -1);
+    for (final group in titles.keys) {
+      final at = tester.getTopLeft(areaCard(group));
+      expect(at.dy > last.dy || (at.dy == last.dy && at.dx > last.dx), isTrue,
+          reason: '$group');
+      last = at;
     }
   });
 
@@ -182,15 +179,21 @@ void main() {
 
     await pumpHome(tester);
 
-    expect(headingText('Erste Schritte'), findsOneWidget);
-    await scrollToText(tester, 'Bis 10');
-    expect(headingText('Bis 10'), findsOneWidget);
+    expect(
+        cardTitle(LessonGroup.firstSteps, 'Erste Schritte'), findsOneWidget);
+    expect(cardTitle(LessonGroup.upTo10, 'Bis 10'), findsOneWidget);
     // Scrolling to the bottom must not turn up the hidden ones.
     for (var i = 0; i < 6; i++) {
-      await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -500));
+      await tester.drag(
+          find.byKey(const Key('catalogue')), const Offset(0, -500));
       await tester.pumpAndSettle();
     }
     expect(find.text('Bis 100'), findsNothing);
+    expect(areaCard(LessonGroup.upTo100), findsNothing);
+    // The backwards tables are still on, and now stand on their own.
+    expect(areaCard(LessonGroup.timesTables), findsNothing);
+    expect(cardTitle(LessonGroup.reverseTimesTables, 'Einmaleins rückwärts'),
+        findsOneWidget);
     expect(find.text('Einmaleins'), findsNothing);
   });
 
@@ -210,7 +213,7 @@ void main() {
   testWidgets('every tile wears its stars, empty ones included',
       (tester) async {
     await pumpHome(tester);
-    await scrollToText(tester, 'Wie viele? (Reihe)');
+    await lessonInArea(tester, LessonGroup.firstSteps, 'Wie viele? (Reihe)');
 
     // Nothing practised yet: every tile shows three outlines, which is what
     // says "still open" without a word. Scoped to StarRow, because the total
@@ -224,6 +227,7 @@ void main() {
     );
     expect(find.byIcon(Icons.star_outline_rounded), findsWidgets);
     expect(find.text('noch nicht geübt'), findsWidgets);
+    // The area's own total.
     expect(find.textContaining('0 von '), findsOneWidget);
   });
 
@@ -259,15 +263,21 @@ void main() {
     await run('partners_of_ten', 0);
     await run('partners_of_ten', 0);
     await pumpHome(tester);
-    expect(find.textContaining('3 von '), findsOneWidget);
+    // The total in the app bar, and the same three on the area's card.
+    final total = find.descendant(
+        of: find.byType(AppBar), matching: find.textContaining('3 von '));
+    expect(total, findsOneWidget);
 
     // A second lesson, two stars: 20 % wrong.
     await run('add_10', 2);
     await pumpHome(tester);
-    expect(find.textContaining('5 von '), findsOneWidget);
+    expect(
+        find.descendant(
+            of: find.byType(AppBar), matching: find.textContaining('5 von ')),
+        findsOneWidget);
 
-    // Both lessons live in "Bis 10", which starts below the fold.
-    await scrollToText(tester, 'Verliebte Zahlen');
+    // Both lessons live in "Bis 10".
+    await lessonInArea(tester, LessonGroup.upTo10, 'Verliebte Zahlen');
     expect(
       find.descendant(
         of: find.byType(StarRow),
@@ -349,10 +359,10 @@ void main() {
 
   testWidgets('the very first lesson is the gentlest one', (tester) async {
     await pumpHome(tester);
+    await openArea(tester, LessonGroup.firstSteps);
 
-    final heading = tester.getRect(headingText('Erste Schritte'));
     final first = tester.getRect(find.text('Wie viele? (Reihe)'));
-    expect(first.top, greaterThan(heading.top));
+    expect(first.top, lessThan(300));
     expect(first.left, lessThan(400));
   });
 }

@@ -1,0 +1,3 @@
+Novità: la schermata iniziale mostra le aree come grandi schede con un esempio e le stelle, e sopra «Ultimi esercizi». Un tocco apre le lezioni di un’area. Le tabelline, dritte e al contrario, ora sono affiancate.
+
+Tutti i risultati, le stelle e i tempi restano.

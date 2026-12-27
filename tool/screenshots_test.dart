@@ -38,7 +38,7 @@ import 'package:mathe_trainer/theme/app_theme.dart';
 /// **The run ends with one reported failure and that is expected.** Each
 /// sound player opens an event channel whose name carries its own uuid, so
 /// those cannot be mocked away by name, and the complaint arrives long after
-/// the picture is written. Every one of the eight files is renewed
+/// the picture is written. Every one of the files is renewed
 /// regardless - check the folder, not the exit code.
 const _out = '../fastlane/metadata/android/de-DE/images/tenInchScreenshots';
 
@@ -398,6 +398,22 @@ void main() {
   testWidgets('09 Aufgaben (Kind)', (tester) async {
     await giveAssignments();
     await shoot(tester, '09-aufgaben.png', const LessonHomeScreen());
+  });
+
+  testWidgets('11 Bereich', (tester) async {
+    // Through the start screen, so the picture has the way back on it.
+    await shoot(
+      tester,
+      '11-bereich.png',
+      const LessonHomeScreen(),
+      after: (t) async {
+        final card = find.byKey(const Key('area-timesTables'));
+        await t.ensureVisible(card);
+        await t.pumpAndSettle();
+        await t.tap(card);
+        await t.pumpAndSettle();
+      },
+    );
   });
 
   testWidgets('10 Aufgaben (Eltern)', (tester) async {

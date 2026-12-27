@@ -1,0 +1,3 @@
+New: the start screen shows the areas as large cards with an example and your stars, with “Practiced last” above. A tap opens the lessons of an area. Times tables forwards and backwards now sit side by side.
+
+All results, stars and times are kept.

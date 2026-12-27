@@ -737,6 +737,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tout est fait ! Les missions accomplies sont masquées.';
 
   @override
+  String get lessonsAreasHeading => 'Domaines';
+
+  @override
+  String get lessonsRecentHeading => 'Fait récemment';
+
+  @override
+  String get areaNothingLeftText =>
+      'Ce que tu sais faire ici est masqué. Le filtre en haut fait revenir les leçons.';
+
+  @override
+  String get areaUnavailable =>
+      'Ce domaine n’est pas disponible ici pour le moment.';
+
+  @override
   String get lessonsNotPractised => 'pas encore fait';
 
   @override

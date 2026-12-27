@@ -60,8 +60,8 @@ no network.
   between (`3 ♥ ?`), and asked in both directions: from 3 to 7 as well as from 7
   to 3.
 * **Each group has its own color**: the tiles sit on a light pastel tone per
-  group, so that the catalog breaks into blocks and you can see the seam between
-  two groups before reading a heading. The order is not arbitrary — the number
+  group, so that you recognize an area before reading its title — on its card
+  just as on the tiles inside. The order is not arbitrary — the number
   ranges run from cool mint through sky blue to lavender, and the times tables
   run warm from sunny yellow through apricot to rosé. Rising difficulty thus gets
   a direction instead of nine unconnected colors. A test checks, for every tone,
@@ -164,9 +164,11 @@ no network.
 * **Review**: a quarter of each round is made of problems this child was slow or
   wrong on recently. Only the latest three attempts at a problem count, so what
   is solid again drops out. Can be switched off per profile.
-* **Jump bar**: from three groups on, the catalog has one chip per group on top,
-  in the group's color; a tap goes straight there.
-* **Recommendation**: above the catalog there is a suggestion — first a shaky
+* **Areas**: the start screen shows one large card per area with an example and
+  the stars collected; a tap opens its lessons. Times tables forwards and
+  backwards share one area, the two lessons of a row side by side.
+* **Practiced last**: one row of the latest lessons leads straight back.
+* **Recommendation**: above the areas there is a suggestion — first a shaky
   lesson, otherwise something new, otherwise something not practiced for a long
   time.
 * **Stars**: each lesson tile shows its three stars — filled in as many as the best
@@ -305,6 +307,7 @@ completed rounds with at least 10 problems make it onto the leaderboards.
 lib/
   domain/      Business logic, with no Flutter imports at all, fully tested
     lesson.dart          Lesson catalog as constants with stable IDs
+    catalogue_area.dart  Areas of the start screen, "Practiced last"
     task.dart            A problem and the result of a problem
     task_generator.dart  Deterministic generation from a seed
     scoring.dart         Time per problem, stars, bolts, time formatting

@@ -726,6 +726,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Alles erledigt! Die fertigen Aufgaben sind ausgeblendet.';
 
   @override
+  String get lessonsAreasHeading => 'Bereiche';
+
+  @override
+  String get lessonsRecentHeading => 'Zuletzt geübt';
+
+  @override
+  String get areaNothingLeftText =>
+      'Was du hier kannst, ist gerade ausgeblendet. Über den Filter oben kommen die Lektionen zurück.';
+
+  @override
+  String get areaUnavailable => 'Diesen Bereich gibt es hier gerade nicht.';
+
+  @override
   String get lessonsNotPractised => 'noch nicht geübt';
 
   @override

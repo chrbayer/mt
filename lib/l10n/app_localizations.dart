@@ -1211,6 +1211,30 @@ abstract class AppLocalizations {
   /// **'Alles erledigt! Die fertigen Aufgaben sind ausgeblendet.'**
   String get lessonsAssignmentsAllDone;
 
+  /// No description provided for @lessonsAreasHeading.
+  ///
+  /// In de, this message translates to:
+  /// **'Bereiche'**
+  String get lessonsAreasHeading;
+
+  /// No description provided for @lessonsRecentHeading.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuletzt geübt'**
+  String get lessonsRecentHeading;
+
+  /// No description provided for @areaNothingLeftText.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du hier kannst, ist gerade ausgeblendet. Über den Filter oben kommen die Lektionen zurück.'**
+  String get areaNothingLeftText;
+
+  /// No description provided for @areaUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Bereich gibt es hier gerade nicht.'**
+  String get areaUnavailable;
+
   /// No description provided for @lessonsNotPractised.
   ///
   /// In de, this message translates to:

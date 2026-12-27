@@ -58,8 +58,8 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   einem Herz dazwischen (`3 ♥ ?`), und in beide Richtungen abgefragt: von 3
   nach 7 genauso wie von 7 nach 3.
 * **Jede Gruppe hat ihre Farbe**: die Kacheln liegen in einem hellen Pastellton
-  je Gruppe, damit der Katalog in Blöcke zerfällt und man die Naht zwischen
-  zwei Gruppen sieht, bevor man eine Überschrift liest. Die Reihenfolge ist
+  je Gruppe, damit man die Bereiche wiedererkennt, bevor man den Titel liest —
+  auf der Bereichskarte genauso wie auf den Kacheln darin. Die Reihenfolge ist
   nicht beliebig — die Zahlenräume laufen kühl von Minze über Himmelblau nach
   Lavendel, das Einmaleins warm von Sonne über Apricot nach Rosé; die
   wachsende Schwierigkeit bekommt damit eine Richtung statt neun unverbundener
@@ -171,9 +171,13 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   Lektionen, die ihren Vorrat vollständig durchgehen — verliebte Zahlen,
   Uhrzeit sagen — rücken die schweren Aufgaben stattdessen an den Anfang:
   ein Durchgang, der kürzer ist als der Vorrat, ließe sie sonst zufällig aus.
-* **Sprungleiste**: ab drei Bereichen steht über dem Katalog je Bereich eine
-  Marke in seiner Farbe; ein Tipp führt direkt dorthin.
-* **Empfehlung**: über dem Katalog steht ein Vorschlag — erst ein Wackelkandidat
+* **Bereiche**: der Startbildschirm zeigt je Bereich eine große Karte mit
+  Beispiel und Sternenstand; ein Tipp öffnet seine Lektionen. Einmaleins und
+  Einmaleins rückwärts teilen sich einen Bereich, die beiden Lektionen einer
+  Reihe stehen nebeneinander.
+* **Zuletzt geübt**: eine Reihe mit den jüngsten Lektionen führt ohne Umweg
+  zurück.
+* **Empfehlung**: über den Bereichen steht ein Vorschlag — erst ein Wackelkandidat
   (gemessen an den letzten drei Durchgängen),
   sonst etwas Neues, sonst etwas lange nicht Geübtes.
 * **Sterne**: jede Lektionskachel trägt ihre drei Sterne — gefüllt, so viele
@@ -325,6 +329,7 @@ Durchgänge mit mindestens 10 Aufgaben.
 lib/
   domain/      Fachlogik, ohne jeden Flutter-Import und vollständig getestet
     lesson.dart          Lektionskatalog als Konstanten mit stabilen IDs
+    catalogue_area.dart  Bereiche des Startbildschirms, „Zuletzt geübt“
     task.dart            Aufgabe und Ergebnis einer Aufgabe
     task_generator.dart  deterministische Erzeugung aus einem Seed
     scoring.dart         Punktzeit, Sterne, Blitze, Zeitformatierung

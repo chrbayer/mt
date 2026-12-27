@@ -734,6 +734,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tutto fatto! I compiti svolti sono nascosti.';
 
   @override
+  String get lessonsAreasHeading => 'Aree';
+
+  @override
+  String get lessonsRecentHeading => 'Ultimi esercizi';
+
+  @override
+  String get areaNothingLeftText =>
+      'Ciò che sai fare qui è nascosto. Con il filtro in alto tornano le lezioni.';
+
+  @override
+  String get areaUnavailable => 'Quest’area qui non è disponibile adesso.';
+
+  @override
   String get lessonsNotPractised => 'non ancora fatto';
 
   @override

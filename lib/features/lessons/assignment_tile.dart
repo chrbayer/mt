@@ -13,7 +13,7 @@ import '../../l10n/lesson_texts.dart';
 import '../../l10n/formatters.dart';
 
 /// A card for one lesson of one open assignment - the same catalogue tile as
-/// [LessonHomeScreen]'s `_LessonTile`, right down to the grid, the radius,
+/// `LessonTile`, right down to the grid, the radius,
 /// the border and the lesson group's own pastel: it is the same lesson,
 /// after all, and only the footer says something different.
 ///

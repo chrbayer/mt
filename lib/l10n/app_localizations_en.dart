@@ -735,6 +735,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'All done! Completed assignments are hidden.';
 
   @override
+  String get lessonsAreasHeading => 'Areas';
+
+  @override
+  String get lessonsRecentHeading => 'Practiced last';
+
+  @override
+  String get areaNothingLeftText =>
+      'What you can do here is hidden right now. The filter at the top brings the lessons back.';
+
+  @override
+  String get areaUnavailable => 'This area is not available here right now.';
+
+  @override
   String get lessonsNotPractised => 'not practiced yet';
 
   @override
@@ -1682,7 +1695,7 @@ class AppLocalizationsEn extends AppLocalizations {
       '2300 + 400, 5600 − 200: calculate with whole hundreds. Here it can also go past a thousand.';
 
   @override
-  String get lessonRoundGapTitle => 'Thousands and hundreds: missing number';
+  String get lessonRoundGapTitle => 'Thousands, hundreds: missing number';
 
   @override
   String get lessonRoundGapDesc =>

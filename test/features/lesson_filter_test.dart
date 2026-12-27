@@ -13,8 +13,9 @@ import 'package:mathe_trainer/features/common/star_row.dart';
 import 'package:mathe_trainer/features/lessons/lesson_home_screen.dart';
 import 'package:mathe_trainer/providers.dart';
 import 'package:mathe_trainer/theme/app_theme.dart';
-import 'package:mathe_trainer/l10n/lesson_texts.dart';
 import 'package:mathe_trainer/l10n/choice_texts.dart';
+
+import '../support/open_area.dart';
 
 /// Hiding what is done turns a catalogue of seventy-five into a to-do list.
 void main() {
@@ -96,27 +97,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
   }
 
-  /// Group headings are unique; lesson titles are not - "Plus mit
-  /// Zehnerübergang" exists in three number ranges. So the screen is checked
-  /// by what a whole group does, and the per-lesson rule by its own test.
-  Future<bool> showsGroup(WidgetTester tester, LessonGroup group) async {
-    // Back to the top first: the list keeps its offset across a re-pump, so
-    // a second look would otherwise start below what it is searching for.
-    await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, 12000));
-    await tester.pump();
-
-    // Inside the list only: the jump chips carry the same names.
-    final heading = find.descendant(
-      of: find.byKey(const Key('catalogue')),
-      matching: find.text(groupTitle(deL10n, group)),
-    );
-    for (var i = 0; i < 30; i++) {
-      if (heading.evaluate().isNotEmpty) return true;
-      await tester.drag(find.byKey(const Key('catalogue')), const Offset(0, -400));
-      await tester.pump();
-    }
-    return heading.evaluate().isNotEmpty;
-  }
+  /// Lesson titles are not unique - "Plus mit Zehnerübergang" exists in
+  /// three number ranges. So the screen is checked by what a whole group
+  /// does, and the per-lesson rule by its own test: a group whose lessons are
+  /// all filtered away has no card.
+  Future<bool> showsGroup(WidgetTester tester, LessonGroup group) async =>
+      areaCard(group).evaluate().isNotEmpty;
 
   /// Every lesson of "Uhrzeit und Geld", done at the given pace.
   Future<void> finishEveryday({required int msPerTask}) async {
@@ -253,8 +239,8 @@ void main() {
   group('the totals in the status line', () {
     /// Reads the two badges off the app bar: stars first, then bolts.
     List<String> badges(WidgetTester tester) => [
-          for (final total in tester.widgetList<StarTotal>(
-              find.byType(StarTotal)))
+          for (final total in tester.widgetList<StarTotal>(find.descendant(
+              of: find.byType(AppBar), matching: find.byType(StarTotal))))
             total.possible == null
                 ? '${total.earned}'
                 : '${total.earned} von ${total.possible}',

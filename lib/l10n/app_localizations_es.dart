@@ -736,6 +736,19 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Todo hecho! Las tareas terminadas están ocultas.';
 
   @override
+  String get lessonsAreasHeading => 'Zonas';
+
+  @override
+  String get lessonsRecentHeading => 'Lo último';
+
+  @override
+  String get areaNothingLeftText =>
+      'Lo que ya sabes aquí está oculto. Con el filtro de arriba vuelven las lecciones.';
+
+  @override
+  String get areaUnavailable => 'Esta zona no está disponible aquí ahora.';
+
+  @override
   String get lessonsNotPractised => 'todavía sin practicar';
 
   @override

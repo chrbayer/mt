@@ -388,18 +388,62 @@ Nächste, was der Katalog hat, das Schuljahr geht bis zur Million. Es ist ein
 grober Anhalt, keine Regel. Das Lehrwerk wird in Oberfläche, README und
 Store-Texten nicht genannt.
 
-## Sprungleiste im Katalog
+## Bereiche, Startbildschirm, Bereichsbildschirm
 
-Zwischen Kopfzeile und Liste steht je angebotenem Bereich (nach dem Filter)
-eine Marke in seiner Farbe; ein Tipp rollt seine Überschrift nach oben. Erst
-ab **drei** Bereichen — bei zweien gibt es nichts zu überspringen.
+Mit 122 Lektionen war der Startbildschirm eine einzige lange Rolle, und die
+Sprungleiste darüber (2.18.0) nur ein Pflaster: was ein Kind sucht, lag
+irgendwo darin. Seit 2.22.0 zeigt der Start nur die **Bereiche**, die Lektionen
+liegen einen Tipp dahinter; die Sprungleiste ist weg.
 
-Der Katalog ist deshalb ein `SingleChildScrollView` mit `Column` und **kein
-`ListView`**: der baut nur, was in Bildschirmnähe liegt, ein ferner Bereich
-hätte keinen Kontext, zu dem man rollen könnte. Ganz gebaut trifft schon der
-erste Tipp, auch beim letzten Bereich. In Tests steht jeder Bereichsname
-zweimal da (Marke und Überschrift); wer die Überschrift meint, sucht unterhalb
-von `Key('catalogue')`.
+Ein **Bereich** (`domain/catalogue_area.dart`) ist reine Darstellung: eine oder
+mehrere `LessonGroup` hinter einer Karte. Gespeichert, freigeschaltet und
+gezählt wird weiter die Gruppe — die Schalter im Profil bleiben einer je
+Gruppe. Nur „Einmaleins" und „Einmaleins rückwärts" teilen sich einen Bereich,
+wenn **beide** an sind (Titel und Farbe der Vorwärtsgruppe); ist eine aus,
+steht die andere mit eigenem Titel allein.
+
+Von oben nach unten: „Deine Aufgaben", Pausenhinweis, Empfehlung, „Zuletzt
+geübt", die Bereichskarten (`Key('catalogue')` auf der Rolle).
+
+* **Zuletzt geübt** (`recentLessons`): nach `LessonStat.lastPlayed`, eine Zeile
+  mit so vielen kleinen Karten wie `tileColumns`, nur aus sichtbaren Gruppen
+  und nur, was der Filter stehen lässt. Ohne die Empfehlung und ohne das, was
+  oben als Karte liegt — auch eine als erledigt ausgeblendete. Gemessen wird
+  dafür `stillShown`, nicht „offene Aufgabe": eine einmalige von letzter Woche
+  bleibt offen in der Datenbank und nähme ihre Lektion sonst für immer aus der
+  Zeile. Ohne Geübtes weder Überschrift noch Lücke. Auf der Karte
+  steht klein der Bereich: „Minus mit Platzhalter" gibt es viermal. Die Karten sind bewusst
+  flach: auf 960×600 muss die erste Bereichskarte noch zu sehen sein, ein Test
+  verlangt 60 dp.
+* **Bereichskarten** (`AreaCard`): feste Höhe statt Seitenverhältnis, Titel,
+  ein Beispiel (je Gruppe fest in `areaExampleIds`) und „12 von 33" mit Balken,
+  ab vollem Stand mit Haken — antippbar bleibt sie. Gezählt wird über **alle**
+  Lektionen des Bereichs (`catalogue_progress.dart`, dieselben Funktionen wie
+  die Kopfzeile), nie über das, was der Filter stehen lässt. Hat der Filter
+  alle weggenommen, fehlt die Karte; fehlen alle Karten, steht `NothingLeft`.
+  Für die Semantik ist die Karte **ein** Knopf.
+
+Der **Bereichsbildschirm** (`area_screen.dart`) bekommt nur die Gruppe und
+beobachtet Kind, Filter und Ergebnisse selbst — ein beendeter Durchgang und ein
+geänderter Filter wirken sofort. Er lauscht auch selbst auf `usersProvider`:
+Riverpod hält die Abos eines verdeckten Bildschirms an, der Start darunter
+bekäme die Filteränderung also erst beim Zurückgehen. Das Filtermenü ist
+dasselbe Widget wie auf dem Start (`CatalogueFilterMenu`), der
+Aufgaben-Schalter nur dort.
+
+Im gemeinsamen Einmaleins stehen die beiden Lektionen einer Reihe
+**nebeneinander**, vorwärts links, rückwärts rechts (`tablePairs`, gepaart über
+`timesTable`, nicht über die Position), zuletzt die beiden gemischten. Ab vier
+Spalten zwei Paare je Zeile. Nimmt der Filter eine Hälfte, bleibt ihr Platz
+**leer** — Mal links, Geteilt rechts ist die Aussage der Anordnung; ein Paar,
+das ganz fehlt, verschwindet. Die Kacheln sind dort flacher als üblich, damit
+mehrere Reihen auf den Schirm passen.
+
+In Tests führt der Weg zu einer Lektion über `openArea` aus
+`test/support/open_area.dart`; die Rolle des Bereichs heißt `Key('area')`.
+
+Die Kopfzeile des Starts liegt in einem `FittedBox(scaleDown)`: mit dreistelligem
+Sternstand und einem Namen war sie auf 960 dp nicht mehr sicher breit genug.
 
 ## Datenbank
 
@@ -413,9 +457,10 @@ Migration überleben. Auf den Tablets liegen echte Ergebnisse.
 
 ## Wie viele Kacheln nebeneinander
 
-`tileColumns` in `lesson_home_screen.dart` entscheidet es nach der Breite:
-vier ab 1160 dp, drei ab 880, sonst zwei. Kachelkatalog und „Deine Aufgaben"
-benutzen dieselbe Funktion, damit die beiden Raster nicht auseinanderlaufen.
+`tileColumns` in `lesson_tile.dart` entscheidet es nach der Breite: vier ab
+1160 dp, drei ab 880, sonst zwei. Die Lektionskacheln eines Bereichs, „Deine
+Aufgaben", „Zuletzt geübt" und die Bereichskarten benutzen dieselbe Funktion,
+damit die Raster nicht auseinanderlaufen.
 
 Die Zahl kommt nicht aus dem Gefühl, sondern aus der Fußzeile. Eine geübte
 Kachel trägt dort sechs Symbole — drei Sterne und drei Blitze zu je 24 dp —
@@ -1771,8 +1816,8 @@ davon, ob der Durchgang tatsächlich stattgefunden hat.
 Für den Kinderbildschirm ist eine Aufgabe eine **Karteikarte wie im
 Katalog**, keine Liste: `AssignmentTile` in
 `lib/features/lessons/assignment_tile.dart` verwendet dasselbe Raster, denselben
-Rahmen und denselben Pastellton der Lektionsgruppe wie `_LessonTile` in
-`lesson_home_screen.dart` — es ist dieselbe Lektion, nur die Fußzeile sagt
+Rahmen und denselben Pastellton der Lektionsgruppe wie `LessonTile` in
+`lesson_tile.dart` — es ist dieselbe Lektion, nur die Fußzeile sagt
 etwas anderes. Erledigt heißt **gedämpft, nicht gesperrt**: die Karte bleibt
 antippbar, denn diese App verbietet nie das Üben, dieselbe Linie wie beim
 Tagesdeckel selbst. Sie bleibt bis zum Ende des Zeitraums stehen — der Haken
