@@ -31,6 +31,20 @@ List<String> hintLines(AppLocalizations l10n, Task task, TaskHint hint) =>
           l10n.hintColumnByColumn,
           for (final step in columns) _step(l10n, step, false),
         ],
+      TimesHint(:final factor, :final columns) => [
+          l10n.hintColumnByColumn,
+          for (final column in columns)
+            '${column.digit} ${l10n.taskTimesSign} $factor'
+                '${column.carry == 0 ? '' : ' ${symbolOf(Operation.add)} '
+                    '${column.carry}'} = ?',
+        ],
+      DivisionHint(:final divisor, :final partials) => [
+          l10n.hintDivisionSteps,
+          // The question in full once, then only what changes.
+          l10n.hintHowOften(divisor, partials.first),
+          for (final partial in partials.skip(1))
+            l10n.hintHowOftenNext(partial),
+        ],
       MoneyConvertHint(:final steps) => [
           '${l10n.moneyCoinEuros(1)} = ${l10n.moneyCoinCents(100)}',
           for (final step in steps) _step(l10n, step, false),
@@ -132,7 +146,8 @@ String taskSolution(AppLocalizations l10n, Task task, ClockSpeech speech) =>
       TaskForm.convert =>
         renderTask(l10n, task, '${task.expected}',
             '${task.expectedSecond ?? ''}'),
-      TaskForm.remainder =>
+      TaskForm.remainder ||
+      TaskForm.writtenMulDiv =>
         renderTask(l10n, task, '${task.result}', '${task.remainder}'),
       TaskForm.money => renderTask(l10n, task, formatMoney(l10n, task.result)),
       TaskForm.clock => renderTask(l10n, task, ''),
@@ -183,6 +198,7 @@ String taskWithSolution(
     TaskForm.spanEnd ||
     TaskForm.convert ||
     TaskForm.column ||
+    TaskForm.writtenMulDiv ||
     TaskForm.moneyCount ||
     TaskForm.moneyWhole ||
     TaskForm.moneyConvert ||

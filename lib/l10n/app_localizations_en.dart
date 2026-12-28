@@ -2389,6 +2389,111 @@ class AppLocalizationsEn extends AppLocalizations {
       'Numbers up to 9999 in columns. Work and type from right to left; you can tap notes above the line.';
 
   @override
+  String get groupWrittenMulDiv => 'Written Multiply and Divide';
+
+  @override
+  String get hintDivisionSteps => 'From left to right:';
+
+  @override
+  String hintHowOften(int divisor, int partial) {
+    return 'How often does $divisor go into $partial?';
+  }
+
+  @override
+  String hintHowOftenNext(int partial) {
+    return '… into $partial?';
+  }
+
+  @override
+  String divisionNoteSlot(int position) {
+    return 'Note, remainder after digit $position from the left';
+  }
+
+  @override
+  String get lessonWrittenMulPlainTitle => 'Times, no carrying';
+
+  @override
+  String get lessonWrittenMulPlainDesc =>
+      'Work from the right: the ones first. Type the answer from right to left, too.';
+
+  @override
+  String get lessonWrittenMulOneTitle => 'Times, one carry';
+
+  @override
+  String get lessonWrittenMulOneDesc =>
+      'There is one carry. Type from right to left. To note it: tap the small box, then the number.';
+
+  @override
+  String get lessonWrittenMulMoreTitle => 'Times, more carrying';
+
+  @override
+  String get lessonWrittenMulMoreDesc =>
+      'Note your carries in the small boxes: tap one, then the number. Type the answer from right to left.';
+
+  @override
+  String get lessonWrittenMulZeroTitle => 'Times with a zero';
+
+  @override
+  String get lessonWrittenMulZeroDesc =>
+      'There is a 0 in the middle. Work out 0 times too, and add the carry. Type from right to left.';
+
+  @override
+  String get lessonWrittenMulBigTitle => 'Big numbers times';
+
+  @override
+  String get lessonWrittenMulBigDesc =>
+      'Four digits times one digit. Work and type from right to left. The small boxes are for your notes.';
+
+  @override
+  String get lessonWrittenDivPlainTitle => 'Divide, no carrying';
+
+  @override
+  String get lessonWrittenDivPlainDesc =>
+      'Divide from left to right, digit by digit. Type the answer as usual. You do not need the small boxes yet.';
+
+  @override
+  String get lessonWrittenDivCarryTitle => 'Divide, carry over';
+
+  @override
+  String get lessonWrittenDivCarryDesc =>
+      'What is left over goes to the next digit. Note it in the small box: tap it, then the number.';
+
+  @override
+  String get lessonWrittenDivFirstTitle => 'Two digits first';
+
+  @override
+  String get lessonWrittenDivFirstDesc =>
+      'If the first digit is too small, take two at once. The small boxes help you remember.';
+
+  @override
+  String get lessonWrittenDivZeroTitle => 'Zero in the answer';
+
+  @override
+  String get lessonWrittenDivZeroDesc =>
+      'If the number does not fit even once, write a 0 in the answer. Note leftovers in the small boxes.';
+
+  @override
+  String get lessonWrittenDivRestTitle => 'Divide, remainder';
+
+  @override
+  String get lessonWrittenDivRestDesc =>
+      'Something is left at the end: type the answer first, then the remainder. Use the small boxes on the way.';
+
+  @override
+  String get lessonWrittenDivBigTitle => 'Big numbers divided';
+
+  @override
+  String get lessonWrittenDivBigDesc =>
+      'Divide four-digit numbers from left to right. Note what is left over in the small boxes.';
+
+  @override
+  String get lessonWrittenMulDivMixedTitle => 'Times and divide mixed';
+
+  @override
+  String get lessonWrittenMulDivMixedDesc =>
+      'Look at the sign! Times is typed from right to left, divide from left to right. Small boxes are for notes.';
+
+  @override
   String get groupMoney => 'Money';
 
   @override

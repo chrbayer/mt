@@ -35,11 +35,35 @@ void main() {
   test('the targets of the money lessons added in 2.21.0', () {
     expect({for (final id in _money.keys) id: lessonById(id).targetMsPerTask},
         _money);
+  });
+
+  test('the targets of the written times and divided lessons of 2.23.0', () {
+    expect({for (final id in _mulDiv.keys) id: lessonById(id).targetMsPerTask},
+        _mulDiv);
     expect(
-        _pinned.length + _added.length + _written.length + _money.length,
+        _pinned.length +
+            _added.length +
+            _written.length +
+            _money.length +
+            _mulDiv.length,
         lessonCatalog.length);
   });
 }
+
+const _mulDiv = {
+  'written_mul_plain': 12000,
+  'written_mul_one': 15000,
+  'written_mul_more': 19000,
+  'written_mul_zero': 16000,
+  'written_mul_big': 25000,
+  'written_div_plain': 12000,
+  'written_div_carry': 20000,
+  'written_div_first': 20000,
+  'written_div_zero': 20000,
+  'written_div_rest': 26000,
+  'written_div_big': 30000,
+  'written_mul_div_mixed': 20000,
+};
 
 const _money = {
   'money_count_cents': 10000,

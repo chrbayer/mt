@@ -533,10 +533,9 @@ Paket 2.20.0.
 Plus und Minus untereinander, Eingabe von rechts nach links, antippbare
 Merkzahlen, Tipp Spalte für Spalte.
 
-#82 offen — Wer seit 2.18.0 das Profil nicht gespeichert hat und bis 1000 übt,
-bekommt „Runden und Überschlagen", aber nicht „Schriftlich rechnen": die
-Nachbarregel misst nur gegen bekannte Bereiche, und beide Nachbarn sind unbekannt
-oder aus. Im Elternbereich einschaltbar.
+#82 erledigt (2.23.0) — Wer seit 2.18.0 das Profil nicht gespeichert hat und bis
+1000 übt, bekommt jetzt auch „Schriftlich rechnen": die Nachbarregel misst gegen
+den nächsten **bekannten** Bereich auf jeder Seite und überspringt neue.
 
 ---
 Paket 2.21.0.
@@ -569,3 +568,16 @@ beiden Lektionen einer Reihe nebeneinander.
 
 #91 erledigt (2.22.0) — Die Kopfzeile lief bei 960 dp über, sobald Sterne und
 Blitze zweistellig waren und eine breite Schrift lief; sie schrumpft jetzt.
+
+---
+Paket 2.23.0.
+
+#92 erledigt (2.23.0) — Neuer Bereich „Schriftlich mal und geteilt" mit zwölf
+Lektionen: Mal (auf Deutsch in einer Zeile, sonst untereinander), Geteilt Ziffer
+für Ziffer, auch mit Rest.
+
+#93 erledigt (2.23.0) — Merkzahlen und Zwischenreste: kleines Feld antippen,
+dann die Ziffer; nie bewertet. Tipps Spalte für Spalte bzw. Schritt für Schritt.
+
+#94 erledigt (2.23.0) — Der Bereich erscheint bei allen, die „Schriftlich
+rechnen" haben; neue Profile bekommen ihn ab Klasse 4.

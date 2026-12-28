@@ -33,6 +33,9 @@ enum LessonGroup {
   timesTables,
   reverseTimesTables,
   timesAndDivision,
+
+  /// Written multiplication and division by a single digit.
+  writtenMulDiv,
   everyday,
 
   /// Coins, notes, prices and change. Split off from [everyday].
@@ -101,6 +104,45 @@ enum ColumnKind {
 
   /// Four-digit numbers with at least two crossings.
   large,
+}
+
+/// What a lesson of written multiplication or division drills.
+enum MulDivKind {
+  /// Times, no column reaches ten.
+  mulPlain,
+
+  /// Times with exactly one carry.
+  mulOne,
+
+  /// Times with two carries or more.
+  mulMore,
+
+  /// Times with a zero in the tens and a carry out of the ones.
+  mulZero,
+
+  /// A four-digit number times a digit.
+  mulBig,
+
+  /// Every digit of the dividend divides by itself.
+  divPlain,
+
+  /// Something is left over on the way and goes on to the next digit.
+  divCarry,
+
+  /// The first digit is too small, two have to be taken.
+  divFirst,
+
+  /// A zero in the quotient.
+  divZero,
+
+  /// Something is left at the end.
+  divRest,
+
+  /// A four-digit dividend.
+  divBig,
+
+  /// Times and divided by, three digits.
+  mixed,
 }
 
 /// The presentation form of a task.
@@ -204,6 +246,9 @@ enum TaskForm {
   /// Written addition or subtraction: the numbers under each other, the
   /// answer filled in from the ones leftwards.
   column,
+
+  /// Written multiplication or division by a single digit: `a op b`.
+  writtenMulDiv,
 }
 
 /// Immutable description of one lesson. Lessons are defined as compile-time
@@ -270,6 +315,9 @@ class LessonSpec {
   /// What a [TaskForm.column] lesson drills. Null for every other form.
   final ColumnKind? columnKind;
 
+  /// What a [TaskForm.writtenMulDiv] lesson drills. Null for every other form.
+  final MulDivKind? mulDivKind;
+
   /// What a [TaskForm.moneyCount] lesson lays out. Null for every other form.
   final CountKind? countKind;
 
@@ -300,6 +348,7 @@ class LessonSpec {
     this.squares = false,
     this.unitPair,
     this.columnKind,
+    this.mulDivKind,
     this.countKind,
     this.targetOverrideMs,
     this.scored = true,
@@ -344,6 +393,8 @@ class LessonSpec {
       // the row has to be searched from the other end.
       LessonGroup.reverseTimesTables => 5000,
       LessonGroup.timesAndDivision => 7000,
+      // Every lesson there sets its own target.
+      LessonGroup.writtenMulDiv => 12000,
       // Reading a dial or a price tag takes longer than reading two numbers.
       LessonGroup.everyday => 8000,
       LessonGroup.money => 8000,
@@ -1006,6 +1057,118 @@ const _writtenLessons = [
   ),
 ];
 
+/// Written multiplication and division by a single digit.
+const _writtenMulDivLessons = [
+  LessonSpec(
+    id: 'written_mul_plain',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.mul,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.mulPlain,
+    targetOverrideMs: 12000,
+  ),
+  LessonSpec(
+    id: 'written_mul_one',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.mul,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.mulOne,
+    targetOverrideMs: 15000,
+  ),
+  LessonSpec(
+    id: 'written_mul_more',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.mul,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.mulMore,
+    targetOverrideMs: 19000,
+  ),
+  LessonSpec(
+    id: 'written_mul_zero',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.mul,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.mulZero,
+    targetOverrideMs: 16000,
+  ),
+  LessonSpec(
+    id: 'written_mul_big',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.mul,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.mulBig,
+    targetOverrideMs: 25000,
+  ),
+  LessonSpec(
+    id: 'written_div_plain',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.div,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.divPlain,
+    targetOverrideMs: 12000,
+  ),
+  LessonSpec(
+    id: 'written_div_carry',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.div,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.divCarry,
+    targetOverrideMs: 20000,
+  ),
+  LessonSpec(
+    id: 'written_div_first',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.div,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.divFirst,
+    targetOverrideMs: 20000,
+  ),
+  LessonSpec(
+    id: 'written_div_zero',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.div,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.divZero,
+    targetOverrideMs: 20000,
+  ),
+  LessonSpec(
+    id: 'written_div_rest',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.div,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.divRest,
+    targetOverrideMs: 26000,
+  ),
+  LessonSpec(
+    id: 'written_div_big',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.div,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.divBig,
+    targetOverrideMs: 30000,
+  ),
+  LessonSpec(
+    id: 'written_mul_div_mixed',
+    group: LessonGroup.writtenMulDiv,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.writtenMulDiv,
+    mulDivKind: MulDivKind.mixed,
+    targetOverrideMs: 20000,
+  ),
+];
+
 /// Money, from counting what lies on the table to a shopping trip. The
 /// amounts are in cents; which coins and notes there are follows the language.
 const _moneyLessons = [
@@ -1277,6 +1440,7 @@ final List<LessonSpec> lessonCatalog = List.unmodifiable([
   ..._timesTableLessons(),
   ..._reverseTimesTableLessons(),
   ..._timesAndDivisionLessons,
+  ..._writtenMulDivLessons,
   ..._everydayLessons,
   ..._moneyLessons,
   ..._measuresLessons,

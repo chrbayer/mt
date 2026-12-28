@@ -97,6 +97,12 @@ void _check(Task task, {bool clock24 = false}) {
     case ColumnHint():
       _checkColumn(task, hint);
       return;
+    case TimesHint():
+      _checkTimes(task, hint);
+      return;
+    case DivisionHint():
+      _checkDivision(task, hint);
+      return;
     case StepHint():
       break;
   }
@@ -184,6 +190,53 @@ void _checkColumn(Task task, ColumnHint hint) {
         : (terms.first >= 10 ? 1 : 0);
   }
   expect(answer, task.expected, reason: '$label ${hint.columns}');
+}
+
+/// Working the columns through from the right gives the product digit by
+/// digit, with what comes in already said and no digit of it given.
+void _checkTimes(Task task, TimesHint hint) {
+  final label = '${task.a} · ${task.b}';
+  expect(hint.factor, task.b, reason: label);
+  expect(hint.columns, hasLength('${task.a}'.length), reason: label);
+  var answer = 0;
+  var unit = 1;
+  var carry = 0;
+  var rest = task.a;
+  for (final column in hint.columns) {
+    expect(column.digit, rest % 10, reason: label);
+    expect(column.carry, carry, reason: label);
+    final value = column.digit * hint.factor + column.carry;
+    answer += value % 10 * unit;
+    carry = value ~/ 10;
+    rest ~/= 10;
+    unit *= 10;
+  }
+  expect(answer + carry * unit, task.a * task.b, reason: label);
+}
+
+/// Dividing the named numbers one after the other gives the quotient digit by
+/// digit and the remainder, neither of which is said.
+void _checkDivision(Task task, DivisionHint hint) {
+  final label = '${task.a} : ${task.b}';
+  expect(hint.divisor, task.b, reason: label);
+  final digits = '${task.a}'.split('').map(int.parse).toList();
+  // A first digit that is too small is taken with the second.
+  var next = 1;
+  var expected = digits[0];
+  if (expected < task.b) expected = expected * 10 + digits[next++];
+  var quotient = 0;
+  for (final (index, partial) in hint.partials.indexed) {
+    expect(partial, expected, reason: '$label step $index');
+    quotient = quotient * 10 + partial ~/ task.b;
+    expect(partial ~/ task.b, lessThanOrEqualTo(9), reason: label);
+    if (next < digits.length) {
+      expected = partial % task.b * 10 + digits[next++];
+    } else {
+      expect(index, hint.partials.length - 1, reason: label);
+      expect(partial % task.b, task.a % task.b, reason: label);
+    }
+  }
+  expect(quotient, task.a ~/ task.b, reason: label);
 }
 
 void _checkSpan(Task task, SpanHint hint) {

@@ -54,6 +54,7 @@ const areaExampleIds = <LessonGroup, String>{
   LessonGroup.timesTables: 'times_7',
   LessonGroup.reverseTimesTables: 'div_by_7',
   LessonGroup.timesAndDivision: 'div_remainder',
+  LessonGroup.writtenMulDiv: 'written_mul_more',
   LessonGroup.everyday: 'clock_quarter',
   LessonGroup.money: 'money_compose',
   LessonGroup.measures: 'length_m_cm',

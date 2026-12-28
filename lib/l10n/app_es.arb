@@ -636,6 +636,62 @@
   "lessonWrittenAddBigDesc": "Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda y anota las llevadas encima de la raya.",
   "lessonWrittenSubBigTitle": "Restas grandes",
   "lessonWrittenSubBigDesc": "Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda; puedes anotar llevadas encima de la raya.",
+  "groupWrittenMulDiv": "Multiplicar y dividir en columna",
+  "hintDivisionSteps": "De izquierda a derecha:",
+  "hintHowOften": "¿Cuántas veces cabe {divisor} en {partial}?",
+  "@hintHowOften": {
+    "description": "Tip for a written division: one step. partial is the number divided in this step; must not give away the answer.",
+    "placeholders": {
+      "divisor": {
+        "type": "int"
+      },
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "hintHowOftenNext": "… ¿en {partial}?",
+  "@hintHowOftenNext": {
+    "description": "The following steps of the same tip, after the full question hintHowOften: how often the same divisor goes into the next number.",
+    "placeholders": {
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionNoteSlot": "Apunte, resto tras la cifra {position} desde la izquierda",
+  "@divisionNoteSlot": {
+    "description": "Screen reader label of the small box under a digit of the dividend, for the remainder that goes on to the next digit; position 1 is the leftmost digit.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenMulPlainTitle": "Por sin llevar",
+  "lessonWrittenMulPlainDesc": "Calcula desde la derecha: primero las unidades. Escribe también el resultado de derecha a izquierda.",
+  "lessonWrittenMulOneTitle": "Por con una llevada",
+  "lessonWrittenMulOneDesc": "Hay una llevada. Escribe de derecha a izquierda. Para apuntarla: toca la casilla y luego el número.",
+  "lessonWrittenMulMoreTitle": "Por con más llevadas",
+  "lessonWrittenMulMoreDesc": "Apunta las llevadas en las casillas pequeñas: toca una y luego el número. Escribe de derecha a izquierda.",
+  "lessonWrittenMulZeroTitle": "Por con un cero",
+  "lessonWrittenMulZeroDesc": "Hay un 0 en el medio. Calcula también 0 veces y suma la llevada. Escribe de derecha a izquierda.",
+  "lessonWrittenMulBigTitle": "Números grandes por",
+  "lessonWrittenMulBigDesc": "Cuatro cifras por una. Calcula y escribe de derecha a izquierda. Las casillas son para apuntar.",
+  "lessonWrittenDivPlainTitle": "Dividir sin apuntar",
+  "lessonWrittenDivPlainDesc": "Divide de izquierda a derecha, cifra a cifra. Escribe el resultado como siempre. Las casillas aún no hacen falta.",
+  "lessonWrittenDivCarryTitle": "Dividir apuntando",
+  "lessonWrittenDivCarryDesc": "Lo que sobra pasa a la cifra siguiente. Apúntalo en la casilla pequeña: tócala y luego el número.",
+  "lessonWrittenDivFirstTitle": "Primero dos cifras",
+  "lessonWrittenDivFirstDesc": "Si la primera cifra es muy pequeña, toma dos. Las casillas pequeñas te ayudan a recordar.",
+  "lessonWrittenDivZeroTitle": "Cero en el resultado",
+  "lessonWrittenDivZeroDesc": "Si el número no cabe ni una vez, pon un 0 en el resultado. Apunta los restos en las casillas.",
+  "lessonWrittenDivRestTitle": "Dividir con resto",
+  "lessonWrittenDivRestDesc": "Al final sobra algo: escribe primero el resultado y luego el resto. Usa las casillas por el camino.",
+  "lessonWrittenDivBigTitle": "Números grandes entre",
+  "lessonWrittenDivBigDesc": "Divide números de cuatro cifras de izquierda a derecha. Apunta los restos en las casillas.",
+  "lessonWrittenMulDivMixedTitle": "Por y entre mezclados",
+  "lessonWrittenMulDivMixedDesc": "¡Mira el signo! Por se escribe de derecha a izquierda, entre de izquierda a derecha. Las casillas son para apuntar.",
   "groupMoney": "Dinero",
   "lessonMoneyCountCentsTitle": "Contar monedas",
   "lessonMoneyCountCentsDesc": "Monedas pequeñas en la mesa: ¿cuántos céntimos son en total?",

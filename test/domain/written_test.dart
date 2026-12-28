@@ -262,17 +262,16 @@ void main() {
       expect(visible, contains(LessonGroup.written));
     });
 
-    // The rule measures against known groups only, and both neighbours of the
-    // new one are unknown or off here: rounding did not exist, and "with
-    // thousands" is off. Only a child who had that one gets the new group.
-    test('from 2.18.0 up to 1000: rounding, but not yet the new group', () {
+    // The rule steps over other new groups to the nearest known one, so the
+    // rounding group arriving next door does not stand in the way.
+    test('from 2.18.0 up to 1000: rounding and the written group', () {
       final ten = groupsByName(groupNamesBeforeRounding);
       final visible = visibleGroups(
         hidden: ten.difference({LessonGroup.upTo1000}),
         known: ten,
       );
       expect(visible, contains(LessonGroup.rounding));
-      expect(visible, isNot(contains(LessonGroup.written)));
+      expect(visible, contains(LessonGroup.written));
 
       final further = visibleGroups(
         hidden: ten.difference(

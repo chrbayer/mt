@@ -113,7 +113,9 @@ String taskSuffix(AppLocalizations l10n, Task task) {
 /// Label between the two boxes, for the forms that have two. For money in
 /// dollars it is the decimal point.
 String taskSecondLabel(AppLocalizations l10n, Task task) => switch (task.form) {
-      TaskForm.remainder => l10n.taskLabelRemainder,
+      TaskForm.remainder ||
+      TaskForm.writtenMulDiv =>
+        l10n.taskLabelRemainder,
       _ when _isMoneyAnswer(task) => l10n.taskLabelEuro,
       TaskForm.clock || TaskForm.spanEnd => l10n.taskLabelClock,
       // Unit symbols, the same in every language.
@@ -258,6 +260,9 @@ String renderTask(AppLocalizations l10n, Task task, String answer,
     TaskForm.sequence => '${task.sequenceNumbers.join(' ')} ?',
     TaskForm.quantityAdd => '${task.picture * a} + ${task.picture * b}',
     TaskForm.chain || TaskForm.column => '$prefix $answer',
+    TaskForm.writtenMulDiv => task.expectedSecond == null
+        ? '$prefix $answer'
+        : l10n.taskRenderRemainder(prefix, answer, secondAnswer),
     TaskForm.rounding ||
     TaskForm.estimate =>
       '$prefix $answer (${placeNote(l10n, task)})',

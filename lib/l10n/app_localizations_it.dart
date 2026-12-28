@@ -2392,6 +2392,111 @@ class AppLocalizationsIt extends AppLocalizations {
       'Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra; puoi segnare numeretti sopra la riga.';
 
   @override
+  String get groupWrittenMulDiv => 'Per e diviso in colonna';
+
+  @override
+  String get hintDivisionSteps => 'Da sinistra a destra:';
+
+  @override
+  String hintHowOften(int divisor, int partial) {
+    return 'Quante volte sta il $divisor nel $partial?';
+  }
+
+  @override
+  String hintHowOftenNext(int partial) {
+    return '… nel $partial?';
+  }
+
+  @override
+  String divisionNoteSlot(int position) {
+    return 'Appunto, resto dopo la cifra $position da sinistra';
+  }
+
+  @override
+  String get lessonWrittenMulPlainTitle => 'Per senza riporto';
+
+  @override
+  String get lessonWrittenMulPlainDesc =>
+      'Calcola da destra: prima le unità. Scrivi anche il risultato da destra a sinistra.';
+
+  @override
+  String get lessonWrittenMulOneTitle => 'Per con un riporto';
+
+  @override
+  String get lessonWrittenMulOneDesc =>
+      'C’è un riporto. Scrivi da destra a sinistra. Per annotarlo: tocca la casella, poi il numero.';
+
+  @override
+  String get lessonWrittenMulMoreTitle => 'Per con più riporti';
+
+  @override
+  String get lessonWrittenMulMoreDesc =>
+      'Annota i riporti nelle caselline: toccane una, poi il numero. Scrivi il risultato da destra a sinistra.';
+
+  @override
+  String get lessonWrittenMulZeroTitle => 'Per con uno zero';
+
+  @override
+  String get lessonWrittenMulZeroDesc =>
+      'C’è uno 0 in mezzo. Calcola anche 0 volte e aggiungi il riporto. Scrivi da destra a sinistra.';
+
+  @override
+  String get lessonWrittenMulBigTitle => 'Numeri grandi per';
+
+  @override
+  String get lessonWrittenMulBigDesc =>
+      'Quattro cifre per una. Calcola e scrivi da destra a sinistra. Le caselline servono per annotare.';
+
+  @override
+  String get lessonWrittenDivPlainTitle => 'Diviso senza appunti';
+
+  @override
+  String get lessonWrittenDivPlainDesc =>
+      'Dividi da sinistra a destra, cifra per cifra. Scrivi il risultato come sempre. Le caselline non servono ancora.';
+
+  @override
+  String get lessonWrittenDivCarryTitle => 'Diviso con appunti';
+
+  @override
+  String get lessonWrittenDivCarryDesc =>
+      'Ciò che avanza passa alla cifra dopo. Annotalo nella casellina: toccala, poi il numero.';
+
+  @override
+  String get lessonWrittenDivFirstTitle => 'Prima due cifre';
+
+  @override
+  String get lessonWrittenDivFirstDesc =>
+      'Se la prima cifra è troppo piccola, prendine due. Le caselline ti aiutano a ricordare.';
+
+  @override
+  String get lessonWrittenDivZeroTitle => 'Zero nel risultato';
+
+  @override
+  String get lessonWrittenDivZeroDesc =>
+      'Se il numero non ci sta nemmeno una volta, metti uno 0 nel risultato. Annota i resti nelle caselline.';
+
+  @override
+  String get lessonWrittenDivRestTitle => 'Diviso con resto';
+
+  @override
+  String get lessonWrittenDivRestDesc =>
+      'Alla fine avanza qualcosa: scrivi prima il risultato, poi il resto. Usa le caselline lungo la strada.';
+
+  @override
+  String get lessonWrittenDivBigTitle => 'Numeri grandi diviso';
+
+  @override
+  String get lessonWrittenDivBigDesc =>
+      'Dividi numeri di quattro cifre da sinistra a destra. Annota i resti nelle caselline.';
+
+  @override
+  String get lessonWrittenMulDivMixedTitle => 'Per e diviso mescolati';
+
+  @override
+  String get lessonWrittenMulDivMixedDesc =>
+      'Guarda il segno! Per si scrive da destra a sinistra, diviso da sinistra a destra. Le caselline sono per annotare.';
+
+  @override
   String get groupMoney => 'Soldi';
 
   @override

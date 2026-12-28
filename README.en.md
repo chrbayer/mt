@@ -12,10 +12,11 @@ no network.
 
 ## What it can do
 
-* **122 lessons** in fourteen groups (First Steps / Up to 10 / Up to 20 /
+* **134 lessons** in fifteen groups (First Steps / Up to 10 / Up to 20 /
   Up to 100 / Up to 1000 / Rounding and Estimating / Column Arithmetic / With
   Thousands / Times Tables / Times Tables Backwards / Multiply and Divide /
-  Time and Durations / Money / Length and Weight).
+  Written Multiply and Divide / Time and Durations / Money / Length and
+  Weight).
   From 20 up, every group offers plus and minus with and without crossing ten
   (regrouping, above 20), two
   missing-number forms (`34 + ? = 71`), and a mixed lesson. Each lesson has its
@@ -115,6 +116,11 @@ no network.
   answer is typed **from right to left**, the ones first. Small boxes above the
   line take carry notes: tap them, they are never checked. Neither way of
   subtracting (regrouping or counting up) is required.
+* **Written Multiply and Divide**: by one digit, with three- and four-digit
+  numbers, also with remainder. Times is typed from right to left (on one line
+  in German, `236 · 4`, stacked in the other languages), divide from left to
+  right. Small boxes for carries and leftovers: tap one, then the digit; none
+  of them is checked.
 * **With Thousands** also has **plus and minus with regrouping** up to 10000,
   and "Multiply and Divide" the **square numbers** up to 20 × 20.
 * **Time spans**: how many minutes between two times, how long something takes
@@ -252,7 +258,7 @@ no network.
   one button — for everyone or only for the selected child. Deleting costs stars,
   bolts, and leaderboard places, **but never the practice time**: otherwise the daily
   limit would have a delete button beside it.
-* **Hide finished lessons**: with 122 lessons the list is long, and most of what a
+* **Hide finished lessons**: with 134 lessons the list is long, and most of what a
   child scrolls past is long since mastered. The filter at the top of the catalog
   trims it in two steps — **at 3 stars**, whatever runs error-free disappears; **only
   at 3 stars and 3 bolts** is the stricter filter, and it keeps whatever is correct

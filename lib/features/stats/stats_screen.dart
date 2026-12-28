@@ -294,7 +294,12 @@ class _HardTasks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (tasks.isEmpty) {
+    // A backup from a newer version may name a form this one cannot draw.
+    final known = [
+      for (final task in tasks)
+        if (TaskForm.values.asNameMap().containsKey(task.form)) task,
+    ];
+    if (known.isEmpty) {
       return Text(
         context.l10n.statsTooFewData,
         style: const TextStyle(fontSize: 18, color: AppColors.textMuted),
@@ -305,7 +310,7 @@ class _HardTasks extends StatelessWidget {
         spacing: 10,
         runSpacing: 10,
         children: [
-          for (final hard in tasks)
+          for (final hard in known)
             Container(
               padding:
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

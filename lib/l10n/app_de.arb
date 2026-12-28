@@ -2017,6 +2017,62 @@
   "lessonWrittenAddBigDesc": "Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links und merke dir die Überträge über dem Strich.",
   "lessonWrittenSubBigTitle": "Große Zahlen minus",
   "lessonWrittenSubBigDesc": "Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links; Merkzahlen kannst du über dem Strich antippen.",
+  "groupWrittenMulDiv": "Schriftlich mal und geteilt",
+  "hintDivisionSteps": "Von links nach rechts:",
+  "hintHowOften": "Wie oft passt {divisor} in {partial}?",
+  "@hintHowOften": {
+    "description": "Tip for a written division: one step. partial is the number divided in this step; must not give away the answer.",
+    "placeholders": {
+      "divisor": {
+        "type": "int"
+      },
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "hintHowOftenNext": "… in {partial}?",
+  "@hintHowOftenNext": {
+    "description": "The following steps of the same tip, after the full question hintHowOften: how often the same divisor goes into the next number.",
+    "placeholders": {
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionNoteSlot": "Merkzahl, Rest nach Ziffer {position} von links",
+  "@divisionNoteSlot": {
+    "description": "Screen reader label of the small box under a digit of the dividend, for the remainder that goes on to the next digit; position 1 is the leftmost digit.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenMulPlainTitle": "Mal ohne Übertrag",
+  "lessonWrittenMulPlainDesc": "Rechne von rechts: erst die Einer mal die Zahl. Tippe das Ergebnis auch von rechts nach links.",
+  "lessonWrittenMulOneTitle": "Mal mit einem Übertrag",
+  "lessonWrittenMulOneDesc": "Einmal gibt es einen Übertrag. Tippe von rechts nach links. Merken: kleines Feld antippen, dann die Zahl.",
+  "lessonWrittenMulMoreTitle": "Mal mit mehr Überträgen",
+  "lessonWrittenMulMoreDesc": "Merke dir die Überträge in den kleinen Feldern: antippen, dann die Zahl. Tippe das Ergebnis von rechts nach links.",
+  "lessonWrittenMulZeroTitle": "Mal mit einer Null",
+  "lessonWrittenMulZeroDesc": "In der Mitte steht eine 0. Auch 0 mal rechnest du, und der Übertrag kommt dazu. Tippe von rechts nach links.",
+  "lessonWrittenMulBigTitle": "Große Zahlen mal",
+  "lessonWrittenMulBigDesc": "Vier Stellen mal eine Ziffer. Rechne und tippe von rechts nach links. Die kleinen Felder sind zum Merken.",
+  "lessonWrittenDivPlainTitle": "Geteilt ohne Merken",
+  "lessonWrittenDivPlainDesc": "Teile von links nach rechts, Ziffer für Ziffer. Tippe das Ergebnis wie gewohnt. Die kleinen Felder brauchst du hier noch nicht.",
+  "lessonWrittenDivCarryTitle": "Geteilt mit Merken",
+  "lessonWrittenDivCarryDesc": "Was beim Teilen übrig bleibt, gehört zur nächsten Ziffer. Merke es dir im kleinen Feld: antippen, dann die Zahl.",
+  "lessonWrittenDivFirstTitle": "Erst zwei Ziffern",
+  "lessonWrittenDivFirstDesc": "Ist die erste Ziffer zu klein, nimm gleich zwei. Die kleinen Felder helfen dir beim Merken.",
+  "lessonWrittenDivZeroTitle": "Null im Ergebnis",
+  "lessonWrittenDivZeroDesc": "Passt die Zahl einmal gar nicht hinein, kommt eine 0 ins Ergebnis. Reste merkst du dir in den kleinen Feldern.",
+  "lessonWrittenDivRestTitle": "Teilen mit Rest",
+  "lessonWrittenDivRestDesc": "Am Ende bleibt etwas übrig: tippe erst das Ergebnis, dann den Rest. Zwischenreste passen in die kleinen Felder.",
+  "lessonWrittenDivBigTitle": "Große Zahlen geteilt",
+  "lessonWrittenDivBigDesc": "Vierstellige Zahlen teilen, von links nach rechts. Reste merkst du dir in den kleinen Feldern.",
+  "lessonWrittenMulDivMixedTitle": "Mal und geteilt gemischt",
+  "lessonWrittenMulDivMixedDesc": "Schau auf das Zeichen! Mal tippst du von rechts nach links, geteilt von links nach rechts. Die kleinen Felder sind zum Merken.",
   "groupMoney": "Geld",
   "lessonMoneyCountCentsTitle": "Münzen zählen",
   "lessonMoneyCountCentsDesc": "Kleine Münzen auf dem Tisch: wie viel Cent sind es zusammen?",

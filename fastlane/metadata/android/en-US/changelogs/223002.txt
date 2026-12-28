@@ -1,0 +1,3 @@
+New: “Written Multiply and Divide” with twelve lessons: times with carry notes, division digit by digit, also with remainder. Small boxes for notes, step-by-step hints.
+
+“Column Arithmetic” now also appears for children who practise up to 1000 and whose profile has not been saved for a while.

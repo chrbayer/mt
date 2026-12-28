@@ -636,6 +636,62 @@
   "lessonWrittenAddBigDesc": "Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche et note les retenues au-dessus du trait.",
   "lessonWrittenSubBigTitle": "Grandes soustractions",
   "lessonWrittenSubBigDesc": "Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche ; tu peux noter des retenues au-dessus du trait.",
+  "groupWrittenMulDiv": "Multiplier et diviser posés",
+  "hintDivisionSteps": "De gauche à droite :",
+  "hintHowOften": "Combien de fois {divisor} dans {partial} ?",
+  "@hintHowOften": {
+    "description": "Tip for a written division: one step. partial is the number divided in this step; must not give away the answer.",
+    "placeholders": {
+      "divisor": {
+        "type": "int"
+      },
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "hintHowOftenNext": "… dans {partial} ?",
+  "@hintHowOftenNext": {
+    "description": "The following steps of the same tip, after the full question hintHowOften: how often the same divisor goes into the next number.",
+    "placeholders": {
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionNoteSlot": "Retenue, reste après le chiffre {position} à partir de la gauche",
+  "@divisionNoteSlot": {
+    "description": "Screen reader label of the small box under a digit of the dividend, for the remainder that goes on to the next digit; position 1 is the leftmost digit.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenMulPlainTitle": "Fois sans retenue",
+  "lessonWrittenMulPlainDesc": "Calcule de droite à gauche : d’abord les unités. Tape aussi le résultat de droite à gauche.",
+  "lessonWrittenMulOneTitle": "Fois avec une retenue",
+  "lessonWrittenMulOneDesc": "Il y a une retenue. Tape de droite à gauche. Pour la noter : touche la petite case, puis le chiffre.",
+  "lessonWrittenMulMoreTitle": "Fois avec des retenues",
+  "lessonWrittenMulMoreDesc": "Note tes retenues dans les petites cases : touche-en une, puis le chiffre. Tape le résultat de droite à gauche.",
+  "lessonWrittenMulZeroTitle": "Fois avec un zéro",
+  "lessonWrittenMulZeroDesc": "Il y a un 0 au milieu. Calcule aussi 0 fois et ajoute la retenue. Tape de droite à gauche.",
+  "lessonWrittenMulBigTitle": "Grands nombres fois",
+  "lessonWrittenMulBigDesc": "Quatre chiffres fois un chiffre. Calcule et tape de droite à gauche. Les petites cases servent à noter.",
+  "lessonWrittenDivPlainTitle": "Diviser sans retenue",
+  "lessonWrittenDivPlainDesc": "Divise de gauche à droite, chiffre par chiffre. Tape le résultat normalement. Les petites cases ne servent pas encore.",
+  "lessonWrittenDivCarryTitle": "Diviser avec retenue",
+  "lessonWrittenDivCarryDesc": "Ce qui reste passe au chiffre suivant. Note-le dans la petite case : touche-la, puis le chiffre.",
+  "lessonWrittenDivFirstTitle": "D’abord deux chiffres",
+  "lessonWrittenDivFirstDesc": "Si le premier chiffre est trop petit, prends-en deux. Les petites cases t’aident à retenir.",
+  "lessonWrittenDivZeroTitle": "Zéro au résultat",
+  "lessonWrittenDivZeroDesc": "Si le nombre ne rentre pas une seule fois, mets un 0 au résultat. Note les restes dans les petites cases.",
+  "lessonWrittenDivRestTitle": "Diviser avec reste",
+  "lessonWrittenDivRestDesc": "Il reste quelque chose à la fin : tape d’abord le résultat, puis le reste. Les petites cases sont là en chemin.",
+  "lessonWrittenDivBigTitle": "Grands nombres divisés",
+  "lessonWrittenDivBigDesc": "Divise des nombres à quatre chiffres de gauche à droite. Note les restes dans les petites cases.",
+  "lessonWrittenMulDivMixedTitle": "Fois et diviser mélangés",
+  "lessonWrittenMulDivMixedDesc": "Regarde le signe ! Fois se tape de droite à gauche, diviser de gauche à droite. Les petites cases servent à noter.",
   "groupMoney": "Argent",
   "lessonMoneyCountCentsTitle": "Compter les pièces",
   "lessonMoneyCountCentsDesc": "De petites pièces sur la table : combien de centimes font-elles ?",

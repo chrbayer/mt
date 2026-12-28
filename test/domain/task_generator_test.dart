@@ -76,6 +76,8 @@ void main() {
                     LessonGroup.rounding => 1000,
                     // Written arithmetic goes up to four digits.
                     LessonGroup.written => 9999,
+                    // Four digits times a digit.
+                    LessonGroup.writtenMulDiv => 9999 * 9,
                     // Converted amounts have four digits at most.
                     LessonGroup.measures => 9999,
                   };
@@ -205,6 +207,7 @@ void main() {
         // In a column a round ten is one more digit to handle, not a
         // shortcut; multiples of a hundred are never drawn.
         if (lesson.group == LessonGroup.written) return;
+        if (lesson.group == LessonGroup.writtenMulDiv) return;
         // Round tens and the operand 1 are allowed, but a fifth of the run at
         // most - otherwise a small number range turns into a plus-one drill.
         for (final seed in seeds) {
@@ -1225,9 +1228,10 @@ void main() {
   });
 
   group('lesson catalog', () {
-    test('has 122 lessons in fourteen groups with unique ids', () {
-      expect(lessonCatalog, hasLength(122));
-      expect(LessonGroup.values, hasLength(14));
+    test('has 134 lessons in fifteen groups with unique ids', () {
+      expect(lessonCatalog, hasLength(134));
+      expect(LessonGroup.values, hasLength(15));
+      expect(lessonsInGroup(LessonGroup.writtenMulDiv), hasLength(12));
       expect(lessonsInGroup(LessonGroup.written), hasLength(11));
       expect(lessonsInGroup(LessonGroup.rounding), hasLength(7));
       expect(lessonsInGroup(LessonGroup.measures), hasLength(6));
@@ -1250,7 +1254,7 @@ void main() {
       // adding without crossing, and plus and minus with it.
       expect(lessonsInGroup(LessonGroup.withThousands), hasLength(7));
       expect(lessonCatalog.first.id, 'count_pictures');
-      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(122));
+      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(134));
     });
 
     // The rule the numerals follow: a number belongs where an amount is meant

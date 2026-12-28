@@ -38,6 +38,7 @@ bool _isEasy(LessonSpec lesson, Task task) {
     // A round ten in a column is one more digit to handle, not a shortcut,
     // and multiples of a hundred are never drawn.
     case LessonGroup.written:
+    case LessonGroup.writtenMulDiv:
       return false;
     case LessonGroup.upTo20:
     case LessonGroup.upTo100:
@@ -490,6 +491,8 @@ Task? _sample(
       return _sampleConversion(lesson, op, random);
     case TaskForm.column:
       return _sampleColumn(lesson.columnKind!, op, random);
+    case TaskForm.writtenMulDiv:
+      return _sampleWrittenMulDiv(lesson.mulDivKind!, op, random);
     case TaskForm.result:
     case TaskForm.gap:
     case TaskForm.partner:
@@ -730,6 +733,92 @@ Task _sampleLargeColumn(Operation op, Random random) {
     if (task.carries.where((carry) => carry > 0).length < 2) continue;
     return task;
   }
+}
+
+/// Draws of the written number before another single digit is tried.
+const _drawsPerDigit = 200;
+
+/// The single digit of a written calculation. Where no digit of a column may
+/// reach ten, or every digit has to divide, only the small ones leave a
+/// choice of numbers.
+int _writtenDigit(MulDivKind kind, Random random) {
+  if (kind == MulDivKind.mulPlain || kind == MulDivKind.divPlain) {
+    final roll = random.nextDouble();
+    return roll < 0.45 ? 2 : (roll < 0.8 ? 3 : 4);
+  }
+  return _between(random, 2, 9);
+}
+
+/// A written multiplication or division. The single digit is drawn first and
+/// kept while numbers are tried: drawn together and rejected, the digits that
+/// fit most numbers would crowd out the others.
+Task _sampleWrittenMulDiv(MulDivKind kind, Operation op, Random random) {
+  // Decided up front so that rejection cannot shift the share. A quotient
+  // ending in zero means a dividend ending in zero, so that is the rarer one.
+  final zeroInTens = random.nextDouble() < 0.7;
+  while (true) {
+    final b = _writtenDigit(kind, random);
+    for (var i = 0; i < _drawsPerDigit; i++) {
+      final task = _writtenCandidate(kind, op, b, zeroInTens, random);
+      if (task != null) return task;
+    }
+  }
+}
+
+Task? _writtenCandidate(
+  MulDivKind kind,
+  Operation op,
+  int b,
+  bool zeroInTens,
+  Random random,
+) {
+  Task task(int a) =>
+      Task(a: a, b: b, op: op, form: TaskForm.writtenMulDiv);
+  final big = kind == MulDivKind.mulBig || kind == MulDivKind.divBig;
+  final (low, high) = big ? (1000, 9999) : (100, 999);
+
+  if (op == Operation.mul) {
+    final a = _between(random, low, high);
+    if (a % 100 == 0) return null;
+    final candidate = task(a);
+    final carries = candidate.carries.where((c) => c > 0).length;
+    final fits = switch (kind) {
+      MulDivKind.mulPlain => carries == 0,
+      MulDivKind.mulOne => carries == 1,
+      MulDivKind.mulMore || MulDivKind.mulBig => carries >= 2,
+      MulDivKind.mulZero => a ~/ 10 % 10 == 0 && candidate.carries[0] > 0,
+      _ => true,
+    };
+    return fits ? candidate : null;
+  }
+
+  final rest = kind == MulDivKind.divRest ? _between(random, 1, b - 1) : 0;
+  final a = b * _between(random, low ~/ b, high ~/ b) + rest;
+  if (a < low || a > high || a % 100 == 0) return null;
+  final digits = [for (final d in '$a'.split('')) int.parse(d)];
+  final quotient = '${a ~/ b}';
+  final candidate = task(a);
+  bool leftOnTheWay() {
+    final partials = candidate.partialDividends;
+    return partials.take(partials.length - 1).any((p) => p % b != 0);
+  }
+
+  final fits = switch (kind) {
+    MulDivKind.divPlain => digits.every((d) => d != 0 && d % b == 0),
+    MulDivKind.divCarry =>
+      digits.first >= b && !quotient.contains('0') && leftOnTheWay(),
+    MulDivKind.divFirst => digits.first < b && !quotient.contains('0'),
+    MulDivKind.divZero => digits.first >= b &&
+        (zeroInTens
+            ? quotient[1] == '0' && quotient[2] != '0'
+            : quotient[1] != '0' && quotient[2] == '0'),
+    MulDivKind.divBig => leftOnTheWay(),
+    // A quotient ending in 0 would make the last number divided the
+    // remainder itself, and the tip names every number divided.
+    MulDivKind.divRest => !quotient.endsWith('0'),
+    _ => true,
+  };
+  return fits ? candidate : null;
 }
 
 /// A time on the clock face. Hours run 1..12 as they are read aloud, minutes
@@ -1183,6 +1272,7 @@ Task? _sampleSum(LessonSpec lesson, Operation op, Random random) {
     case (LessonGroup.money, _):
     case (LessonGroup.rounding, _):
     case (LessonGroup.written, _):
+    case (LessonGroup.writtenMulDiv, _):
     case (LessonGroup.measures, _):
       // Unreachable: those groups only ever ask for products and quotients,
       // and _sample dispatches those elsewhere.

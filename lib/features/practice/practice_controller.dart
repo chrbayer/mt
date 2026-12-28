@@ -57,6 +57,10 @@ class PracticeController extends ChangeNotifier {
   /// the child only: never checked, never stored.
   final Map<int, int> _notes = {};
 
+  /// The note box of a written multiplication or division that the next
+  /// digit goes into, null while the digits go into the answer.
+  int? _selectedNote;
+
   int _wrongForCurrentTask = 0;
   AnswerFeedback _feedback = AnswerFeedback.none;
   bool _paused = false;
@@ -119,12 +123,23 @@ class PracticeController extends ChangeNotifier {
   /// The coins and notes laid out so far, in the order they were tapped.
   List<int> get pieces => List.unmodifiable(_pieces);
 
-  /// What is noted above the line, per column, ones first (where there is no
-  /// slot). Empty for a task that is not written in columns.
+  /// What is noted above the line of a written addition or subtraction, per
+  /// column, ones first (where there is no slot). Empty for every other task.
   List<int> get notes => [
-        if (currentTask.entersFromRight)
+        if (currentTask.form == TaskForm.column)
           for (var i = 0; i < currentTask.columns; i++) _notes[i] ?? 0,
       ];
+
+  /// The note boxes of a written multiplication (by column, ones first) or
+  /// division (by digit of the dividend, from the left); null where nothing
+  /// is noted. Empty for every other task. See [Task.noteSlots].
+  List<int?> get slotNotes => [
+        if (currentTask.form == TaskForm.writtenMulDiv)
+          for (var i = 0; i <= currentTask.columns; i++) _notes[i],
+      ];
+
+  /// The note box waiting for a digit, if one is.
+  int? get selectedNote => _selectedNote;
 
   /// Whether this task asks for two numbers.
   bool get hasSecondField => _expectedSecond != null;
@@ -186,6 +201,13 @@ class PracticeController extends ChangeNotifier {
     // Typing right after a mistake is allowed and clears the red state - the
     // child should not have to wait out an animation.
     if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
+    // A selected note box takes this one digit; the answer is next again.
+    if (_selectedNote != null) {
+      _notes[_selectedNote!] = digit;
+      _selectedNote = null;
+      notifyListeners();
+      return true;
+    }
     // Written down column by column: the next digit goes to the left of the
     // ones already there, and a 0 is a digit like any other.
     if (currentTask.entersFromRight) {
@@ -212,18 +234,19 @@ class PracticeController extends ChangeNotifier {
     return true;
   }
 
-  /// Taps the carry slot above [column]: empty, 1, and with three summands 2.
-  /// The ones have no slot.
-  bool tapNote(int column) {
-    if (!_acceptsInput ||
-        !currentTask.entersFromRight ||
-        column < 1 ||
-        column >= currentTask.columns) {
-      return false;
-    }
+  /// Taps a note box ([Task.noteSlots]). Above a written addition or
+  /// subtraction it steps through empty, 1, and with three summands 2. In a
+  /// multiplication or division any digit can be noted, so a tap selects the
+  /// box for the next digit typed, and a second tap lets go again.
+  bool tapNote(int slot) {
+    if (!_acceptsInput || !currentTask.noteSlots.contains(slot)) return false;
     if (_feedback == AnswerFeedback.wrong) _feedback = AnswerFeedback.none;
-    // Never more than one less than there are numbers.
-    _notes[column] = ((_notes[column] ?? 0) + 1) % currentTask.summands.length;
+    if (currentTask.form == TaskForm.column) {
+      // Never more than one less than there are numbers.
+      _notes[slot] = ((_notes[slot] ?? 0) + 1) % currentTask.summands.length;
+    } else {
+      _selectedNote = _selectedNote == slot ? null : slot;
+    }
     notifyListeners();
     return true;
   }
@@ -280,6 +303,13 @@ class PracticeController extends ChangeNotifier {
     _replaceOnType = false;
     final wasRed = _feedback == AnswerFeedback.wrong;
     if (wasRed) _feedback = AnswerFeedback.none;
+    // With a note box selected the key empties that one and lets go of it.
+    if (_selectedNote != null) {
+      _notes.remove(_selectedNote);
+      _selectedNote = null;
+      notifyListeners();
+      return true;
+    }
     // A pile is taken apart piece by piece, not digit by digit: deleting a
     // digit off the total would leave an amount nobody laid down.
     if (_pieces.isNotEmpty) {
@@ -313,7 +343,13 @@ class PracticeController extends ChangeNotifier {
   /// Checks the typed number. Returns the resulting feedback so the screen can
   /// trigger the matching sound/haptic and schedule the next task.
   AnswerFeedback submit() {
-    if (!_acceptsInput || _active.isEmpty) return AnswerFeedback.none;
+    if (!_acceptsInput) return AnswerFeedback.none;
+    // The green key is about the answer: a note box still waiting is let go.
+    if (_selectedNote != null) {
+      _selectedNote = null;
+      notifyListeners();
+    }
+    if (_active.isEmpty) return AnswerFeedback.none;
 
     _replaceOnType = false;
 
@@ -368,6 +404,7 @@ class PracticeController extends ChangeNotifier {
     _secondInput = '';
     _pieces.clear();
     _notes.clear();
+    _selectedNote = null;
     _wrongForCurrentTask = 0;
 
     if (_index + 1 >= tasks.length) {

@@ -2393,6 +2393,111 @@ class AppLocalizationsEs extends AppLocalizations {
       'Números hasta 9999 en columna. Calcula y escribe de derecha a izquierda; puedes anotar llevadas encima de la raya.';
 
   @override
+  String get groupWrittenMulDiv => 'Multiplicar y dividir en columna';
+
+  @override
+  String get hintDivisionSteps => 'De izquierda a derecha:';
+
+  @override
+  String hintHowOften(int divisor, int partial) {
+    return '¿Cuántas veces cabe $divisor en $partial?';
+  }
+
+  @override
+  String hintHowOftenNext(int partial) {
+    return '… ¿en $partial?';
+  }
+
+  @override
+  String divisionNoteSlot(int position) {
+    return 'Apunte, resto tras la cifra $position desde la izquierda';
+  }
+
+  @override
+  String get lessonWrittenMulPlainTitle => 'Por sin llevar';
+
+  @override
+  String get lessonWrittenMulPlainDesc =>
+      'Calcula desde la derecha: primero las unidades. Escribe también el resultado de derecha a izquierda.';
+
+  @override
+  String get lessonWrittenMulOneTitle => 'Por con una llevada';
+
+  @override
+  String get lessonWrittenMulOneDesc =>
+      'Hay una llevada. Escribe de derecha a izquierda. Para apuntarla: toca la casilla y luego el número.';
+
+  @override
+  String get lessonWrittenMulMoreTitle => 'Por con más llevadas';
+
+  @override
+  String get lessonWrittenMulMoreDesc =>
+      'Apunta las llevadas en las casillas pequeñas: toca una y luego el número. Escribe de derecha a izquierda.';
+
+  @override
+  String get lessonWrittenMulZeroTitle => 'Por con un cero';
+
+  @override
+  String get lessonWrittenMulZeroDesc =>
+      'Hay un 0 en el medio. Calcula también 0 veces y suma la llevada. Escribe de derecha a izquierda.';
+
+  @override
+  String get lessonWrittenMulBigTitle => 'Números grandes por';
+
+  @override
+  String get lessonWrittenMulBigDesc =>
+      'Cuatro cifras por una. Calcula y escribe de derecha a izquierda. Las casillas son para apuntar.';
+
+  @override
+  String get lessonWrittenDivPlainTitle => 'Dividir sin apuntar';
+
+  @override
+  String get lessonWrittenDivPlainDesc =>
+      'Divide de izquierda a derecha, cifra a cifra. Escribe el resultado como siempre. Las casillas aún no hacen falta.';
+
+  @override
+  String get lessonWrittenDivCarryTitle => 'Dividir apuntando';
+
+  @override
+  String get lessonWrittenDivCarryDesc =>
+      'Lo que sobra pasa a la cifra siguiente. Apúntalo en la casilla pequeña: tócala y luego el número.';
+
+  @override
+  String get lessonWrittenDivFirstTitle => 'Primero dos cifras';
+
+  @override
+  String get lessonWrittenDivFirstDesc =>
+      'Si la primera cifra es muy pequeña, toma dos. Las casillas pequeñas te ayudan a recordar.';
+
+  @override
+  String get lessonWrittenDivZeroTitle => 'Cero en el resultado';
+
+  @override
+  String get lessonWrittenDivZeroDesc =>
+      'Si el número no cabe ni una vez, pon un 0 en el resultado. Apunta los restos en las casillas.';
+
+  @override
+  String get lessonWrittenDivRestTitle => 'Dividir con resto';
+
+  @override
+  String get lessonWrittenDivRestDesc =>
+      'Al final sobra algo: escribe primero el resultado y luego el resto. Usa las casillas por el camino.';
+
+  @override
+  String get lessonWrittenDivBigTitle => 'Números grandes entre';
+
+  @override
+  String get lessonWrittenDivBigDesc =>
+      'Divide números de cuatro cifras de izquierda a derecha. Apunta los restos en las casillas.';
+
+  @override
+  String get lessonWrittenMulDivMixedTitle => 'Por y entre mezclados';
+
+  @override
+  String get lessonWrittenMulDivMixedDesc =>
+      '¡Mira el signo! Por se escribe de derecha a izquierda, entre de izquierda a derecha. Las casillas son para apuntar.';
+
+  @override
   String get groupMoney => 'Dinero';
 
   @override

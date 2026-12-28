@@ -141,6 +141,7 @@ void main() {
         LessonGroup.written,
         LessonGroup.withThousands,
         LessonGroup.reverseTimesTables,
+        LessonGroup.writtenMulDiv,
         LessonGroup.money,
         LessonGroup.measures,
       ]);

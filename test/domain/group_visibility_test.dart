@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mathe_trainer/domain/group_visibility.dart';
 import 'package:mathe_trainer/domain/lesson.dart';
+import 'package:mathe_trainer/domain/school_level.dart';
 
 /// A group added in a later version must not simply turn up everywhere: a
 /// child working in "Bis 20" has no business being handed "Einmaleins
@@ -62,16 +63,28 @@ void main() {
       );
     });
 
-    test('does not ride in behind another new one', () {
-      // Two groups arrive at once. The later one borders something the child
-      // has and comes along; the earlier one borders only its hidden
-      // neighbour and its brand-new one, and stays away.
+    test('steps over other new ones to the nearest known one', () {
+      // Two arrive side by side, only one of them next to a group that is
+      // on. Both lie between what the child has and what it has not.
       final visible = visibleGroups(
         hidden: {LessonGroup.withThousands},
         known: allBut([LessonGroup.timesTables, LessonGroup.reverseTimesTables]),
       );
       expect(visible, contains(LessonGroup.reverseTimesTables));
+      expect(visible, contains(LessonGroup.timesTables));
+    });
+
+    test('goes no further than the nearest known one', () {
+      // Both known neighbours of the gap are off; more groups that are on
+      // lie behind them and do not count.
+      final visible = visibleGroups(
+        hidden: {LessonGroup.withThousands, LessonGroup.timesAndDivision},
+        known: allBut([LessonGroup.timesTables, LessonGroup.reverseTimesTables]),
+      );
+      expect(visible, contains(LessonGroup.upTo1000));
+      expect(visible, contains(LessonGroup.everyday));
       expect(visible, isNot(contains(LessonGroup.timesTables)));
+      expect(visible, isNot(contains(LessonGroup.reverseTimesTables)));
     });
   });
 
@@ -235,6 +248,74 @@ void main() {
       final offered = assignableLessons(visible: LessonGroup.values.toSet());
       expect(offered.map((l) => l.id).toList(),
           lessonCatalog.map((l) => l.id).toList());
+    });
+  });
+
+  // Written times and divided by stands behind the times tables, but goes
+  // with written plus and minus.
+  group('written multiplication follows written arithmetic', () {
+    final before = allBut([LessonGroup.writtenMulDiv]);
+
+    test('on where written is on', () {
+      final visible = visibleGroups(hidden: const {}, known: before);
+      expect(visible, contains(LessonGroup.writtenMulDiv));
+    });
+
+    test('off where written is off, neighbours in the catalogue or not', () {
+      final visible =
+          visibleGroups(hidden: {LessonGroup.written}, known: before);
+      expect(visible, contains(LessonGroup.timesAndDivision));
+      expect(visible, contains(LessonGroup.everyday));
+      expect(visible, isNot(contains(LessonGroup.writtenMulDiv)));
+    });
+
+    test('where written is new too, as the neighbour rule says for that', () {
+      final ten = groupsByName(groupNamesBeforeRounding);
+      final visible = visibleGroups(
+        hidden: ten.difference({LessonGroup.upTo1000}),
+        known: ten,
+      );
+      expect(visible, contains(LessonGroup.written));
+      expect(visible, contains(LessonGroup.writtenMulDiv));
+    });
+
+    test('a second grader with money and time does not get it', () {
+      final ten = groupsByName(groupNamesBeforeRounding);
+      const has = {
+        LessonGroup.upTo20,
+        LessonGroup.upTo100,
+        LessonGroup.timesTables,
+        LessonGroup.reverseTimesTables,
+        LessonGroup.everyday,
+      };
+      for (final known in [ten, before]) {
+        final visible =
+            visibleGroups(hidden: known.difference(has), known: known);
+        expect(visible, contains(LessonGroup.everyday));
+        expect(visible, isNot(contains(LessonGroup.written)));
+        expect(visible, isNot(contains(LessonGroup.writtenMulDiv)));
+      }
+    });
+
+    test('it is no step between the areas around it', () {
+      // Lengths border "time", across "money" - and a follower that is on
+      // does not count as being next to "Mal und Geteilt".
+      final visible = visibleGroups(
+        hidden: LessonGroup.values.toSet()
+          ..remove(LessonGroup.writtenMulDiv),
+        known: allBut([LessonGroup.everyday, LessonGroup.money]),
+      );
+      expect(visible, isNot(contains(LessonGroup.everyday)));
+    });
+
+    test('only class four starts with it', () {
+      for (final level in SchoolLevel.values) {
+        expect(
+          visibleGroupsFor(level).contains(LessonGroup.writtenMulDiv),
+          level == SchoolLevel.grade4 || level == SchoolLevel.everything,
+          reason: level.name,
+        );
+      }
     });
   });
 }

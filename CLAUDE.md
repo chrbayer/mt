@@ -336,9 +336,22 @@ Nachbarn in der Schwierigkeit. Wer in „Bis 20" arbeitet, soll „Bis 100"
 bekommen, sobald es dazukommt — und eben nicht das Einmaleins rückwärts, nur
 weil der Katalog irgendwo weit oben gewachsen ist.
 
-Gemessen wird **nur gegen bekannte** Gruppen, nie gegen eine andere neue.
-Sonst zöge bei zwei gleichzeitig ergänzten Gruppen die erste die zweite mit
-herein, und so eine Kette landet irgendwo, wo niemand hinwollte.
+Gemessen wird **nur gegen bekannte** Gruppen, und zwar gegen die **nächste
+bekannte auf jeder Seite**; andere neue werden übersprungen. Eine neue Gruppe
+sagt über dieses Kind nichts, weder dafür noch dagegen. Zählte sie als
+Nachbar, der „aus" ist, bekam ein Kind, das bis 1000 übt, „Schriftlich rechnen"
+nicht, nur weil gleichzeitig „Runden" danebengerückt war (bis 2.23.0). Weiter
+als bis zur nächsten bekannten reicht die Regel nicht, so dass keine Kette
+irgendwo landet, wo niemand hinwollte.
+
+Manche Gruppen **folgen** einer anderen (`follows`): eine unbekannte ist genau
+dann an, wenn ihre Herkunft es ist, und ist auch diese unbekannt, entscheidet
+die Nachbarregel über die Herkunft. Eine folgende Gruppe ist **kein eigener
+Schritt**: für das Grenzen steht sie an der Stelle ihrer Herkunft. Zwei folgen:
+„Geld" (abgespalten aus „Uhrzeit und Zeitspannen", siehe „Bereich „Geld“") und
+„Schriftlich mal und geteilt" (folgt „Schriftlich rechnen", steht im Katalog
+aber hinter dem Einmaleins, dessen Nachbarn nichts darüber sagen, ob ein Kind
+schriftlich rechnet).
 
 `known_groups` wird bei jedem Speichern auf den **ganzen** Katalog gesetzt: wer
 gerade entschieden hat, hatte die vollständige Liste vor sich. Ein leeres Feld
@@ -372,6 +385,8 @@ Vorausgewählt ist **nichts**, und „Speichern" wartet auf die Wahl: eine
 Vorgabe würde ungelesen gespeichert. Die Liste der eingeschalteten Bereiche
 steht in einem `IndexedStack`, damit ihr Platz schon vor der Wahl so hoch ist
 wie die längste Fassung und der Dialog nicht unter dem Finger springt.
+
+„Schriftlich mal und geteilt" gibt es erst ab der 4. Klasse.
 
 Ab der 2. Klasse behält jede Stufe den Zahlenraum des Vorjahres: ein
 Schuljahr beginnt mit Wiederholen.
@@ -1696,6 +1711,13 @@ mit dem Flag gleiche. Wer ein Plugin mit nativem Code ergänzt, bekommt das
 automatisch; ein Plugin, das eigene Linker-Flags setzt, sollte man trotzdem
 einmal gegenprüfen.
 
+**`EnableHcpp` steht fest im Manifest** (auf `false`, seit 2.23.0). Fehlt der
+Eintrag, entscheidet Flutter ab 3.50.4 nach seinem Kanal: auf `stable` aus, ohne
+erkannten Kanal an — und F-Droid checkt den Tag ohne Branch aus. Das Manifest
+wich damit ab. Gemessen und mit dem Eintrag behoben an einer anderen App mit
+demselben Rezeptmuster; bei F-Droid stand diese App seit 2.16.0 still.
+`test/android_hcpp_test.dart` hält den Eintrag fest.
+
 Der Keystore liegt außerhalb des Repositories und ist doppelt gesichert. Ohne
 ihn gibt es kein Update mehr, das sich über die installierte App legt — bei
 F-Droid nicht und bei den eigenen APKs nicht.
@@ -2034,9 +2056,51 @@ gezogen (außer oben in „Minus über die Null", wie 700), und ein glatter Zehn
 ist in einer Spalte nur eine weitere Ziffer. Alle Zielzeiten stehen als
 `targetOverrideMs`.
 
-Ein Profil aus 2.18.0, seither nicht gespeichert, bekommt die Gruppe über die
-Nachbarregel nur, wenn „Mit Tausendern" an ist — „Runden" ist dort selbst
-unbekannt. Die Regel bleibt trotzdem, wie sie ist.
+## Schriftlich mal und geteilt
+
+Eigene Gruppe (`writtenMulDiv`, direkt nach „Mal und Geteilt", damit die
+Empfehlung erst nach den Reihen dorthin kommt), zwölf Lektionen, eine
+`TaskForm.writtenMulDiv` für beides, die Art in `LessonSpec.mulDivKind`. `b`
+ist immer eine Ziffer 2..9, `a` nie ein Vielfaches von 100. Die Gruppe steht im
+Katalog hinter dem Einmaleins und folgt für die Sichtbarkeit „Schriftlich
+rechnen" (siehe „Sichtbare Bereiche"); neue Profile bekommen sie ab Klasse 4.
+
+**Die Ziffer wird zuerst gezogen** und behalten, während Zahlen probiert
+werden. Gemeinsam gezogen und verworfen drängten die Ziffern, zu denen viele
+Zahlen passen, die anderen hinaus. „Ohne Übertrag" und „ohne Merken" (jede
+Ziffer teilbar) lassen nur 2, 3, 4 eine echte Auswahl. „Mit Zwischenrest" kennt
+keine 9: bei erster Ziffer ≥ 9 bleibt nie ein Rest. „Mit Rest" endet der
+Quotient nie auf 0, denn sonst wäre die letzte geteilte Zahl der Rest selbst,
+und der Tipp nennt jede geteilte Zahl.
+
+**Die Kästen verraten nichts.** Mal: immer eine Stelle mehr als `a`, der linke
+bleibt oft leer („639" und „0639" sind beide richtig), Merkzahlfelder über
+jeder Spalte außer den Einern. Geteilt: ein Kasten, dessen Breite nur von den
+Stellen von `a` abhängt, unter jeder Dividendenziffer außer der letzten ein
+Feld für den Zwischenrest; der zweite Kasten („Rest") genau dann, wenn etwas
+übrig bleibt, über die vorhandene Zwei-Felder-Mechanik.
+
+**Mal von rechts nach links, Geteilt von links nach rechts** — so schreibt man
+es.
+
+**Die Schreibweise ist eine Eigenschaft der Sprache** (`MulNotation` in
+`domain/written_notation.dart`, wie `ClockSpeech`): Deutsch in einer Zeile
+(`236 · 4`, das Ergebnis endet unter der 4), alle anderen untereinander. Aus der
+aufgelösten Locale, nie gespeichert.
+
+**Notizfelder werden gewählt, nicht durchgetippt.** Anders als bei Plus und
+Minus kann dort jede Ziffer stehen: ein Tipp **wählt** das Feld, die nächste
+Ziffer geht hinein, und die Eingabe ist wieder beim Ergebnis. Zweiter Tipp
+lässt los, Rücktaste leert, der grüne Haken wertet das Ergebnis und lässt los.
+Nie vorausgefüllt, geprüft oder gespeichert; bei Plus und Minus bleibt das
+Durchschalten.
+
+Der Tipp rechnet beim Malnehmen je Spalte (`3 · 4 + 2 = ?`), beim Teilen nennt
+er nur die Teilzahlen („Wie oft passt 3 in 8? … in 25?"), die Frage einmal ganz
+und dann nur die Zahl, damit die Karte auch auf Französisch klein bleibt.
+
+Ein gespeicherter Formname, den diese Version nicht kennt (Sicherung aus einer
+neueren), wird in Wiedervorlage und Statistik übergangen statt zu werfen.
 
 ## Gezeichnetes Geld
 
@@ -2064,9 +2128,9 @@ beiden; eine einzelne Ziffer im Cent-Kasten zählt als Zehner („5“ = 50 ¢).
 
 Die Geldlektionen sind aus „Uhrzeit und Zeitspannen“ (Enum weiter `everyday`)
 in `LessonGroup.money` umgezogen, mit unveränderten IDs und Zielzeiten. Damit
-niemand sie beim Update verliert, gilt in `visibleGroups` für **abgespaltene**
-Bereiche (`splitOff`) nicht die Nachbarregel: ein unbekanntes „Geld“ ist genau
-dann an, wenn „Uhrzeit und Zeitspannen“ an ist, und ein abgespaltener Bereich
+niemand sie beim Update verliert, **folgt** „Geld“ in `visibleGroups`
+(`follows`) der alten Gruppe statt der Nachbarregel: ein unbekanntes „Geld“ ist
+genau dann an, wenn „Uhrzeit und Zeitspannen“ an ist, und eine folgende Gruppe
 zählt nicht als Abstand (Längen und Gewichte grenzt weiter an `everyday`).
 
 ## Gespeicherte Form von Zählen und Einkaufen

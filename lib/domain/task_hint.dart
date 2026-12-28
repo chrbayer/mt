@@ -151,6 +151,25 @@ class ColumnHint extends TaskHint {
   const ColumnHint(this.columns);
 }
 
+/// A written multiplication column by column, ones first: the digit times
+/// [factor], with what comes in from the right already added. No result digit
+/// is given.
+class TimesHint extends TaskHint {
+  final int factor;
+  final List<({int digit, int carry})> columns;
+
+  const TimesHint(this.factor, this.columns);
+}
+
+/// A written division as the numbers that are divided one after the other,
+/// from the left. No digit of the quotient and no remainder of the last step.
+class DivisionHint extends TaskHint {
+  final int divisor;
+  final List<int> partials;
+
+  const DivisionHint(this.divisor, this.partials);
+}
+
 /// One euro or dollar is a hundred cents, then the calculation. No [steps]
 /// where each would already be one of the two answers: then words do it.
 class MoneyConvertHint extends TaskHint {
@@ -246,6 +265,9 @@ TaskHint hintFor(
     TaskForm.spanEnd => _spanEndHint(a, b),
     TaskForm.convert => _convertHint(task),
     TaskForm.column => _columnHint(task),
+    TaskForm.writtenMulDiv => task.op == Operation.mul
+        ? _timesHint(task)
+        : DivisionHint(b, task.partialDividends),
     TaskForm.moneyCount => _countHint(task, currency),
     // Whole euros are just numbers.
     TaskForm.moneyWhole => task.op == Operation.add
@@ -342,6 +364,17 @@ ColumnHint _columnHint(Task task) {
     lines.add(HintStep(terms, task.op));
   }
   return ColumnHint(lines);
+}
+
+TimesHint _timesHint(Task task) {
+  final carries = task.carries;
+  return TimesHint(task.b, [
+    for (var column = 0; column < task.columns; column++)
+      (
+        digit: Task.digitAt(task.a, column),
+        carry: column == 0 ? 0 : carries[column - 1],
+      ),
+  ]);
 }
 
 RoundHint _roundHint(int number, int place) {

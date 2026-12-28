@@ -10,6 +10,7 @@ import '../../domain/money.dart';
 import '../../domain/practice_limit.dart';
 import '../../domain/task.dart';
 import '../../domain/task_generator.dart';
+import '../../domain/written_notation.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
@@ -568,8 +569,14 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                                         clock24: widget.lesson.clock24,
                                         pieces: controller.pieces,
                                         notes: controller.notes,
-                                        onTapNote: (column) => _key(
-                                            () => controller.tapNote(column)),
+                                        slotNotes: controller.slotNotes,
+                                        selectedNote: controller.selectedNote,
+                                        notation: MulNotation.forLanguage(
+                                          Localizations.localeOf(context)
+                                              .languageCode,
+                                        ),
+                                        onTapNote: (slot) => _key(
+                                            () => controller.tapNote(slot)),
                                       ),
                                     ),
                                   ),

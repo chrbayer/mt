@@ -1,6 +1,8 @@
 /// Which lesson groups a child is offered. No Flutter dependency.
 library;
 
+import 'dart:math';
+
 import 'lesson.dart';
 
 /// Works out the groups a child sees from the two things that are stored:
@@ -18,16 +20,23 @@ import 'lesson.dart';
 /// same child should not silently be handed "Einmaleins rückwärts" because
 /// the catalogue grew somewhere far above them.
 ///
-/// Bordering is measured against the **known** groups only, never against
-/// another new one. Two groups added at once would otherwise let the first
-/// one drag the second in behind it, and a chain like that reaches places
-/// nobody chose.
+/// Bordering is measured against the **known** groups only: the nearest one
+/// on either side, stepping over whatever else is new. Another new group says
+/// nothing about this child, neither for nor against. Counting it as a
+/// neighbour that is off kept "Schriftlich rechnen" from children who work
+/// up to a thousand, only because "Runden" had arrived next to it.
 ///
-/// A group **split off** from another is not new in that sense: its lessons
-/// were there before, under the other name. It is on exactly when the group it
-/// came from is, and for bordering the two stand in the same place - so a
-/// child neither loses the lessons nor gets them for working next door, and
-/// whatever bordered the old group still does.
+/// Some groups **follow** another one ([follows]): a new one of these is on
+/// exactly when the group it follows is, and where that one is new itself,
+/// when the neighbour rule would switch that one on. For bordering the two
+/// stand in the same place, so a follower is no step of its own and whatever
+/// bordered each other before still does.
+///
+/// Two kinds follow. "Geld" was split off: its lessons were there before,
+/// under the other name, and a child must neither lose them nor get them for
+/// working next door. "Schriftlich mal und geteilt" continues "Schriftlich
+/// rechnen", but stands behind the times tables in the catalogue: its
+/// neighbours there say nothing about whether a child writes calculations.
 ///
 /// An empty [known] means every group is known. That is the reading a
 /// profile written before this rule existed needs - and the only safe one,
@@ -44,17 +53,25 @@ List<LessonGroup> visibleGroups({
   };
 
   int place(LessonGroup group) => LessonGroup.values
-      .take(group.index + 1)
-      .where((g) => !splitOff.containsKey(g))
+      .take((follows[group] ?? group).index + 1)
+      .where((g) => !follows.containsKey(g))
       .length;
 
   bool bordersSomethingOn(LessonGroup group) {
-    final origin = splitOff[group];
-    if (origin != null && seen.contains(origin)) {
-      return onAlready.contains(origin);
+    final origin = follows[group];
+    if (origin != null) {
+      return seen.contains(origin)
+          ? onAlready.contains(origin)
+          : bordersSomethingOn(origin);
     }
-    return onAlready
-        .any((other) => (place(other) - place(group)).abs() == 1);
+    final here = place(group);
+    final before = seen.map(place).where((p) => p < here);
+    final after = seen.map(place).where((p) => p > here);
+    final nearest = {
+      if (before.isNotEmpty) before.reduce(max),
+      if (after.isNotEmpty) after.reduce(min),
+    };
+    return onAlready.any((other) => nearest.contains(place(other)));
   }
 
   return [
@@ -66,8 +83,11 @@ List<LessonGroup> visibleGroups({
   ];
 }
 
-/// Groups that took lessons with them out of another group.
-const splitOff = {LessonGroup.money: LessonGroup.everyday};
+/// Groups that are switched on along with another one while they are new.
+const follows = {
+  LessonGroup.money: LessonGroup.everyday,
+  LessonGroup.writtenMulDiv: LessonGroup.written,
+};
 
 /// Reads a stored comma-separated list of group names.
 ///

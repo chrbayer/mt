@@ -2401,6 +2401,111 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des nombres jusqu’à 9999 posés. Calcule et tape de droite à gauche ; tu peux noter des retenues au-dessus du trait.';
 
   @override
+  String get groupWrittenMulDiv => 'Multiplier et diviser posés';
+
+  @override
+  String get hintDivisionSteps => 'De gauche à droite :';
+
+  @override
+  String hintHowOften(int divisor, int partial) {
+    return 'Combien de fois $divisor dans $partial ?';
+  }
+
+  @override
+  String hintHowOftenNext(int partial) {
+    return '… dans $partial ?';
+  }
+
+  @override
+  String divisionNoteSlot(int position) {
+    return 'Retenue, reste après le chiffre $position à partir de la gauche';
+  }
+
+  @override
+  String get lessonWrittenMulPlainTitle => 'Fois sans retenue';
+
+  @override
+  String get lessonWrittenMulPlainDesc =>
+      'Calcule de droite à gauche : d’abord les unités. Tape aussi le résultat de droite à gauche.';
+
+  @override
+  String get lessonWrittenMulOneTitle => 'Fois avec une retenue';
+
+  @override
+  String get lessonWrittenMulOneDesc =>
+      'Il y a une retenue. Tape de droite à gauche. Pour la noter : touche la petite case, puis le chiffre.';
+
+  @override
+  String get lessonWrittenMulMoreTitle => 'Fois avec des retenues';
+
+  @override
+  String get lessonWrittenMulMoreDesc =>
+      'Note tes retenues dans les petites cases : touche-en une, puis le chiffre. Tape le résultat de droite à gauche.';
+
+  @override
+  String get lessonWrittenMulZeroTitle => 'Fois avec un zéro';
+
+  @override
+  String get lessonWrittenMulZeroDesc =>
+      'Il y a un 0 au milieu. Calcule aussi 0 fois et ajoute la retenue. Tape de droite à gauche.';
+
+  @override
+  String get lessonWrittenMulBigTitle => 'Grands nombres fois';
+
+  @override
+  String get lessonWrittenMulBigDesc =>
+      'Quatre chiffres fois un chiffre. Calcule et tape de droite à gauche. Les petites cases servent à noter.';
+
+  @override
+  String get lessonWrittenDivPlainTitle => 'Diviser sans retenue';
+
+  @override
+  String get lessonWrittenDivPlainDesc =>
+      'Divise de gauche à droite, chiffre par chiffre. Tape le résultat normalement. Les petites cases ne servent pas encore.';
+
+  @override
+  String get lessonWrittenDivCarryTitle => 'Diviser avec retenue';
+
+  @override
+  String get lessonWrittenDivCarryDesc =>
+      'Ce qui reste passe au chiffre suivant. Note-le dans la petite case : touche-la, puis le chiffre.';
+
+  @override
+  String get lessonWrittenDivFirstTitle => 'D’abord deux chiffres';
+
+  @override
+  String get lessonWrittenDivFirstDesc =>
+      'Si le premier chiffre est trop petit, prends-en deux. Les petites cases t’aident à retenir.';
+
+  @override
+  String get lessonWrittenDivZeroTitle => 'Zéro au résultat';
+
+  @override
+  String get lessonWrittenDivZeroDesc =>
+      'Si le nombre ne rentre pas une seule fois, mets un 0 au résultat. Note les restes dans les petites cases.';
+
+  @override
+  String get lessonWrittenDivRestTitle => 'Diviser avec reste';
+
+  @override
+  String get lessonWrittenDivRestDesc =>
+      'Il reste quelque chose à la fin : tape d’abord le résultat, puis le reste. Les petites cases sont là en chemin.';
+
+  @override
+  String get lessonWrittenDivBigTitle => 'Grands nombres divisés';
+
+  @override
+  String get lessonWrittenDivBigDesc =>
+      'Divise des nombres à quatre chiffres de gauche à droite. Note les restes dans les petites cases.';
+
+  @override
+  String get lessonWrittenMulDivMixedTitle => 'Fois et diviser mélangés';
+
+  @override
+  String get lessonWrittenMulDivMixedDesc =>
+      'Regarde le signe ! Fois se tape de droite à gauche, diviser de gauche à droite. Les petites cases servent à noter.';
+
+  @override
   String get groupMoney => 'Argent';
 
   @override

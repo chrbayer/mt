@@ -59,7 +59,9 @@ class HelpCard extends StatelessWidget {
     );
     // Column by column: up to four calculations, side by side in pairs so
     // that the task above stays large.
-    final columns = !solution && hint is ColumnHint;
+    final columns = !solution && (hint is ColumnHint || hint is TimesHint);
+    // A division asks its question once; the numbers that follow share a line.
+    final steps = !solution && hint is DivisionHint;
 
     return Container(
       width: double.infinity,
@@ -83,15 +85,20 @@ class HelpCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  solution
-                      ? l10n.practiceSolutionTitle
-                      : columns
-                          ? '${l10n.practiceHintTitle} · ${lines.first}'
-                          : l10n.practiceHintTitle,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    color: AppColors.textMuted,
+                // One line: a heading that wraps takes its height from the
+                // task above.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    solution
+                        ? l10n.practiceSolutionTitle
+                        : columns || steps
+                            ? '${l10n.practiceHintTitle} · ${lines.first}'
+                            : l10n.practiceHintTitle,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 ),
                 if (columns)
@@ -101,16 +108,34 @@ class HelpCard extends StatelessWidget {
                         for (var j = i; j < i + 2; j++)
                           Expanded(
                             child: j < lines.length
-                                ? FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    alignment: Alignment.centerLeft,
-                                    child: Text(lines[j], style: calculation),
+                                ? Padding(
+                                    // The two of a pair must not run into
+                                    // each other when both are questions.
+                                    padding: const EdgeInsets.only(right: 16),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child:
+                                          Text(lines[j], style: calculation),
+                                    ),
                                   )
                                 : const SizedBox.shrink(),
                           ),
                       ],
                     )
-                else
+                else if (steps) ...[
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(lines[1], style: calculation),
+                  ),
+                  Wrap(
+                    spacing: 28,
+                    children: [
+                      for (final line in lines.skip(2))
+                        Text(line, style: calculation),
+                    ],
+                  ),
+                ] else
                   for (final line in lines)
                     Text(
                       line,

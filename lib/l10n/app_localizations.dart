@@ -3869,6 +3869,180 @@ abstract class AppLocalizations {
   /// **'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links; Merkzahlen kannst du über dem Strich antippen.'**
   String get lessonWrittenSubBigDesc;
 
+  /// No description provided for @groupWrittenMulDiv.
+  ///
+  /// In de, this message translates to:
+  /// **'Schriftlich mal und geteilt'**
+  String get groupWrittenMulDiv;
+
+  /// No description provided for @hintDivisionSteps.
+  ///
+  /// In de, this message translates to:
+  /// **'Von links nach rechts:'**
+  String get hintDivisionSteps;
+
+  /// Tip for a written division: one step. partial is the number divided in this step; must not give away the answer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie oft passt {divisor} in {partial}?'**
+  String hintHowOften(int divisor, int partial);
+
+  /// The following steps of the same tip, after the full question hintHowOften: how often the same divisor goes into the next number.
+  ///
+  /// In de, this message translates to:
+  /// **'… in {partial}?'**
+  String hintHowOftenNext(int partial);
+
+  /// Screen reader label of the small box under a digit of the dividend, for the remainder that goes on to the next digit; position 1 is the leftmost digit.
+  ///
+  /// In de, this message translates to:
+  /// **'Merkzahl, Rest nach Ziffer {position} von links'**
+  String divisionNoteSlot(int position);
+
+  /// No description provided for @lessonWrittenMulPlainTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mal ohne Übertrag'**
+  String get lessonWrittenMulPlainTitle;
+
+  /// No description provided for @lessonWrittenMulPlainDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Rechne von rechts: erst die Einer mal die Zahl. Tippe das Ergebnis auch von rechts nach links.'**
+  String get lessonWrittenMulPlainDesc;
+
+  /// No description provided for @lessonWrittenMulOneTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mal mit einem Übertrag'**
+  String get lessonWrittenMulOneTitle;
+
+  /// No description provided for @lessonWrittenMulOneDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal gibt es einen Übertrag. Tippe von rechts nach links. Merken: kleines Feld antippen, dann die Zahl.'**
+  String get lessonWrittenMulOneDesc;
+
+  /// No description provided for @lessonWrittenMulMoreTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mal mit mehr Überträgen'**
+  String get lessonWrittenMulMoreTitle;
+
+  /// No description provided for @lessonWrittenMulMoreDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Merke dir die Überträge in den kleinen Feldern: antippen, dann die Zahl. Tippe das Ergebnis von rechts nach links.'**
+  String get lessonWrittenMulMoreDesc;
+
+  /// No description provided for @lessonWrittenMulZeroTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mal mit einer Null'**
+  String get lessonWrittenMulZeroTitle;
+
+  /// No description provided for @lessonWrittenMulZeroDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'In der Mitte steht eine 0. Auch 0 mal rechnest du, und der Übertrag kommt dazu. Tippe von rechts nach links.'**
+  String get lessonWrittenMulZeroDesc;
+
+  /// No description provided for @lessonWrittenMulBigTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Große Zahlen mal'**
+  String get lessonWrittenMulBigTitle;
+
+  /// No description provided for @lessonWrittenMulBigDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Stellen mal eine Ziffer. Rechne und tippe von rechts nach links. Die kleinen Felder sind zum Merken.'**
+  String get lessonWrittenMulBigDesc;
+
+  /// No description provided for @lessonWrittenDivPlainTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Geteilt ohne Merken'**
+  String get lessonWrittenDivPlainTitle;
+
+  /// No description provided for @lessonWrittenDivPlainDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Teile von links nach rechts, Ziffer für Ziffer. Tippe das Ergebnis wie gewohnt. Die kleinen Felder brauchst du hier noch nicht.'**
+  String get lessonWrittenDivPlainDesc;
+
+  /// No description provided for @lessonWrittenDivCarryTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Geteilt mit Merken'**
+  String get lessonWrittenDivCarryTitle;
+
+  /// No description provided for @lessonWrittenDivCarryDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Was beim Teilen übrig bleibt, gehört zur nächsten Ziffer. Merke es dir im kleinen Feld: antippen, dann die Zahl.'**
+  String get lessonWrittenDivCarryDesc;
+
+  /// No description provided for @lessonWrittenDivFirstTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst zwei Ziffern'**
+  String get lessonWrittenDivFirstTitle;
+
+  /// No description provided for @lessonWrittenDivFirstDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Ist die erste Ziffer zu klein, nimm gleich zwei. Die kleinen Felder helfen dir beim Merken.'**
+  String get lessonWrittenDivFirstDesc;
+
+  /// No description provided for @lessonWrittenDivZeroTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Null im Ergebnis'**
+  String get lessonWrittenDivZeroTitle;
+
+  /// No description provided for @lessonWrittenDivZeroDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt die Zahl einmal gar nicht hinein, kommt eine 0 ins Ergebnis. Reste merkst du dir in den kleinen Feldern.'**
+  String get lessonWrittenDivZeroDesc;
+
+  /// No description provided for @lessonWrittenDivRestTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Teilen mit Rest'**
+  String get lessonWrittenDivRestTitle;
+
+  /// No description provided for @lessonWrittenDivRestDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Ende bleibt etwas übrig: tippe erst das Ergebnis, dann den Rest. Zwischenreste passen in die kleinen Felder.'**
+  String get lessonWrittenDivRestDesc;
+
+  /// No description provided for @lessonWrittenDivBigTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Große Zahlen geteilt'**
+  String get lessonWrittenDivBigTitle;
+
+  /// No description provided for @lessonWrittenDivBigDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Vierstellige Zahlen teilen, von links nach rechts. Reste merkst du dir in den kleinen Feldern.'**
+  String get lessonWrittenDivBigDesc;
+
+  /// No description provided for @lessonWrittenMulDivMixedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mal und geteilt gemischt'**
+  String get lessonWrittenMulDivMixedTitle;
+
+  /// No description provided for @lessonWrittenMulDivMixedDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau auf das Zeichen! Mal tippst du von rechts nach links, geteilt von links nach rechts. Die kleinen Felder sind zum Merken.'**
+  String get lessonWrittenMulDivMixedDesc;
+
   /// No description provided for @groupMoney.
   ///
   /// In de, this message translates to:

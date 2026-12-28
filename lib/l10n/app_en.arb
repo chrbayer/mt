@@ -636,6 +636,62 @@
   "lessonWrittenAddBigDesc": "Numbers up to 9999 in columns. Work and type from right to left and note the carries above the line.",
   "lessonWrittenSubBigTitle": "Big numbers, subtracting",
   "lessonWrittenSubBigDesc": "Numbers up to 9999 in columns. Work and type from right to left; you can tap notes above the line.",
+  "groupWrittenMulDiv": "Written Multiply and Divide",
+  "hintDivisionSteps": "From left to right:",
+  "hintHowOften": "How often does {divisor} go into {partial}?",
+  "@hintHowOften": {
+    "description": "Tip for a written division: one step. partial is the number divided in this step; must not give away the answer.",
+    "placeholders": {
+      "divisor": {
+        "type": "int"
+      },
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "hintHowOftenNext": "… into {partial}?",
+  "@hintHowOftenNext": {
+    "description": "The following steps of the same tip, after the full question hintHowOften: how often the same divisor goes into the next number.",
+    "placeholders": {
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionNoteSlot": "Note, remainder after digit {position} from the left",
+  "@divisionNoteSlot": {
+    "description": "Screen reader label of the small box under a digit of the dividend, for the remainder that goes on to the next digit; position 1 is the leftmost digit.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenMulPlainTitle": "Times, no carrying",
+  "lessonWrittenMulPlainDesc": "Work from the right: the ones first. Type the answer from right to left, too.",
+  "lessonWrittenMulOneTitle": "Times, one carry",
+  "lessonWrittenMulOneDesc": "There is one carry. Type from right to left. To note it: tap the small box, then the number.",
+  "lessonWrittenMulMoreTitle": "Times, more carrying",
+  "lessonWrittenMulMoreDesc": "Note your carries in the small boxes: tap one, then the number. Type the answer from right to left.",
+  "lessonWrittenMulZeroTitle": "Times with a zero",
+  "lessonWrittenMulZeroDesc": "There is a 0 in the middle. Work out 0 times too, and add the carry. Type from right to left.",
+  "lessonWrittenMulBigTitle": "Big numbers times",
+  "lessonWrittenMulBigDesc": "Four digits times one digit. Work and type from right to left. The small boxes are for your notes.",
+  "lessonWrittenDivPlainTitle": "Divide, no carrying",
+  "lessonWrittenDivPlainDesc": "Divide from left to right, digit by digit. Type the answer as usual. You do not need the small boxes yet.",
+  "lessonWrittenDivCarryTitle": "Divide, carry over",
+  "lessonWrittenDivCarryDesc": "What is left over goes to the next digit. Note it in the small box: tap it, then the number.",
+  "lessonWrittenDivFirstTitle": "Two digits first",
+  "lessonWrittenDivFirstDesc": "If the first digit is too small, take two at once. The small boxes help you remember.",
+  "lessonWrittenDivZeroTitle": "Zero in the answer",
+  "lessonWrittenDivZeroDesc": "If the number does not fit even once, write a 0 in the answer. Note leftovers in the small boxes.",
+  "lessonWrittenDivRestTitle": "Divide, remainder",
+  "lessonWrittenDivRestDesc": "Something is left at the end: type the answer first, then the remainder. Use the small boxes on the way.",
+  "lessonWrittenDivBigTitle": "Big numbers divided",
+  "lessonWrittenDivBigDesc": "Divide four-digit numbers from left to right. Note what is left over in the small boxes.",
+  "lessonWrittenMulDivMixedTitle": "Times and divide mixed",
+  "lessonWrittenMulDivMixedDesc": "Look at the sign! Times is typed from right to left, divide from left to right. Small boxes are for notes.",
   "groupMoney": "Money",
   "lessonMoneyCountCentsTitle": "Counting coins",
   "lessonMoneyCountCentsDesc": "Small coins on the table: how many cents are they together?",

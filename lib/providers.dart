@@ -622,14 +622,16 @@ final reviewTasksProvider = FutureProvider.family<List<Task>, ReviewKey>(
         );
     return [
       for (final task in hard)
-        Task(
-          a: task.a,
-          b: task.b,
-          op: Operation.values.byName(task.op),
-          form: TaskForm.values.byName(task.form),
-          c: task.c,
-          op2: task.op2 == null ? null : Operation.values.byName(task.op2!),
-        )
+        // A backup from a newer version may name a form this one lacks.
+        if (TaskForm.values.asNameMap()[task.form] case final form?)
+          Task(
+            a: task.a,
+            b: task.b,
+            op: Operation.values.byName(task.op),
+            form: form,
+            c: task.c,
+            op2: task.op2 == null ? null : Operation.values.byName(task.op2!),
+          )
     ];
   },
 );

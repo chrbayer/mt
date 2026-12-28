@@ -636,6 +636,62 @@
   "lessonWrittenAddBigDesc": "Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra e segna i riporti sopra la riga.",
   "lessonWrittenSubBigTitle": "Grandi sottrazioni",
   "lessonWrittenSubBigDesc": "Numeri fino a 9999 in colonna. Calcola e scrivi da destra a sinistra; puoi segnare numeretti sopra la riga.",
+  "groupWrittenMulDiv": "Per e diviso in colonna",
+  "hintDivisionSteps": "Da sinistra a destra:",
+  "hintHowOften": "Quante volte sta il {divisor} nel {partial}?",
+  "@hintHowOften": {
+    "description": "Tip for a written division: one step. partial is the number divided in this step; must not give away the answer.",
+    "placeholders": {
+      "divisor": {
+        "type": "int"
+      },
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "hintHowOftenNext": "… nel {partial}?",
+  "@hintHowOftenNext": {
+    "description": "The following steps of the same tip, after the full question hintHowOften: how often the same divisor goes into the next number.",
+    "placeholders": {
+      "partial": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionNoteSlot": "Appunto, resto dopo la cifra {position} da sinistra",
+  "@divisionNoteSlot": {
+    "description": "Screen reader label of the small box under a digit of the dividend, for the remainder that goes on to the next digit; position 1 is the leftmost digit.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrittenMulPlainTitle": "Per senza riporto",
+  "lessonWrittenMulPlainDesc": "Calcola da destra: prima le unità. Scrivi anche il risultato da destra a sinistra.",
+  "lessonWrittenMulOneTitle": "Per con un riporto",
+  "lessonWrittenMulOneDesc": "C’è un riporto. Scrivi da destra a sinistra. Per annotarlo: tocca la casella, poi il numero.",
+  "lessonWrittenMulMoreTitle": "Per con più riporti",
+  "lessonWrittenMulMoreDesc": "Annota i riporti nelle caselline: toccane una, poi il numero. Scrivi il risultato da destra a sinistra.",
+  "lessonWrittenMulZeroTitle": "Per con uno zero",
+  "lessonWrittenMulZeroDesc": "C’è uno 0 in mezzo. Calcola anche 0 volte e aggiungi il riporto. Scrivi da destra a sinistra.",
+  "lessonWrittenMulBigTitle": "Numeri grandi per",
+  "lessonWrittenMulBigDesc": "Quattro cifre per una. Calcola e scrivi da destra a sinistra. Le caselline servono per annotare.",
+  "lessonWrittenDivPlainTitle": "Diviso senza appunti",
+  "lessonWrittenDivPlainDesc": "Dividi da sinistra a destra, cifra per cifra. Scrivi il risultato come sempre. Le caselline non servono ancora.",
+  "lessonWrittenDivCarryTitle": "Diviso con appunti",
+  "lessonWrittenDivCarryDesc": "Ciò che avanza passa alla cifra dopo. Annotalo nella casellina: toccala, poi il numero.",
+  "lessonWrittenDivFirstTitle": "Prima due cifre",
+  "lessonWrittenDivFirstDesc": "Se la prima cifra è troppo piccola, prendine due. Le caselline ti aiutano a ricordare.",
+  "lessonWrittenDivZeroTitle": "Zero nel risultato",
+  "lessonWrittenDivZeroDesc": "Se il numero non ci sta nemmeno una volta, metti uno 0 nel risultato. Annota i resti nelle caselline.",
+  "lessonWrittenDivRestTitle": "Diviso con resto",
+  "lessonWrittenDivRestDesc": "Alla fine avanza qualcosa: scrivi prima il risultato, poi il resto. Usa le caselline lungo la strada.",
+  "lessonWrittenDivBigTitle": "Numeri grandi diviso",
+  "lessonWrittenDivBigDesc": "Dividi numeri di quattro cifre da sinistra a destra. Annota i resti nelle caselline.",
+  "lessonWrittenMulDivMixedTitle": "Per e diviso mescolati",
+  "lessonWrittenMulDivMixedDesc": "Guarda il segno! Per si scrive da destra a sinistra, diviso da sinistra a destra. Le caselline sono per annotare.",
   "groupMoney": "Soldi",
   "lessonMoneyCountCentsTitle": "Contare le monete",
   "lessonMoneyCountCentsDesc": "Monetine sul tavolo: quanti centesimi sono in tutto?",

@@ -54,6 +54,12 @@ Task exampleTaskFor(LessonSpec lesson, [Currency currency = Currency.euro]) =>
         if (task.form == TaskForm.column) {
           return task.summands.every((n) => n >= 100);
         }
+        // A nought reads like the easy member, except where it is the point.
+        if (task.form == TaskForm.writtenMulDiv) {
+          return lesson.mulDivKind == MulDivKind.mulZero ||
+              lesson.mulDivKind == MulDivKind.divZero ||
+              !'${task.a}'.contains('0');
+        }
         if (task.form != TaskForm.result &&
             task.form != TaskForm.gap &&
             task.form != TaskForm.partner) {
@@ -234,6 +240,23 @@ class LessonExample extends StatelessWidget {
               ),
             Container(height: 2.5, color: ink),
           ],
+        ),
+      );
+    }
+    // With a remainder the line is longer than a small tile: shrink it
+    // rather than cut off the second question mark.
+    if (task.form == TaskForm.writtenMulDiv) {
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          taskExample(context.l10n, task),
+          maxLines: 1,
+          style: TextStyle(
+            fontSize: fontSize,
+            color: ink,
+            fontWeight: FontWeight.w600,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
         ),
       );
     }

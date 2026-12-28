@@ -74,6 +74,7 @@ int roundHalfUp(int n, int place) => (n + place ~/ 2) ~/ place * place;
 ///   duration in minutes.
 /// * [TaskForm.column]: [a] [op] [b], with a third summand in [c] where an
 ///   addition has three.
+/// * [TaskForm.writtenMulDiv]: [a] [op] [b] with [b] a single digit.
 /// * [TaskForm.convert]: [a] big units and [b] small ones, [c] the
 ///   [UnitPair.code]; [Operation.mul] asks for the small unit,
 ///   [Operation.div] for the big one.
@@ -121,6 +122,7 @@ class Task {
         TaskForm.change ||
         TaskForm.chain ||
         TaskForm.column ||
+        TaskForm.writtenMulDiv ||
         TaskForm.moneyWhole =>
           true,
         TaskForm.partner ||
@@ -172,7 +174,9 @@ class Task {
     final result = <int>[];
     var incoming = 0;
     for (var column = 0; column < columns; column++) {
-      if (op == Operation.sub) {
+      if (op == Operation.mul) {
+        incoming = (digitAt(a, column) * b + incoming) ~/ 10;
+      } else if (op == Operation.sub) {
         incoming =
             digitAt(a, column) - digitAt(b, column) - incoming < 0 ? 1 : 0;
       } else {
@@ -187,7 +191,43 @@ class Task {
 
   /// Whether the answer is typed from the ones leftwards, the way it is
   /// written down in a column calculation.
-  bool get entersFromRight => form == TaskForm.column;
+  bool get entersFromRight =>
+      form == TaskForm.column ||
+      (form == TaskForm.writtenMulDiv && op == Operation.mul);
+
+  /// What a written division divides by [b], one number per digit of the
+  /// quotient, from the left: the remainder of the step before with the next
+  /// digit behind it. A first digit smaller than the divisor is taken
+  /// together with the second one.
+  List<int> get partialDividends {
+    final digits = '$a';
+    final result = <int>[];
+    var rest = 0;
+    for (var i = 0; i < digits.length; i++) {
+      final partial = rest * 10 + int.parse(digits[i]);
+      if (result.isEmpty && partial < b && i < digits.length - 1) {
+        rest = partial;
+        continue;
+      }
+      result.add(partial);
+      rest = partial % b;
+    }
+    return result;
+  }
+
+  /// The small note boxes of a written calculation. For what runs from the
+  /// ones leftwards they are columns (ones are 0, and have none); for a
+  /// division they are the digits of the dividend from the left, all but the
+  /// last.
+  List<int> get noteSlots => switch (form) {
+        TaskForm.column => [for (var i = 1; i < columns; i++) i],
+        // One more column than the number has: the product may reach there.
+        TaskForm.writtenMulDiv when op == Operation.mul => [
+            for (var i = 1; i <= columns; i++) i,
+          ],
+        TaskForm.writtenMulDiv => [for (var i = 0; i < columns - 1; i++) i],
+        _ => const [],
+      };
 
   /// The units of a [TaskForm.convert] task.
   UnitPair get unitPair => UnitPair.byCode(c!);
@@ -296,7 +336,8 @@ class Task {
         TaskForm.result ||
         TaskForm.remainder ||
         TaskForm.chain ||
-        TaskForm.column =>
+        TaskForm.column ||
+        TaskForm.writtenMulDiv =>
           result,
         TaskForm.gap || TaskForm.partner => b,
         TaskForm.moneyWhole ||
@@ -353,6 +394,8 @@ class Task {
   /// Same, for the language the time is spoken in.
   int? expectedSecondIn(ClockSpeech speech) => switch (form) {
         TaskForm.remainder => remainder,
+        // Only where something is left.
+        TaskForm.writtenMulDiv => remainder == 0 ? null : remainder,
         TaskForm.money || TaskForm.change => result % 100,
         TaskForm.moneyCount ||
         TaskForm.moneyConvert ||
@@ -409,6 +452,8 @@ class Task {
         TaskForm.moneyConvert => op == Operation.mul ? 4 : 3,
         // One box per column.
         TaskForm.column => columns,
+        // Fixed by the number that is worked on, not by the answer.
+        TaskForm.writtenMulDiv => op == Operation.mul ? columns + 1 : columns,
         _ => expected > 999 ? 4 : 3,
       };
 
@@ -441,6 +486,7 @@ class Task {
         // The one-line notation; on the practice screen the numbers stand
         // under each other.
         TaskForm.column => '${summands.join(' $opSymbol ')} =',
+        TaskForm.writtenMulDiv => '$a $opSymbol $b =',
         // Amounts and place-value parts are written with words and a money
         // format, which belong to the language: see `taskPrefix` in l10n.
         // These all draw their own picture; there is nothing to write.

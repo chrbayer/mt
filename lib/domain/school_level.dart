@@ -27,6 +27,8 @@ enum SchoolLevel { preschool, grade1, grade2, grade3, grade4, everything }
 /// Rounding and estimating, written arithmetic and the groups for lengths and
 /// weights belong to classes 3 and 4.
 ///
+/// Written multiplication and division belong to class 4.
+///
 /// For class 4 no plan that is certainly from this series was found. The
 /// ranges up to 1000 and 10000 are the closest the catalogue has, while that
 /// school year goes up to a million.
@@ -73,6 +75,7 @@ Set<LessonGroup> visibleGroupsFor(SchoolLevel level) => switch (level) {
           LessonGroup.timesTables,
           LessonGroup.reverseTimesTables,
           LessonGroup.timesAndDivision,
+          LessonGroup.writtenMulDiv,
           LessonGroup.everyday,
           LessonGroup.money,
           LessonGroup.measures,

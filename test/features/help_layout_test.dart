@@ -145,17 +145,22 @@ void main() {
             expect(tester.getSize(find.byType(TaskDisplay)).height,
                 greaterThanOrEqualTo(taskHeight * 0.6),
                 reason: lesson.id);
-            // The carry slots stay large enough to hit, help card or not.
-            if (lesson.form == TaskForm.column) {
-              final slot = tester.getSize(find.byKey(const Key('carry-1')));
-              expect(slot.width, greaterThanOrEqualTo(48), reason: lesson.id);
-              expect(slot.height, greaterThanOrEqualTo(48),
-                  reason: lesson.id);
-              // Not merely inside a task that was scaled down as a whole.
-              expect(
-                  tester.getRect(find.byKey(const Key('carry-1'))).height,
-                  greaterThanOrEqualTo(48),
-                  reason: lesson.id);
+            // The note boxes stay large enough to hit, help card or not.
+            if (lesson.form == TaskForm.column ||
+                lesson.form == TaskForm.writtenMulDiv) {
+              final task =
+                  tester.widget<TaskDisplay>(find.byType(TaskDisplay)).task;
+              for (final index in task.noteSlots) {
+                final finder = find.byKey(Key('carry-$index'));
+                final slot = tester.getSize(finder);
+                expect(slot.width, greaterThanOrEqualTo(48),
+                    reason: lesson.id);
+                // Not merely inside a task that was scaled down as a whole.
+                expect(tester.getRect(finder).height, greaterThanOrEqualTo(48),
+                    reason: lesson.id);
+                expect(slot.height, greaterThanOrEqualTo(48),
+                    reason: lesson.id);
+              }
             }
           }
         });

@@ -611,6 +611,134 @@ void main() {
     });
   });
 
+  group('written multiplication and division', () {
+    const times =
+        Task(a: 213, b: 3, op: Operation.mul, form: TaskForm.writtenMulDiv);
+    const divide =
+        Task(a: 852, b: 3, op: Operation.div, form: TaskForm.writtenMulDiv);
+    const rest =
+        Task(a: 857, b: 3, op: Operation.div, form: TaskForm.writtenMulDiv);
+
+    PracticeController run(Task task) => PracticeController(
+          lesson: lessonById('written_mul_div_mixed'),
+          tasks: [task, task],
+          stopwatch: FakeStopwatch(),
+        );
+
+    void press(PracticeController c, String digits) {
+      for (final digit in digits.split('')) {
+        c.pressDigit(int.parse(digit));
+      }
+    }
+
+    test('a product fills from the right, with or without the zero', () {
+      for (final typed in ['936', '9360']) {
+        final c = run(times);
+        press(c, typed);
+        expect(c.input, typed == '936' ? '639' : '0639');
+        expect(c.submit(), AnswerFeedback.correct, reason: typed);
+      }
+      final full = run(times);
+      press(full, '9360');
+      // One box more than the number has digits, and no more.
+      expect(full.pressDigit(1), isFalse);
+    });
+
+    test('a quotient is typed from the left', () {
+      final c = run(divide);
+      press(c, '284');
+      expect(c.input, '284');
+      expect(c.hasSecondField, isFalse);
+      expect(c.pressDigit(1), isFalse);
+      expect(c.submit(), AnswerFeedback.correct);
+    });
+
+    test('a selected note box takes one digit', () {
+      final c = run(times);
+      expect(c.slotNotes, [null, null, null, null]);
+      expect(c.tapNote(0), isFalse);
+      expect(c.tapNote(4), isFalse);
+      expect(c.tapNote(2), isTrue);
+      expect(c.selectedNote, 2);
+      expect(c.pressDigit(7), isTrue);
+      expect(c.selectedNote, isNull);
+      expect(c.slotNotes[2], 7);
+      expect(c.input, '');
+      press(c, '9');
+      expect(c.input, '9');
+      // Replacing what is there, a zero included.
+      c.tapNote(2);
+      c.pressDigit(0);
+      expect(c.slotNotes[2], 0);
+    });
+
+    test('a second tap lets go, backspace empties', () {
+      final c = run(times);
+      c.tapNote(1);
+      expect(c.tapNote(1), isTrue);
+      expect(c.selectedNote, isNull);
+      press(c, '4');
+      expect(c.input, '4');
+
+      c.tapNote(1);
+      c.pressDigit(5);
+      c.tapNote(1);
+      expect(c.backspace(), isTrue);
+      expect(c.slotNotes[1], isNull);
+      expect(c.selectedNote, isNull);
+      expect(c.input, '4');
+      // An empty box that was selected: letting go is still something seen.
+      c.tapNote(3);
+      expect(c.backspace(), isTrue);
+      expect(c.input, '4');
+      expect(c.backspace(), isTrue);
+      expect(c.input, '');
+      expect(c.backspace(), isFalse);
+    });
+
+    test('the green key judges the answer and lets go of the box', () {
+      final c = run(times);
+      c.tapNote(1);
+      expect(c.submit(), AnswerFeedback.none);
+      expect(c.selectedNote, isNull);
+      press(c, '936');
+      c.tapNote(1);
+      expect(c.submit(), AnswerFeedback.correct);
+      expect(c.selectedNote, isNull);
+      expect(c.tapNote(1), isFalse);
+    });
+
+    test('notes survive a wrong answer and go with the task', () {
+      final c = run(divide);
+      expect(c.slotNotes.take(2), [null, null]);
+      expect(c.tapNote(2), isFalse);
+      c.tapNote(0);
+      c.pressDigit(2);
+      press(c, '111');
+      expect(c.submit(), AnswerFeedback.wrong);
+      expect(c.slotNotes[0], 2);
+      expect(c.input, '');
+      press(c, '284');
+      expect(c.submit(), AnswerFeedback.correct);
+      c.advance();
+      expect(c.slotNotes[0], isNull);
+    });
+
+    test('a remainder goes into the second box', () {
+      final c = run(rest);
+      expect(c.hasSecondField, isTrue);
+      press(c, '285');
+      expect(c.submit(), AnswerFeedback.none);
+      expect(c.activeField, AnswerField.second);
+      c.tapNote(1);
+      c.pressDigit(1);
+      expect(c.secondInput, '');
+      press(c, '2');
+      expect(c.secondInput, '2');
+      expect(c.submit(), AnswerFeedback.correct);
+    });
+  });
+
   group('written calculations', () {
     const sub = Task(a: 503, b: 498, op: Operation.sub, form: TaskForm.column);
     const add = Task(a: 345, b: 278, op: Operation.add, form: TaskForm.column);

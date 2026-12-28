@@ -2352,6 +2352,111 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zahlen bis 9999 untereinander. Rechne und tippe von rechts nach links; Merkzahlen kannst du über dem Strich antippen.';
 
   @override
+  String get groupWrittenMulDiv => 'Schriftlich mal und geteilt';
+
+  @override
+  String get hintDivisionSteps => 'Von links nach rechts:';
+
+  @override
+  String hintHowOften(int divisor, int partial) {
+    return 'Wie oft passt $divisor in $partial?';
+  }
+
+  @override
+  String hintHowOftenNext(int partial) {
+    return '… in $partial?';
+  }
+
+  @override
+  String divisionNoteSlot(int position) {
+    return 'Merkzahl, Rest nach Ziffer $position von links';
+  }
+
+  @override
+  String get lessonWrittenMulPlainTitle => 'Mal ohne Übertrag';
+
+  @override
+  String get lessonWrittenMulPlainDesc =>
+      'Rechne von rechts: erst die Einer mal die Zahl. Tippe das Ergebnis auch von rechts nach links.';
+
+  @override
+  String get lessonWrittenMulOneTitle => 'Mal mit einem Übertrag';
+
+  @override
+  String get lessonWrittenMulOneDesc =>
+      'Einmal gibt es einen Übertrag. Tippe von rechts nach links. Merken: kleines Feld antippen, dann die Zahl.';
+
+  @override
+  String get lessonWrittenMulMoreTitle => 'Mal mit mehr Überträgen';
+
+  @override
+  String get lessonWrittenMulMoreDesc =>
+      'Merke dir die Überträge in den kleinen Feldern: antippen, dann die Zahl. Tippe das Ergebnis von rechts nach links.';
+
+  @override
+  String get lessonWrittenMulZeroTitle => 'Mal mit einer Null';
+
+  @override
+  String get lessonWrittenMulZeroDesc =>
+      'In der Mitte steht eine 0. Auch 0 mal rechnest du, und der Übertrag kommt dazu. Tippe von rechts nach links.';
+
+  @override
+  String get lessonWrittenMulBigTitle => 'Große Zahlen mal';
+
+  @override
+  String get lessonWrittenMulBigDesc =>
+      'Vier Stellen mal eine Ziffer. Rechne und tippe von rechts nach links. Die kleinen Felder sind zum Merken.';
+
+  @override
+  String get lessonWrittenDivPlainTitle => 'Geteilt ohne Merken';
+
+  @override
+  String get lessonWrittenDivPlainDesc =>
+      'Teile von links nach rechts, Ziffer für Ziffer. Tippe das Ergebnis wie gewohnt. Die kleinen Felder brauchst du hier noch nicht.';
+
+  @override
+  String get lessonWrittenDivCarryTitle => 'Geteilt mit Merken';
+
+  @override
+  String get lessonWrittenDivCarryDesc =>
+      'Was beim Teilen übrig bleibt, gehört zur nächsten Ziffer. Merke es dir im kleinen Feld: antippen, dann die Zahl.';
+
+  @override
+  String get lessonWrittenDivFirstTitle => 'Erst zwei Ziffern';
+
+  @override
+  String get lessonWrittenDivFirstDesc =>
+      'Ist die erste Ziffer zu klein, nimm gleich zwei. Die kleinen Felder helfen dir beim Merken.';
+
+  @override
+  String get lessonWrittenDivZeroTitle => 'Null im Ergebnis';
+
+  @override
+  String get lessonWrittenDivZeroDesc =>
+      'Passt die Zahl einmal gar nicht hinein, kommt eine 0 ins Ergebnis. Reste merkst du dir in den kleinen Feldern.';
+
+  @override
+  String get lessonWrittenDivRestTitle => 'Teilen mit Rest';
+
+  @override
+  String get lessonWrittenDivRestDesc =>
+      'Am Ende bleibt etwas übrig: tippe erst das Ergebnis, dann den Rest. Zwischenreste passen in die kleinen Felder.';
+
+  @override
+  String get lessonWrittenDivBigTitle => 'Große Zahlen geteilt';
+
+  @override
+  String get lessonWrittenDivBigDesc =>
+      'Vierstellige Zahlen teilen, von links nach rechts. Reste merkst du dir in den kleinen Feldern.';
+
+  @override
+  String get lessonWrittenMulDivMixedTitle => 'Mal und geteilt gemischt';
+
+  @override
+  String get lessonWrittenMulDivMixedDesc =>
+      'Schau auf das Zeichen! Mal tippst du von rechts nach links, geteilt von links nach rechts. Die kleinen Felder sind zum Merken.';
+
+  @override
   String get groupMoney => 'Geld';
 
   @override

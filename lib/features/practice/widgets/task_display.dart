@@ -4,14 +4,17 @@ import '../../../domain/clock_speech.dart';
 import '../../../domain/lesson.dart';
 import '../../../domain/money.dart';
 import '../../../domain/task.dart';
+import '../../../domain/written_notation.dart';
 import '../../../theme/app_theme.dart';
 import '../practice_controller.dart';
+import 'answer_box.dart';
 import 'clock_face.dart';
 import 'column_task.dart';
 import 'counted_pair.dart';
 import 'dice_face.dart';
 import 'money_piece.dart';
 import 'shopping_cards.dart';
+import 'written_mul_div_task.dart';
 import 'picture_group.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/task_texts.dart';
@@ -51,6 +54,12 @@ class TaskDisplay extends StatelessWidget {
   final List<int> notes;
   final ValueChanged<int>? onTapNote;
 
+  /// The same for written multiplication and division, with the slot that is
+  /// selected, and how a multiplication is set out in this language.
+  final List<int?> slotNotes;
+  final int? selectedNote;
+  final MulNotation notation;
+
   const TaskDisplay({
     super.key,
     required this.task,
@@ -65,6 +74,9 @@ class TaskDisplay extends StatelessWidget {
     this.pieces = const [],
     this.notes = const [],
     this.onTapNote,
+    this.slotNotes = const [],
+    this.selectedNote,
+    this.notation = MulNotation.inLine,
   });
 
   VoidCallback? _select(AnswerField field) =>
@@ -83,6 +95,30 @@ class TaskDisplay extends StatelessWidget {
         onTapNote: onTapNote,
       );
     }
+    if (task.form == TaskForm.writtenMulDiv) {
+      if (task.op == Operation.mul) {
+        return WrittenTimesTask(
+          task: task,
+          input: input,
+          feedback: feedback,
+          notation: notation,
+          notes: slotNotes,
+          selected: selectedNote,
+          onTapNote: onTapNote,
+        );
+      }
+      return WrittenDivisionTask(
+        task: task,
+        input: input,
+        secondInput: secondInput,
+        activeField: activeField,
+        onSelectField: onSelectField,
+        feedback: feedback,
+        notes: slotNotes,
+        selected: selectedNote,
+        onTapNote: onTapNote,
+      );
+    }
     // A pile takes whatever room is left, so it is not scaled with the rest.
     if (task.form == TaskForm.moneyCount ||
         task.form == TaskForm.moneyCompose) {
@@ -98,7 +134,7 @@ class TaskDisplay extends StatelessWidget {
         (task.form == TaskForm.convert && twoBoxes);
     final lead = taskLead(context.l10n, task);
     final suffix = taskSuffix(context.l10n, task);
-    final box = _AnswerBox(
+    final box = AnswerBox(
       input: input,
       feedback: feedback,
       // With one box there is nothing to point at, so it is never singled out.
@@ -279,7 +315,7 @@ class TaskDisplay extends StatelessWidget {
                   style: style.copyWith(fontSize: 60),
                 ),
                 const SizedBox(width: 22),
-                _AnswerBox(
+                AnswerBox(
                   input: secondInput,
                   feedback: feedback,
                   active: activeField == AnswerField.second,
@@ -353,7 +389,7 @@ class TaskDisplay extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: compose
                   ? [
-                      _AnswerBox(
+                      AnswerBox(
                         input: input.isEmpty
                             ? ''
                             : formatMoney(context.l10n, int.parse(input)),
@@ -366,7 +402,7 @@ class TaskDisplay extends StatelessWidget {
                         Text(lead, style: unit),
                         const SizedBox(width: 10),
                       ],
-                      _AnswerBox(
+                      AnswerBox(
                         input: input,
                         feedback: feedback,
                         active:
@@ -384,7 +420,7 @@ class TaskDisplay extends StatelessWidget {
                         Text(taskSecondLabel(context.l10n, task),
                             style: unit),
                         const SizedBox(width: 22),
-                        _AnswerBox(
+                        AnswerBox(
                           input: secondInput,
                           feedback: feedback,
                           active: activeField == AnswerField.second,
@@ -434,7 +470,7 @@ class TaskDisplay extends StatelessWidget {
     final speech = ClockSpeech.forLanguage(
       Localizations.localeOf(context).languageCode,
     );
-    final phraseBox = _AnswerBox(
+    final phraseBox = AnswerBox(
       input: input.isEmpty
           ? ''
           : clockPhraseLabels(context.l10n)[int.parse(input)],
@@ -443,7 +479,7 @@ class TaskDisplay extends StatelessWidget {
       onTap: _select(AnswerField.primary),
       width: 400,
     );
-    final hourBox = _AnswerBox(
+    final hourBox = AnswerBox(
       input: secondInput,
       feedback: feedback,
       active: activeField == AnswerField.second,
@@ -495,78 +531,6 @@ class _WithQuestion extends StatelessWidget {
           child: FittedBox(fit: BoxFit.scaleDown, child: child),
         ),
       ],
-    );
-  }
-}
-
-class _AnswerBox extends StatelessWidget {
-  final String input;
-  final AnswerFeedback feedback;
-
-  /// Marks the box the keypad is writing into, when there is more than one.
-  final bool active;
-  final double width;
-
-  /// Makes this the box the keypad writes into, where that is allowed.
-  final VoidCallback? onTap;
-
-  const _AnswerBox({
-    required this.input,
-    required this.feedback,
-    this.active = false,
-    this.width = 300,
-    this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final (border, fill, text) = switch (feedback) {
-      AnswerFeedback.correct => (
-        AppColors.correct,
-        AppColors.correctSoft,
-        AppColors.correct,
-      ),
-      AnswerFeedback.wrong => (
-        AppColors.wrong,
-        AppColors.wrongSoft,
-        AppColors.wrong,
-      ),
-      AnswerFeedback.none => (
-        active ? AppColors.primary : AppColors.divider,
-        AppColors.surface,
-        AppColors.text,
-      ),
-    };
-
-    final box = AnimatedContainer(
-      duration: const Duration(milliseconds: 140),
-      width: width,
-      height: 160,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: fill,
-        border: Border.all(color: border, width: active ? 7 : 5),
-        borderRadius: BorderRadius.circular(24),
-      ),
-      // Words go in this box too ("5 nach halb", "12,50 €"), and they have
-      // to get smaller rather than run over the edge.
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Text(
-            input,
-            style: Theme.of(context).textTheme.displayLarge!
-                .copyWith(color: text, height: 1),
-          ),
-        ),
-      ),
-    );
-    if (onTap == null) return box;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: box,
     );
   }
 }
