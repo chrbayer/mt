@@ -54,3 +54,7 @@ android/key.properties
 
 # Obsidian vault, for notes kept alongside the project
 .obsidian/
+
+# Project memory and scratch folder of the coding agents, local only
+/MEMORY.md
+/.agent/
