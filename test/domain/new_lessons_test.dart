@@ -40,6 +40,9 @@ const newLessons = [
   'add_10000_carry',
   'sub_10000_borrow',
   'square_numbers',
+  'time_h_min',
+  'time_min_s',
+  'time_mixed',
   'span_minutes',
   'span_hours',
   'span_end',
@@ -270,8 +273,39 @@ void main() {
     });
   }
 
+  for (final (id, pairs) in [
+    ('time_h_min', {UnitPair.hourMinute}),
+    ('time_min_s', {UnitPair.minuteSecond}),
+    ('time_mixed', {UnitPair.hourMinute, UnitPair.minuteSecond}),
+  ]) {
+    test('$id converts time both ways', () {
+      final tasks = draws(id);
+      expect({for (final t in tasks) t.unitPair}, pairs);
+      for (final t in tasks) {
+        expect(t.unitPair.factor, 60);
+        expect(t.a, inInclusiveRange(1, 6), reason: '$t');
+        expect(t.b, inInclusiveRange(0, 59), reason: '$t');
+        final total = t.a * 60 + t.b;
+        if (t.op == Operation.mul) {
+          expect(t.expected, total);
+          expect(t.expectedSecond, isNull);
+        } else {
+          expect(t.op, Operation.div);
+          expect(t.expected, t.a);
+          expect(t.expectedSecond, t.b == 0 ? null : t.b);
+        }
+      }
+      expect(share(tasks, (t) => t.op == Operation.mul), closeTo(0.5, 0.02));
+      // One-digit minutes or seconds: 1 h 5 min is 65, not 105.
+      expect(share(tasks, (t) => t.b > 0 && t.b < 10),
+          greaterThanOrEqualTo(0.25));
+      expect(tasks.any((t) => t.b == 0), isTrue);
+    });
+  }
+
   test('the unit codes are fixed', () {
-    expect([for (final p in UnitPair.values) p.code], [0, 1, 2, 3, 4]);
+    expect(
+        [for (final p in UnitPair.values) p.code], [0, 1, 2, 3, 4, 5, 6]);
     expect(UnitPair.byCode(2), UnitPair.kilometerMeter);
   });
 

@@ -581,3 +581,10 @@ dann die Ziffer; nie bewertet. Tipps Spalte für Spalte bzw. Schritt für Schrit
 
 #94 erledigt (2.23.0) — Der Bereich erscheint bei allen, die „Schriftlich
 rechnen" haben; neue Profile bekommen ihn ab Klasse 4.
+
+---
+Paket 2.24.0.
+
+#95 erledigt (2.24.0) — Drei Lektionen zum Umrechnen von Zeiteinheiten in
+„Uhrzeit und Zeitspannen“: Stunden und Minuten, Minuten und Sekunden, beides
+gemischt; in beide Richtungen, mit der Falle 1 h 5 min = 65 min.

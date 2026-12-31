@@ -1,0 +1,1 @@
+Nuevo en «Hora y duración»: tres lecciones para convertir horas, minutos y segundos en los dos sentidos, p. ej. 85 min = 1 h 25 min.

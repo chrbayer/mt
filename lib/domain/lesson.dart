@@ -308,9 +308,9 @@ class LessonSpec {
   /// a whole, like the spoken times.
   final bool squares;
 
-  /// The units a [TaskForm.convert] lesson drills. Null mixes the three
-  /// lengths.
-  final UnitPair? unitPair;
+  /// The pairs of units a [TaskForm.convert] lesson draws from, each as often
+  /// as the others. Empty for every other form.
+  final List<UnitPair> unitPairs;
 
   /// What a [TaskForm.column] lesson drills. Null for every other form.
   final ColumnKind? columnKind;
@@ -346,7 +346,7 @@ class LessonSpec {
     this.clock24 = false,
     this.roundPlace = 0,
     this.squares = false,
-    this.unitPair,
+    this.unitPairs = const [],
     this.columnKind,
     this.mulDivKind,
     this.countKind,
@@ -425,8 +425,8 @@ class LessonSpec {
       TaskForm.estimate => roundPlace == 10 ? 2.0 : 1.6,
       TaskForm.spanMinutes => 1.5,
       TaskForm.spanHours || TaskForm.spanEnd => 2.0,
-      // Mixed lengths: first find out which factor applies.
-      TaskForm.convert => unitPair == null ? 1.25 : 1.0,
+      // Mixed units: first find out which pair applies.
+      TaskForm.convert => unitPairs.length > 1 ? 1.25 : 1.0,
       _ => 1.0,
     };
 
@@ -870,6 +870,33 @@ const _everydayLessons = [
     minuteStep: 5,
   ),
   LessonSpec(
+    id: 'time_h_min',
+    group: LessonGroup.everyday,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPairs: [UnitPair.hourMinute],
+    targetOverrideMs: 12000,
+  ),
+  LessonSpec(
+    id: 'time_min_s',
+    group: LessonGroup.everyday,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPairs: [UnitPair.minuteSecond],
+    targetOverrideMs: 12000,
+  ),
+  LessonSpec(
+    id: 'time_mixed',
+    group: LessonGroup.everyday,
+    op: ArithmeticOp.mulDiv,
+    carry: CarryMode.any,
+    form: TaskForm.convert,
+    unitPairs: [UnitPair.hourMinute, UnitPair.minuteSecond],
+    targetOverrideMs: 14000,
+  ),
+  LessonSpec(
     id: 'span_minutes',
     group: LessonGroup.everyday,
     op: ArithmeticOp.add,
@@ -1287,7 +1314,7 @@ const _measuresLessons = [
     op: ArithmeticOp.mulDiv,
     carry: CarryMode.any,
     form: TaskForm.convert,
-    unitPair: UnitPair.meterCentimeter,
+    unitPairs: [UnitPair.meterCentimeter],
   ),
   LessonSpec(
     id: 'length_cm_mm',
@@ -1295,7 +1322,7 @@ const _measuresLessons = [
     op: ArithmeticOp.mulDiv,
     carry: CarryMode.any,
     form: TaskForm.convert,
-    unitPair: UnitPair.centimeterMillimeter,
+    unitPairs: [UnitPair.centimeterMillimeter],
   ),
   LessonSpec(
     id: 'length_km_m',
@@ -1303,7 +1330,7 @@ const _measuresLessons = [
     op: ArithmeticOp.mulDiv,
     carry: CarryMode.any,
     form: TaskForm.convert,
-    unitPair: UnitPair.kilometerMeter,
+    unitPairs: [UnitPair.kilometerMeter],
   ),
   LessonSpec(
     id: 'length_mixed',
@@ -1311,6 +1338,11 @@ const _measuresLessons = [
     op: ArithmeticOp.mulDiv,
     carry: CarryMode.any,
     form: TaskForm.convert,
+    unitPairs: [
+      UnitPair.meterCentimeter,
+      UnitPair.centimeterMillimeter,
+      UnitPair.kilometerMeter,
+    ],
   ),
   LessonSpec(
     id: 'weight_kg_g',
@@ -1318,7 +1350,7 @@ const _measuresLessons = [
     op: ArithmeticOp.mulDiv,
     carry: CarryMode.any,
     form: TaskForm.convert,
-    unitPair: UnitPair.kilogramGram,
+    unitPairs: [UnitPair.kilogramGram],
   ),
   LessonSpec(
     id: 'weight_t_kg',
@@ -1326,7 +1358,7 @@ const _measuresLessons = [
     op: ArithmeticOp.mulDiv,
     carry: CarryMode.any,
     form: TaskForm.convert,
-    unitPair: UnitPair.tonneKilogram,
+    unitPairs: [UnitPair.tonneKilogram],
   ),
 ];
 

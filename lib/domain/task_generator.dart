@@ -7,7 +7,6 @@ import 'clock_speech.dart';
 import 'lesson.dart';
 import 'money.dart';
 import 'task.dart';
-import 'units.dart';
 
 /// Maximum share of tasks that may contain an "easy" operand - a multiple of
 /// ten, or a 1. Neither is excluded: `40 + 30` and `7 + 1` are real tasks, and
@@ -584,17 +583,17 @@ Task? _sampleSpan(TaskForm form, Random random) {
   return Task(a: start, b: duration, op: Operation.add, form: form);
 }
 
-/// A length or weight to convert. [op] is the direction.
+/// A length, weight or time to convert. [op] is the direction.
 ///
-/// The trap is a zero in the middle of the amount - "3 m 5 cm" is 305 cm, not
-/// 35 - so it is drawn far more often than chance would.
+/// The trap is a small part that is easy to misplace - a zero in the middle of
+/// the amount ("3 m 5 cm" is 305 cm, not 35) or, for time, one-digit minutes
+/// or seconds ("1 h 5 min" is 65 min, not 105) - so it is drawn far more often
+/// than chance would. Time goes up to six big units only.
 Task _sampleConversion(LessonSpec lesson, Operation op, Random random) {
-  const lengths = [
-    UnitPair.meterCentimeter,
-    UnitPair.centimeterMillimeter,
-    UnitPair.kilometerMeter,
-  ];
-  final pair = lesson.unitPair ?? lengths[random.nextInt(lengths.length)];
+  final pairs = lesson.unitPairs;
+  // A single pair takes no draw, so a seed gives the same tasks as before.
+  final pair =
+      pairs.length == 1 ? pairs.first : pairs[random.nextInt(pairs.length)];
   final roll = random.nextDouble();
   final pure = roll < 0.15;
   final trap = !pure && roll < 0.55;
@@ -608,6 +607,13 @@ Task _sampleConversion(LessonSpec lesson, Operation op, Random random) {
     if (!trap && !pure && n % 10 == 0) n--;
     big = n;
     small = pure ? 0 : _between(random, 1, 9);
+  } else if (pair.factor == 60) {
+    big = _between(random, 1, 6);
+    small = pure
+        ? 0
+        : trap
+            ? _between(random, 1, 9)
+            : _between(random, 10, 59);
   } else {
     big = _between(random, 1, 9);
     small = pure

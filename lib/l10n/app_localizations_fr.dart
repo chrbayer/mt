@@ -2191,6 +2191,27 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un nombre multiplié par lui-même : de 2 × 2 à 20 × 20. Chacun passe avant qu’un autre revienne.';
 
   @override
+  String get lessonTimeHMinTitle => 'Heures et minutes';
+
+  @override
+  String get lessonTimeHMinDesc =>
+      '1 h = 60 min. Convertis dans les deux sens. Attention : 1 h 5 min font 65 min, pas 105 min.';
+
+  @override
+  String get lessonTimeMinSTitle => 'Minutes et secondes';
+
+  @override
+  String get lessonTimeMinSDesc =>
+      '1 min = 60 s. Convertis dans les deux sens : 1 min 40 s font 100 s.';
+
+  @override
+  String get lessonTimeMixedTitle => 'Durées mélangées';
+
+  @override
+  String get lessonTimeMixedDesc =>
+      'Heures, minutes et secondes mélangées. Il faut toujours 60 petites unités pour en faire une grande.';
+
+  @override
   String get lessonSpanMinutesTitle => 'Les minutes entre';
 
   @override

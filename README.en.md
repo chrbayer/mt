@@ -12,7 +12,7 @@ no network.
 
 ## What it can do
 
-* **134 lessons** in fifteen groups (First Steps / Up to 10 / Up to 20 /
+* **137 lessons** in fifteen groups (First Steps / Up to 10 / Up to 20 /
   Up to 100 / Up to 1000 / Rounding and Estimating / Column Arithmetic / With
   Thousands / Times Tables / Times Tables Backwards / Multiply and Divide /
   Written Multiply and Divide / Time and Durations / Money / Length and
@@ -125,6 +125,7 @@ no network.
   and "Multiply and Divide" the **square numbers** up to 20 × 20.
 * **Time spans**: how many minutes between two times, how long something takes
   (hours and minutes) and when it ends. Always written on the 24-hour clock.
+  Also **converting time units** (h, min, s) both ways (`85 min = 1 h 25 min`).
 * **Length and Weight**: converting mm, cm, m, km and g, kg, t in both
   directions (`3 m 5 cm = 305 cm`, `2050 m = 2 km 50 m`).
 * **Time and Durations**: a drawn clock for reading the time (full and half
@@ -258,7 +259,7 @@ no network.
   one button — for everyone or only for the selected child. Deleting costs stars,
   bolts, and leaderboard places, **but never the practice time**: otherwise the daily
   limit would have a delete button beside it.
-* **Hide finished lessons**: with 134 lessons the list is long, and most of what a
+* **Hide finished lessons**: with 137 lessons the list is long, and most of what a
   child scrolls past is long since mastered. The filter at the top of the catalog
   trims it in two steps — **at 3 stars**, whatever runs error-free disappears; **only
   at 3 stars and 3 bolts** is the stricter filter, and it keeps whatever is correct

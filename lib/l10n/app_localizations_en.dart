@@ -2179,6 +2179,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'A number times itself: 2 × 2 up to 20 × 20. Every one comes up before any comes again.';
 
   @override
+  String get lessonTimeHMinTitle => 'Hours and Minutes';
+
+  @override
+  String get lessonTimeHMinDesc =>
+      '1 h = 60 min. Convert both ways. Careful: 1 h 5 min is 65 min, not 105 min.';
+
+  @override
+  String get lessonTimeMinSTitle => 'Minutes and Seconds';
+
+  @override
+  String get lessonTimeMinSDesc =>
+      '1 min = 60 s. Convert both ways: 1 min 40 s is 100 s.';
+
+  @override
+  String get lessonTimeMixedTitle => 'Mixed Time Units';
+
+  @override
+  String get lessonTimeMixedDesc =>
+      'Hours, minutes and seconds mixed. It always takes 60 small units to make a big one.';
+
+  @override
   String get lessonSpanMinutesTitle => 'Minutes between';
 
   @override

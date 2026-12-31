@@ -3521,6 +3521,42 @@ abstract class AppLocalizations {
   /// **'Eine Zahl mal sich selbst: 2 · 2 bis 20 · 20. Alle kommen dran, bevor sich eine wiederholt.'**
   String get lessonSquareNumbersDesc;
 
+  /// No description provided for @lessonTimeHMinTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Stunden und Minuten'**
+  String get lessonTimeHMinTitle;
+
+  /// No description provided for @lessonTimeHMinDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'1 h = 60 min. Rechne in beide Richtungen um. Achtung: 1 h 5 min sind 65 min, nicht 105 min.'**
+  String get lessonTimeHMinDesc;
+
+  /// No description provided for @lessonTimeMinSTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Minuten und Sekunden'**
+  String get lessonTimeMinSTitle;
+
+  /// No description provided for @lessonTimeMinSDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'1 min = 60 s. Rechne in beide Richtungen um: 1 min 40 s sind 100 s.'**
+  String get lessonTimeMinSDesc;
+
+  /// No description provided for @lessonTimeMixedTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit gemischt'**
+  String get lessonTimeMixedTitle;
+
+  /// No description provided for @lessonTimeMixedDesc.
+  ///
+  /// In de, this message translates to:
+  /// **'Stunden, Minuten und Sekunden gemischt. Immer 60 kleine ergeben eine große Einheit.'**
+  String get lessonTimeMixedDesc;
+
   /// No description provided for @lessonSpanMinutesTitle.
   ///
   /// In de, this message translates to:

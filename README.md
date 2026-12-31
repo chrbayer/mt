@@ -11,7 +11,7 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
 
 ## Was sie kann
 
-* **134 Lektionen** in fünfzehn Gruppen (Erste Schritte / Bis 10 / Bis 20 /
+* **137 Lektionen** in fünfzehn Gruppen (Erste Schritte / Bis 10 / Bis 20 /
   Bis 100 / Bis 1000 / Runden und Überschlagen / Schriftlich rechnen / Mit
   Tausendern / Einmaleins / Einmaleins rückwärts / Mal und Geteilt /
   Schriftlich mal und geteilt / Uhrzeit und Zeitspannen / Geld / Längen und
@@ -128,7 +128,8 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   20 · 20.
 * **Zeitspannen**: wie viele Minuten zwischen zwei Uhrzeiten liegen, wie lange
   etwas dauert (Stunden und Minuten) und wann es zu Ende ist. Immer mit der
-  24-Stunden-Schreibweise.
+  24-Stunden-Schreibweise. Dazu **Zeiteinheiten umrechnen** (h, min, s) in
+  beide Richtungen (`85 min = 1 h 25 min`).
 * **Längen und Gewichte**: mm, cm, m, km sowie g, kg, t umrechnen, in beide
   Richtungen (`3 m 5 cm = 305 cm`, `2050 m = 2 km 50 m`).
 * **Uhrzeit und Zeitspannen**: eine gezeichnete Uhr zum Ablesen (volle und
@@ -274,7 +275,7 @@ antreten. Die App läuft vollständig offline, ohne Konten und ohne Netzwerk.
   einem Knopf aus dem Verlauf räumen — für alle oder nur für das gewählte
   Kind. Löschen kostet Sterne, Blitze und Bestenlistenplätze, **aber nie die
   geübte Zeit**: sonst hätte die Tagesgrenze einen Löschknopf daneben.
-* **Fertige Lektionen ausblenden**: bei 134 Lektionen ist die Liste lang, und
+* **Fertige Lektionen ausblenden**: bei 137 Lektionen ist die Liste lang, und
   das meiste, woran ein Kind vorbeiscrollt, sitzt längst. Der Filter oben im
   Katalog kürzt sie in zwei Stufen — **mit 3 Sternen** verschwindet, was
   fehlerfrei läuft; **erst mit 3 Sternen und 3 Blitzen** ist strenger und

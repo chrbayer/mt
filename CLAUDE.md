@@ -1717,8 +1717,8 @@ einmal gegenprüfen.
 **`EnableHcpp` steht fest im Manifest** (auf `false`, seit 2.23.0). Fehlt der
 Eintrag, entscheidet Flutter ab 3.50.4 nach seinem Kanal: auf `stable` aus, ohne
 erkannten Kanal an — und F-Droid checkt den Tag ohne Branch aus. Das Manifest
-wich damit ab. Gemessen und mit dem Eintrag behoben an einer anderen App mit
-demselben Rezeptmuster; bei F-Droid stand diese App seit 2.16.0 still.
+wich damit ab. An dieser App bewiesen: F-Droids Bau von 2.22.0 wich wegen
+dieses Eintrags in genau einer von 88 Dateien ab, dem Manifest.
 `test/android_hcpp_test.dart` hält den Eintrag fest.
 
 Der Keystore liegt außerhalb des Repositories und ist doppelt gesichert. Ohne
@@ -1995,6 +1995,13 @@ Frage klein oben, Zeiten und Dauer groß darunter, darunter die Kästen. Das End
 wird wie eine Uhr eingegeben (führende Null, antippbare Felder). Der Tipp geht
 über die nächste volle Stunde und schließt nie den letzten Schritt
 (`SpanHint`); eine ganze Stunde wird dafür halbiert.
+
+**Zeiteinheiten** (`time_h_min`, `time_min_s`, `time_mixed`) nutzen
+`TaskForm.convert`, stehen aber in „Uhrzeit und Zeitspannen“ statt bei „Längen
+und Gewichte“: der Faktor ist 60 und keine Zehnerpotenz, und sie bereiten auf
+die Zeitspannen vor. Welche Paare eine Lektion zieht, steht in `unitPairs`. Die
+Falle sind einstellige Minuten bzw. Sekunden (1 h 5 min = 65 min, nicht 105);
+die große Einheit geht nur bis 6. Zielzeiten 12, 12 und 14 s.
 
 ## Längen und Gewichte
 

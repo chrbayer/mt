@@ -14,7 +14,9 @@ enum UnitPair {
   centimeterMillimeter(1, 'cm', 'mm', 10),
   kilometerMeter(2, 'km', 'm', 1000),
   kilogramGram(3, 'kg', 'g', 1000),
-  tonneKilogram(4, 't', 'kg', 1000);
+  tonneKilogram(4, 't', 'kg', 1000),
+  hourMinute(5, 'h', 'min', 60),
+  minuteSecond(6, 'min', 's', 60);
 
   const UnitPair(this.code, this.big, this.small, this.factor);
 

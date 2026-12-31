@@ -1228,15 +1228,15 @@ void main() {
   });
 
   group('lesson catalog', () {
-    test('has 134 lessons in fifteen groups with unique ids', () {
-      expect(lessonCatalog, hasLength(134));
+    test('has 137 lessons in fifteen groups with unique ids', () {
+      expect(lessonCatalog, hasLength(137));
       expect(LessonGroup.values, hasLength(15));
       expect(lessonsInGroup(LessonGroup.writtenMulDiv), hasLength(12));
       expect(lessonsInGroup(LessonGroup.written), hasLength(11));
       expect(lessonsInGroup(LessonGroup.rounding), hasLength(7));
       expect(lessonsInGroup(LessonGroup.measures), hasLength(6));
       expect(lessonsInGroup(LessonGroup.firstSteps), hasLength(12));
-      expect(lessonsInGroup(LessonGroup.everyday), hasLength(8));
+      expect(lessonsInGroup(LessonGroup.everyday), hasLength(11));
       expect(lessonsInGroup(LessonGroup.money), hasLength(13));
       // Nine rows of the times table plus a mixed one.
       expect(lessonsInGroup(LessonGroup.timesTables), hasLength(10));
@@ -1254,7 +1254,7 @@ void main() {
       // adding without crossing, and plus and minus with it.
       expect(lessonsInGroup(LessonGroup.withThousands), hasLength(7));
       expect(lessonCatalog.first.id, 'count_pictures');
-      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(134));
+      expect(lessonCatalog.map((l) => l.id).toSet(), hasLength(137));
     });
 
     // The rule the numerals follow: a number belongs where an amount is meant
