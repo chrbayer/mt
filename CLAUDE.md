@@ -1,5 +1,8 @@
 # Projektkonventionen
 
+Zuerst `MEMORY.md` lesen (nur lokal vorhanden) und dort weiterpflegen; Skripte
+und Testbilder nach `.agent/`.
+
 ## Sprache
 
 Oberfläche und Dokumentation auf Deutsch, Code-Bezeichner und Kommentare auf
